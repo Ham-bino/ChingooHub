@@ -428,14 +428,15 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 .st-od{position:relative}.st-od span{position:absolute;left:0;top:0;bottom:0;background:var(--accent);opacity:.16;z-index:0}.st-od b{position:relative;z-index:1}
 </style>
 <style>#stTable tr.cut td{border-top:2px solid #e0674f;border-bottom:0;color:#e0674f;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;padding-top:8px;padding-bottom:8px;background:rgba(224,103,79,.08)}</style>
+<style>.lv-slot{margin:14px 0;padding:12px 0 2px;border-top:1px dashed var(--rule)}.lv-slot .lv-h{font-size:14px}.lv-line{text-align:center;font-size:13px;margin:8px 0 0;color:var(--mute)}.lv-line b{color:var(--ink)}</style>
 </head>
 <body>
 <header><div class="brand"><h1 class="site"><span>Chingoo</span> League</h1><div class="brandright"><button id="themeBtn" class="tbtn" type="button" aria-label="Switch between light and dark">Light</button><div class="stamp">Updated Dec 18, 2026 &middot; through Week 8 &middot; Week 9 in progress</div></div></div></header>
 <nav id="nav" aria-label="Sections">
 <a href="#home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 12h5M8 15h3"/></svg><span>Times</span></a>
-<a href="#preview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>Preview</span></a>
-<a href="#live"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg><span>Live</span></a>
+<a href="#preview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>This Week</span></a>
 <a href="#standings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V10M12 19V5M19 19v-6"/></svg><span>Standings</span></a>
+<a href="#stephen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><span>Stephen</span></a>
 <a href="#season"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg><span>Season</span></a>
 <a href="#league"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg><span>League</span></a>
 </nav>
@@ -546,43 +547,60 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 
 </section>
 <section id="preview">
-<h2>Week 9 preview</h2>
+<h2>Week 9: preview and live</h2>
+<p class="lv-note" id="lvStamp">Loading live ESPN scores…</p>
 <p class="lede">Welcome to the part of the show where I embarrass myself by predicting things. The model sets the odds. I supply the confidence.</p>
-<p class="small">Win chances come from a model that rates every team in all nine categories using eight weeks of results, then compares each matchup category by category. They’re pre-week estimates and don’t update for games already played. <b>Stephen’s record: 0&ndash;0.</b> Through Thursday night he’s ahead in four of his six picks. It won’t last.</p>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.6&ndash;4.4</div></div><div class="pteams"><span>Torta Scientist <b class="hi">53%</b></span><span><b class="lo">47%</b> Doodoo Water</span></div><div class="pbar a-win"><i style="width:53%"></i></div><p class="small"><b>Key battle:</b> Assists, a true coin flip. Torta leans on turnovers and field goals, Doodoo on rebounds and free throws.</p><p class="live behind"><b>Live:</b> Doodoo Water leads 6&ndash;3 through Thursday night. Stephen’s pick is behind, and Stephen blames the schedule.</p>
+<p class="small">Win chances come from a model that rates every team in all nine categories using eight weeks of results, then compares each matchup category by category. They’re pre-week estimates and don’t update for games already played. The live score sits under each prediction so you can compare. <b>Stephen’s record: 0&ndash;0.</b> <span id="stRec">Right now he’s ahead in four of his six picks. It won’t last.</span></p>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.6&ndash;4.4</div></div><div class="pteams"><span>Torta Scientist <b class="hi">53%</b></span><span><b class="lo">47%</b> Doodoo Water</span></div><div class="pbar a-win"><i style="width:53%"></i></div><p class="small"><b>Key battle:</b> Assists, a true coin flip. Torta leans on turnovers and field goals, Doodoo on rebounds and free throws.</p><div class="lv-slot" data-l="Torta Scientist" data-r="Doodoo Water" data-pick="Torta Scientist"><p class="live behind"><b>Live:</b> Doodoo Water leads 6&ndash;3 through Thursday night. Stephen’s pick is behind, and Stephen blames the schedule.</p></div>
 <p><b>Stephen’s pick: Torta Scientist.</b> The lab has led the league in field-goal percentage two weeks running and takes this one on shooting and clean hands. The commissioner has been bottom four in turnovers for five straight weeks and touched nothing last week. This week, touching nothing is called a plan. Torta by a whisker, and I will hear nothing about it.</p></article>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.8&ndash;4.2</div></div><div class="pteams"><span>Byeontae Bandits <b class="hi">60%</b></span><span><b class="lo">40%</b> Who is Leroy James?</span></div><div class="pbar a-win"><i style="width:60%"></i></div><p class="small"><b>Key battle:</b> Rebounds. Everything else leans one way or the other, so this one decides it.</p><p class="live behind"><b>Live:</b> Who is Leroy James? leads 6&ndash;3 through Thursday night. Stephen’s pick is behind, and Stephen has stopped answering texts.</p>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.8&ndash;4.2</div></div><div class="pteams"><span>Byeontae Bandits <b class="hi">60%</b></span><span><b class="lo">40%</b> Who is Leroy James?</span></div><div class="pbar a-win"><i style="width:60%"></i></div><p class="small"><b>Key battle:</b> Rebounds. Everything else leans one way or the other, so this one decides it.</p><div class="lv-slot" data-l="Byeontae Bandits" data-r="Who is Leroy James?" data-pick="Byeontae Bandits"><p class="live behind"><b>Live:</b> Who is Leroy James? leads 6&ndash;3 through Thursday night. Stephen’s pick is behind, and Stephen has stopped answering texts.</p></div>
 <p><b>Stephen’s pick: Byeontae Bandits.</b> Byeontae owns the league’s best passing and has been bottom four in field-goal percentage five weeks running, a team that assists on layups it then misses. Leroy scores like a contender now and passes like a hermit. Byeontae wins the assists by a mile, Leroy wins the shooting, and the rebounds pick the winner. Byeontae, because somebody has to.</p></article>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.3&ndash;4.7</div></div><div class="pteams"><span>Albert wants trades <b class="lo">45%</b></span><span><b class="hi">55%</b> Flint Tropics</span></div><div class="pbar b-win"><i style="width:45%"></i></div><p class="small"><b>Key battle:</b> Steals, a dead-even category. Flint owns the threes, Albert owns free throws and assists.</p><p class="live ahead"><b>Live:</b> Flint Tropics leads 7&ndash;2 through Thursday night. Stephen’s pick is ahead.</p>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.3&ndash;4.7</div></div><div class="pteams"><span>Albert wants trades <b class="lo">45%</b></span><span><b class="hi">55%</b> Flint Tropics</span></div><div class="pbar b-win"><i style="width:45%"></i></div><p class="small"><b>Key battle:</b> Steals, a dead-even category. Flint owns the threes, Albert owns free throws and assists.</p><div class="lv-slot" data-l="Albert wants trades" data-r="Flint Tropics" data-pick="Flint Tropics"><p class="live ahead"><b>Live:</b> Flint Tropics leads 7&ndash;2 through Thursday night. Stephen’s pick is ahead.</p></div>
 <p><b>Stephen’s pick: Flint Tropics.</b> Flint has the league’s most threes this season and one very bad week to forget. Albert wants trades has the league’s most honest name and the league’s emptiest trade log. I’ll take the team that shoots over the team that hopes. Flint, narrowly, and Albert can pay for the pick with a trade he finally makes.</p></article>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.6&ndash;3.4</div></div><div class="pteams"><span>Bing Bong <b class="hi">79%</b></span><span><b class="lo">21%</b> Kamala Harris</span></div><div class="pbar a-win"><i style="width:79%"></i></div><p class="small"><b>Key battle:</b> Rebounds. Kamala’s one real edge, and even that is a coin flip.</p><p class="live ahead"><b>Live:</b> Bing Bong leads 5&ndash;4 through Thursday night. Stephen’s pick is ahead, and Stephen is crediting the King.</p>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.6&ndash;3.4</div></div><div class="pteams"><span>Bing Bong <b class="hi">79%</b></span><span><b class="lo">21%</b> Kamala Harris</span></div><div class="pbar a-win"><i style="width:79%"></i></div><p class="small"><b>Key battle:</b> Rebounds. Kamala’s one real edge, and even that is a coin flip.</p><div class="lv-slot" data-l="Bing Bong" data-r="Kamala Harris" data-pick="Bing Bong"><p class="live ahead"><b>Live:</b> Bing Bong leads 5&ndash;4 through Thursday night. Stephen’s pick is ahead, and Stephen is crediting the King.</p></div>
 <p><b>Stephen’s pick: Bing Bong.</b> Bing Bong has LeBron James and has finally drawn the one opponent that went 0&ndash;9 last week. Kamala Harris has the league’s best rebounding total on the season and the league’s worst record. If Bing Bong loses this one, the King files a transfer request. Bing Bong, comfortably.</p></article>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.2&ndash;4.8</div><span class="verdict v-upset">Upset special</span></div><div class="pteams"><span>Scrib Gooner <b class="lo">40%</b></span><span><b class="hi">60%</b> Buze Cruise</span></div><div class="pbar b-win"><i style="width:40%"></i></div><p class="small"><b>Key battle:</b> Assists, another coin flip. Scrib has threes and steals, Buze has free throws and blocks.</p><p class="live ahead"><b>Live:</b> Scrib Gooner leads 6&ndash;3 through Thursday night. The upset special is cooking.</p>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.2&ndash;4.8</div><span class="verdict v-upset">Upset special</span></div><div class="pteams"><span>Scrib Gooner <b class="lo">40%</b></span><span><b class="hi">60%</b> Buze Cruise</span></div><div class="pbar b-win"><i style="width:40%"></i></div><p class="small"><b>Key battle:</b> Assists, another coin flip. Scrib has threes and steals, Buze has free throws and blocks.</p><div class="lv-slot" data-l="Scrib Gooner" data-r="Buze Cruise" data-pick="Scrib Gooner"><p class="live ahead"><b>Live:</b> Scrib Gooner leads 6&ndash;3 through Thursday night. The upset special is cooking.</p></div>
 <p><b>Stephen’s pick: Scrib Gooner.</b> The model says Buze Cruise. The model has never seen a man add three players in forty hours and come out first in rebounds and threes. Buze won seven categories last week while scoring like it was on vacation, and the sunshine has to end somewhere. I’m picking chaos. Scrib.</p></article>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.6&ndash;3.4</div></div><div class="pteams"><span>Washington Aliens <b class="hi">82%</b></span><span><b class="lo">18%</b> The Undertaker</span></div><div class="pbar a-win"><i style="width:82%"></i></div><p class="small"><b>Key battle:</b> Field goal percentage, the only category that’s even close.</p><p class="live ahead"><b>Live:</b> Washington Aliens lead 5&ndash;4 through Thursday night. Stephen’s pick is ahead.</p>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.6&ndash;3.4</div></div><div class="pteams"><span>Washington Aliens <b class="hi">82%</b></span><span><b class="lo">18%</b> The Undertaker</span></div><div class="pbar a-win"><i style="width:82%"></i></div><p class="small"><b>Key battle:</b> Field goal percentage, the only category that’s even close.</p><div class="lv-slot" data-l="Washington Aliens" data-r="The Undertaker" data-pick="Washington Aliens"><p class="live ahead"><b>Live:</b> Washington Aliens lead 5&ndash;4 through Thursday night. Stephen’s pick is ahead.</p></div>
 <p><b>Stephen’s pick: Washington Aliens.</b> The Aliens are coming off a 9&ndash;0 sweep and own the league’s best block total. The Undertaker will win assists, which is the sports equivalent of winning the participation trophy, and lose almost everything else. Aliens, and I wouldn’t bring a casket.</p></article>
+<h3 style="margin-top:34px">This week’s adds and drops</h3>
+<p class="small" id="wkCount">Every move since Monday, newest first.</p>
+<div id="wkMoves"></div>
 </section>
-<section id="live">
-<h2 style="margin:0">Live</h2>
-<p class="lv-note" id="lvStamp">Loading live ESPN data…</p>
-<div id="lvBody"></div>
+<section id="stephen">
+<div class="eyebrow">Stephen AI Smith · Unfiltered</div>
+<h2>Stephen pops off</h2>
+<p class="lede">The only man in the league who gets paid by the volume. Nobody asked. Everybody’s reading.</p>
+<div class="card seg"><div class="eyebrow">Stephen’s record</div>
+<p><b>Picks: 0&ndash;0 on the season.</b> <span id="stRec2">Week 9 is live on the This Week tab.</span> The record starts counting when Week 9 closes, and Stephen would like it noted that he has never been wrong, only early.</p></div>
+<h3 style="margin-top:30px">This week’s rant</h3>
+<div class="card seg">
+<p><b>Let me tell you what is wrong with this league, and his name is Who is Leroy James?</b> Eleven adds all season. Eleven. Scrib touches his roster eleven times before breakfast. Leroy sits on his couch, 40&ndash;32, fourth seed, and the luck numbers say he has been handed almost seven wins he did not earn. That is not a fantasy manager. That is a lottery ticket with a team name.</p>
+<p>And before the league starts calling this genius, I want to be clear: it is not a strategy. Doing nothing is a strategy only when the dice keep rolling your way. Let me know when the dice stop. I will be here, with the popcorn and the receipts.</p>
+</div>
+<h3 style="margin-top:30px">Hot takes</h3>
+<div class="card flush">
+<div class="row"><span><b>Scrib Gooner is the league’s hardest worker and its biggest lesson.</b> Forty adds, a 10th-place team. Effort is not a category.</span></div>
+<div class="row"><span><b>Albert wants trades has the most honest name and the emptiest trade log.</b> One offer all season. The man wants trades the way I want to be quiet.</span></div>
+<div class="row"><span><b>Kamala Harris owns the league’s best rebounding and the league’s worst record.</b> A big man’s dream and a manager’s nightmare.</span></div>
+<div class="row"><span><b>Torta Scientist keeps sending offers and keeps getting declined.</b> Six offers, one trade. The experiment has a very small sample size.</span></div>
+<div class="row"><span><b>Doodoo Water is the best team and the only one who doesn’t need me.</b> That is the nicest thing I will say all year, so screenshot it.</span></div>
+</div>
+<h3 style="margin-top:30px">Bold predictions</h3>
+<div class="card flush">
+<div class="row"><span><b>Doodoo Water</b> locks the No. 1 seed.</span><b>Model: 56%</b></div>
+<div class="row"><span><b>Byeontae Bandits</b> sneak into the playoffs.</span><b>Model: 12%</b></div>
+<div class="row"><span><b>Torta Scientist</b> completes a second trade before the deadline.</span><b>Stephen only</b></div>
+<div class="row"><span><b>Kamala Harris</b> finishes last and pays the extra $150.</span><b>Stephen only</b></div>
+</div>
+<p class="small" style="margin-top:12px">Predictions get graded at the end of the season. The model supplies the odds where it has them, and Stephen supplies the confidence where it doesn’t.</p>
 </section>
 <section id="standings">
 <h2>Standings and power rankings</h2>
 <div class="tiles">
 <div class="tile"><div class="lc-cat">Current week</div><div class="lc-val">Week 9</div><div class="lc-sub">of 17 in the regular season</div></div>
-<div class="tile"><div class="lc-cat">Weeks left</div><div class="lc-val">9</div><div class="lc-sub">including this week, before playoffs</div></div>
+<div class="tile"><div class="lc-cat">Weeks left</div><div class="lc-val">9/17</div><div class="lc-sub">including this week, before playoffs</div></div>
 <div class="tile"><div class="lc-cat">Playoffs</div><div class="lc-val">Top 6</div><div class="lc-sub">start after Week 17</div></div>
-</div>
-<h3 style="margin-top:28px">Week 9 so far</h3>
-<p class="small" id="stNote">Live from ESPN when available. Final results land Sunday.</p>
-<div class="card" id="stLive">
-<div class="row"><span><b>Doodoo Water</b> leads Torta Scientist</span><b>6&ndash;3</b></div>
-<div class="row"><span><b>Who is Leroy James?</b> leads Byeontae Bandits</span><b>6&ndash;3</b></div>
-<div class="row"><span><b>Flint Tropics</b> lead Albert wants trades</span><b>7&ndash;2</b></div>
-<div class="row"><span><b>Bing Bong</b> leads Kamala Harris</span><b>5&ndash;4</b></div>
-<div class="row"><span><b>Scrib Gooner</b> leads Buze Cruise</span><b>6&ndash;3</b></div>
-<div class="row"><span><b>Washington Aliens</b> lead The Undertaker</span><b>5&ndash;4</b></div>
 </div>
 <p class="small">Records are category wins and losses through Week 8. Power rank blends the season record with how strong each team has looked over the last three weeks (Weeks 6&ndash;8).</p>
 <div class="card flush"><div class="wrap"><table id="stTable">
@@ -627,19 +645,6 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <div id="posts"></div>
 </section>
 <section id="season">
-<h2>Category leaders</h2>
-<p class="small">Season totals through Week 8. For turnovers, fewest wins. Field goal and free throw percentages come from each team’s total makes and attempts. The free throw race is razor close: Doodoo Water leads Byeontae Bandits by about three-hundredths of a percentage point.</p>
-<div class="lead-grid compact">
-<div class="lead-card"><div class="lc-cat">Points</div><div class="lc-val">5,042</div><div class="lc-team">Byeontae Bandits</div><div class="lc-sub">Flint Tropics 4,945 &middot; Torta Scientist 4,919</div><div class="lc-sub low">Last: The Undertaker 4,170</div></div>
-<div class="lead-card"><div class="lc-cat">Rebounds</div><div class="lc-val">1,788</div><div class="lc-team">Kamala Harris</div><div class="lc-sub">Doodoo Water 1,777 &middot; Bing Bong 1,768</div><div class="lc-sub low">Last: Byeontae Bandits 1,512</div></div>
-<div class="lead-card"><div class="lc-cat">Assists</div><div class="lc-val">1,311</div><div class="lc-team">Byeontae Bandits</div><div class="lc-sub">The Undertaker 1,288 &middot; Albert wants trades 1,242</div><div class="lc-sub low">Last: Washington Aliens 887</div></div>
-<div class="lead-card"><div class="lc-cat">Steals</div><div class="lc-val">316</div><div class="lc-team">Torta Scientist</div><div class="lc-sub">Scrib Gooner 313 &middot; Who is Leroy James? 312</div><div class="lc-sub low">Last: Kamala Harris 266</div></div>
-<div class="lead-card"><div class="lc-cat">Blocks</div><div class="lc-val">239</div><div class="lc-team">Washington Aliens</div><div class="lc-sub">Bing Bong 225 &middot; Doodoo Water 216</div><div class="lc-sub low">Last: Byeontae Bandits 122</div></div>
-<div class="lead-card"><div class="lc-cat">Threes</div><div class="lc-val">624</div><div class="lc-team">Flint Tropics</div><div class="lc-sub">Byeontae Bandits 565 &middot; Torta Scientist 537</div><div class="lc-sub low">Last: Kamala Harris 426</div></div>
-<div class="lead-card"><div class="lc-cat">Field goal %</div><div class="lc-val">49.26%</div><div class="lc-team">Washington Aliens</div><div class="lc-sub">Who is Leroy James? 48.41% &middot; The Undertaker 47.95%</div><div class="lc-sub low">Last: Kamala Harris 45.19%</div></div>
-<div class="lead-card"><div class="lc-cat">Free throw %</div><div class="lc-val">81.32%</div><div class="lc-team">Doodoo Water</div><div class="lc-sub">Byeontae Bandits 81.29% &middot; Buze Cruise 80.94%</div><div class="lc-sub low">Last: The Undertaker 75.32%</div></div>
-<div class="lead-card"><div class="lc-cat">Turnovers (fewest)</div><div class="lc-val">514</div><div class="lc-team">Scrib Gooner</div><div class="lc-sub">Kamala Harris 524 &middot; Washington Aliens 528</div><div class="lc-sub low">Most: Doodoo Water 680</div></div>
-</div>
 <h2>Season results</h2>
 <p class="small">Every matchup so far, as category scores. Green is a win, red is a loss. Hover a cell for the opponent.</p>
 <div class="card flush"><div class="wrap"><table class="res"><tr><th>Team</th><th class="n">W1</th><th class="n">W2</th><th class="n">W3</th><th class="n">W4</th><th class="n">W5</th><th class="n">W6</th><th class="n">W7</th><th class="n">W8</th><th class="n">Total</th></tr>
@@ -657,6 +662,19 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <tr><td class="tm">Kamala Harris</td><td class="n l" title="vs Doodoo Water">4&ndash;5</td><td class="n d" title="vs The Undertaker">4&ndash;4&ndash;1</td><td class="n l" title="vs Scrib Gooner">1&ndash;8</td><td class="n l" title="vs Albert wants trades">4&ndash;5</td><td class="n w" title="vs Torta Scientist">6&ndash;3</td><td class="n l" title="vs Flint Tropics">3&ndash;6</td><td class="n l" title="vs Buze Cruise">3&ndash;6</td><td class="n l" title="vs Washington Aliens">0&ndash;9</td><td class="n"><b>25-46-1</b></td></tr>
 </table></div></div>
 
+<h2>Category leaders</h2>
+<p class="small">Season totals through Week 8. For turnovers, fewest wins. Field goal and free throw percentages come from each team’s total makes and attempts. The free throw race is razor close: Doodoo Water leads Byeontae Bandits by about three-hundredths of a percentage point.</p>
+<div class="lead-grid compact">
+<div class="lead-card"><div class="lc-cat">Points</div><div class="lc-val">5,042</div><div class="lc-team">Byeontae Bandits</div><div class="lc-sub">Flint Tropics 4,945 &middot; Torta Scientist 4,919</div><div class="lc-sub low">Last: The Undertaker 4,170</div></div>
+<div class="lead-card"><div class="lc-cat">Rebounds</div><div class="lc-val">1,788</div><div class="lc-team">Kamala Harris</div><div class="lc-sub">Doodoo Water 1,777 &middot; Bing Bong 1,768</div><div class="lc-sub low">Last: Byeontae Bandits 1,512</div></div>
+<div class="lead-card"><div class="lc-cat">Assists</div><div class="lc-val">1,311</div><div class="lc-team">Byeontae Bandits</div><div class="lc-sub">The Undertaker 1,288 &middot; Albert wants trades 1,242</div><div class="lc-sub low">Last: Washington Aliens 887</div></div>
+<div class="lead-card"><div class="lc-cat">Steals</div><div class="lc-val">316</div><div class="lc-team">Torta Scientist</div><div class="lc-sub">Scrib Gooner 313 &middot; Who is Leroy James? 312</div><div class="lc-sub low">Last: Kamala Harris 266</div></div>
+<div class="lead-card"><div class="lc-cat">Blocks</div><div class="lc-val">239</div><div class="lc-team">Washington Aliens</div><div class="lc-sub">Bing Bong 225 &middot; Doodoo Water 216</div><div class="lc-sub low">Last: Byeontae Bandits 122</div></div>
+<div class="lead-card"><div class="lc-cat">Threes</div><div class="lc-val">624</div><div class="lc-team">Flint Tropics</div><div class="lc-sub">Byeontae Bandits 565 &middot; Torta Scientist 537</div><div class="lc-sub low">Last: Kamala Harris 426</div></div>
+<div class="lead-card"><div class="lc-cat">Field goal %</div><div class="lc-val">49.26%</div><div class="lc-team">Washington Aliens</div><div class="lc-sub">Who is Leroy James? 48.41% &middot; The Undertaker 47.95%</div><div class="lc-sub low">Last: Kamala Harris 45.19%</div></div>
+<div class="lead-card"><div class="lc-cat">Free throw %</div><div class="lc-val">81.32%</div><div class="lc-team">Doodoo Water</div><div class="lc-sub">Byeontae Bandits 81.29% &middot; Buze Cruise 80.94%</div><div class="lc-sub low">Last: The Undertaker 75.32%</div></div>
+<div class="lead-card"><div class="lc-cat">Turnovers (fewest)</div><div class="lc-val">514</div><div class="lc-team">Scrib Gooner</div><div class="lc-sub">Kamala Harris 524 &middot; Washington Aliens 528</div><div class="lc-sub low">Most: Doodoo Water 680</div></div>
+</div>
 <h2>Luck leaderboard</h2>
 <p class="small">Expected wins compare each team’s weekly totals against all 11 opponents, as if it played everybody. Luck is actual minus expected, over all eight weeks. Positive means the schedule has been kind.</p>
 <div class="card flush"><div class="wrap"><table><tr><th>Team</th><th class="n">Expected</th><th class="n">Actual</th><th class="n">Luck</th></tr>
@@ -730,7 +748,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <div class="card pot"><div class="ch"><h3>Waiver Wire Warrior</h3><span class="amt">$50</span></div>
 <dl class="rules">
 <dt>The goal</dt><dd>Own the best free-agent or waiver pickup on the final roster.</dd>
-<dt>How it’s judged</dt><dd>An agreed end-of-season player ranking, decided later.</dd>
+<dt>How it’s judged</dt><dd>The league votes on how it’s judged at the end of the season, and the live list below shows who’s in the running.</dd>
 <dt>Counts</dt><dd>Players nobody drafted. Whoever holds the player at season’s end gets the credit, so a trade for him counts.</dd>
 <dt>Doesn’t count</dt><dd>Anyone drafted in the league, even if he was dropped and picked up later.</dd>
 </dl>
@@ -742,7 +760,6 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <div class="t5"><span class="tn">5</span><div><b>Wendell Carter Jr.</b> <span class="small">Byeontae Bandits</span><div class="small">12.7 PPG, 8.8 RPG.</div></div></div>
 </div>
 <details class="arch" style="margin-top:12px"><summary>Live: undrafted pickups now on rosters</summary><div id="wwLive" class="small">Loading…</div></details>
-<p class="small" style="margin-top:12px">Also watching: Cam Spencer (Scrib Gooner). Per-game numbers are from the early-December check, and every player listed is still on his roster. The final ranking decides the winner.</p>
 </div>
 <div class="card pot"><div class="ch"><h3>Diamond Hands</h3><span class="amt">$50</span></div>
 <dl class="rules">
@@ -807,8 +824,8 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <footer class="foot">Twelve teams. Nine categories. Zero dignity.</footer>
 <script>
 (function(){
-var ids=["home","preview","live","standings","season","league"];
-var sub={sidepots:"league",prizes:"league",rules:"league"};
+var ids=["home","preview","stephen","standings","season","league"];
+var sub={sidepots:"league",prizes:"league",rules:"league",live:"preview"};
 
 var LIVE_URL="https://chingoo-live.9cat.workers.dev/api/live",lvT=0;
 var CATS=[[0,"PTS"],[6,"REB"],[3,"AST"],[2,"STL"],[1,"BLK"],[17,"3PM"],[19,"FG%"],[20,"FT%"],[11,"TO"]];
@@ -847,20 +864,29 @@ function pc(x){x=+x||0;return Math.round((x<=1?x*100:x))}
 var h=c.slice(0,5).map(function(w,i){var a=w.avg;return '<div class="t5"><span class="tn">'+(i+1)+'</span><div><b>'+esc(w.player)+'</b> <span class="small">'+esc(w.team)+'</span><div class="small">'+(+a.pts).toFixed(1)+' PPG, '+(+a.reb).toFixed(1)+' RPG, '+(+a.ast).toFixed(1)+' APG, '+(+a.stl).toFixed(1)+' SPG, '+pc(a.fg)+'% FG</div></div></div>'}).join("");
 document.getElementById("wwTop").innerHTML=h;document.getElementById("wwStamp").textContent="· live, ranked by 9-cat value"}
 var LD=null;
+var WK0=Date.UTC(2026,11,14,8);
+function nm(x){return String(x||"").trim().toLowerCase()}
 function paintLive(d){
-var ij={};(d.injuries||[]).filter(function(x){return x.slot!==13}).forEach(function(x){(ij[x.team]=ij[x.team]||[]).push(x)});
-function inj(n){var a=ij[n]||[];return a.map(function(x){return '<b>'+esc(x.player)+'</b> '+esc(x.status)}).join(" · ")}
-var h='<div class="lv-t" style="text-align:center">Scoreboard · Week '+esc(d.week)+'</div>';
-h+=rows(d.scoreboard||[],function(m){
-var hw=m.home.wins||0,aw=m.away.wins||0;
-var pills=CATS.map(function(c){var r=(m.home.stats&&m.home.stats[c[0]])||{};var res=r.result;
- var cls=res==="WIN"?"h":res==="LOSS"?"a":"";return '<span class="lv-p '+cls+'">'+c[1]+'</span>'}).join("");
-var a=inj(m.home.name),b=inj(m.away.name),ih="";
-if(a||b)ih='<div class="lv-i">'+(a?esc(m.home.name)+': '+a:"")+(a&&b?'<br>':"")+(b?esc(m.away.name)+': '+b:"")+'</div>';
-return '<div class="lv-m"><div class="lv-h"><span>'+esc(m.home.name)+'</span><span class="lv-s">'+hw+'–'+aw+'</span><span>'+esc(m.away.name)+'</span></div><div class="lv-c">'+pills+'</div>'+ih+'</div>'});
-h+='<p class="lv-note" style="text-align:center">Green = left team winning that category, red = right team winning it. Injuries shown are active-lineup players this week.</p>';
-h+='<div class="lv-t" style="text-align:center">Pickups &amp; drops</div>'+rows(d.feed||[],function(f){var add=f.type==="ADD";return '<div class="lv-r"><span><span class="'+(add?"lv-add":"lv-drop")+'">'+(add?"ADD":"DROP")+'</span> '+esc(f.player)+'</span><span>'+esc(f.team)+'</span></div>'});
-document.getElementById("lvBody").innerHTML=h;
+var ij={};(d.injuries||[]).filter(function(x){return x.slot!==13}).forEach(function(x){(ij[nm(x.team)]=ij[nm(x.team)]||[]).push(x)});
+function inj(n){return (ij[nm(n)]||[]).map(function(x){return '<b>'+esc(x.player)+'</b> '+esc(x.status)}).join(" · ")}
+var ahead=0,total=0;
+document.querySelectorAll(".lv-slot").forEach(function(el){
+var l=nm(el.getAttribute("data-l")),r=nm(el.getAttribute("data-r")),pick=nm(el.getAttribute("data-pick"));
+var m=null,flip=false;(d.scoreboard||[]).forEach(function(x){if(nm(x.home.name)===l&&nm(x.away.name)===r)m=x;else if(nm(x.home.name)===r&&nm(x.away.name)===l){m=x;flip=true}});
+if(!m)return;
+var lw=(flip?m.away.wins:m.home.wins)||0,rw=(flip?m.home.wins:m.away.wins)||0;
+var pills=CATS.map(function(c){var res=(m.home.stats&&m.home.stats[c[0]]||{}).result;if(flip)res=res==="WIN"?"LOSS":res==="LOSS"?"WIN":res;return '<span class="lv-p '+(res==="WIN"?"h":res==="LOSS"?"a":"")+'">'+c[1]+'</span>'}).join("");
+var ln=el.getAttribute("data-l"),rn=el.getAttribute("data-r");
+var status,pickAhead=null;
+if(lw===rw)status='Tied, so Stephen’s pick is level.';else{var lead=lw>rw?l:r;pickAhead=(lead===pick);status='<b>'+esc(lw>rw?ln:rn)+'</b> leads. Stephen’s pick is '+(pickAhead?'ahead.':'behind.')}
+total++;if(pickAhead)ahead++;
+var a=inj(ln),b=inj(rn),ih="";
+if(a||b)ih='<div class="lv-i">'+(a?esc(ln)+': '+a:"")+(a&&b?'<br>':"")+(b?esc(rn)+': '+b:"")+'</div>';
+el.innerHTML='<div class="lv-h"><span>Live</span><span class="lv-s">'+lw+'–'+rw+'</span><span></span></div><div class="lv-c">'+pills+'</div><p class="lv-line">'+status+'</p>'+ih});
+var sr=document.getElementById("stRec");if(sr&&total)sr.textContent="Right now he’s ahead in "+ahead+" of his "+total+" picks. It won’t last.";var s2=document.getElementById("stRec2");if(s2&&total)s2.textContent="Week 9 live: ahead in "+ahead+" of "+total+" picks.";
+var mv=(d.feed||[]).filter(function(f){return f.when>=WK0});
+var cnt=document.getElementById("wkCount");if(cnt)cnt.textContent=mv.length+" adds and drops since Monday, newest first.";
+var box=document.getElementById("wkMoves");if(box)box.innerHTML=mv.length?rows(mv,function(f){var add=f.type==="ADD";return '<div class="lv-r"><span><span class="'+(add?"lv-add":"lv-drop")+'">'+(add?"ADD":"DROP")+'</span> '+esc(f.player)+'</span><span>'+esc(f.team)+'</span></div>'}):'<p class="small">No moves yet this week.</p>';
 document.getElementById("lvStamp").textContent="Live from ESPN · updated "+ago(d.updated)}
 function paintPots(d){
 var sl=document.getElementById("stLive");if(sl&&d.scoreboard&&d.scoreboard.length){sl.innerHTML=rows(d.scoreboard,function(m){var a=m.home.wins||0,b=m.away.wins||0;var t=a===b?'<b>'+esc(m.home.name)+'</b> and '+esc(m.away.name)+' are tied':(a>b?'<b>'+esc(m.home.name)+'</b> leads '+esc(m.away.name):'<b>'+esc(m.away.name)+'</b> leads '+esc(m.home.name));return '<div class="row"><span>'+t+'</span><b>'+Math.max(a,b)+'&ndash;'+Math.min(a,b)+'</b></div>'});document.getElementById("stNote").textContent="Live from ESPN, "+ago(d.updated)+". Final results land Sunday."}
@@ -881,7 +907,7 @@ if(ids.indexOf(tab)<0){tab="home";h="home"}
 ids.forEach(function(i){document.getElementById(i).classList.toggle("on",i===tab)});
 var links=document.querySelectorAll("#nav a");
 for(var k=0;k<links.length;k++){var on=links[k].getAttribute("href")==="#"+tab;links[k].classList.toggle("on",on);if(on){links[k].setAttribute("aria-current","page")}else{links[k].removeAttribute("aria-current")}}
-if(tab==="live"||tab==="league"||tab==="standings")loadLive();
+if(tab==="preview"||tab==="league")loadLive();
 if(sub[h]){var el=document.getElementById(h);if(el)el.scrollIntoView()}else{window.scrollTo(0,0)}
 }
 window.addEventListener("hashchange",show);show();
