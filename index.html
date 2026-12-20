@@ -564,6 +564,20 @@ details.rulesdd dl.rules{margin-top:4px}
 .duo.duo-prize{align-items:stretch;gap:16px 18px}
 #prizes>.card,#rules>.card{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin-top:10px}
 #prizes h2,#rules h2{margin-top:0}
+</style><style id="bar3">
+/* bar on the far left of the highlighted row; every first column has the same indent */
+td.tm.mine{box-shadow:none!important}
+tr.mine-row td:first-child{box-shadow:inset 3px 0 0 var(--you)!important}
+#standings table td:first-child,#standings table th:first-child,#season table td:first-child,#season table th:first-child{padding-left:12px!important}
+#season table td.tm,#season table th:first-child{padding-left:12px!important}
+#stTable td.tm,#stTable th:nth-child(2){padding-left:0!important}
+@media(max-width:560px){
+#stTable tr.mine-row td:first-child{box-shadow:none!important}
+#stTable td.tm.mine{box-shadow:inset 3px 0 0 var(--you)!important}
+#stTable td.tm,#stTable th:nth-child(2){padding-left:12px!important}
+}
+/* no divider above prize pool */
+.duo.duo-prize{border-top:0!important;margin-top:24px!important;padding-top:0!important}
 </style></head>
 <body>
 <header><div class="brand"><h1 class="site"><span>Chingoo</span> League</h1><div class="brandright"><button id="myBtn" class="tbtn mybtn" type="button" aria-haspopup="dialog">My team</button><button id="themeBtn" class="tbtn" type="button" aria-label="Switch between light and dark">Light</button><div class="stamp">Updated Dec 18, 2026 &middot; through Week 8 &middot; Week 9 in progress</div></div></div></header>
