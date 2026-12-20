@@ -407,6 +407,11 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 details.rival{margin:14px 0 0;border-top:1px solid var(--hair);padding-top:2px}
 details.rival summary{cursor:pointer;font:500 12px "DM Mono",ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;padding:14px 0;min-height:44px;display:flex;align-items:center;list-style-position:inside}
 details.rival summary:hover{color:var(--rust-t,var(--ink))}
+details.rival summary{justify-content:space-between;list-style:none}
+details.rival summary::-webkit-details-marker{display:none}
+details.rival summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease;flex:none;margin-right:4px}
+details.rival[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+@media (prefers-reduced-motion:reduce){details.rival summary::after{transition:none}}
 details.rival summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .rvb{padding:2px 0 8px}
 .rvb .rvh{font-size:13px;color:var(--mute);margin:0 0 12px}
@@ -1149,9 +1154,33 @@ var rn=document.querySelector("#serec + p.small");if(rn)rn.textContent="Single-w
 renderLuck(d);renderStand(d,null);
 if(window.chingooRivals)window.chingooRivals();
 }
-function go(){try{fetch(API).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&d.weeks>=1){render(d);try{fetch(API.replace("season","odds")).then(function(r){return r.json()}).then(function(o){renderStand(d,o)}).catch(function(){})}catch(e){}}}).catch(function(){})}catch(e){}}
+function renderPreview(v){
+if(!v||!v.ok||!v.games)return;
+var arts=document.querySelectorAll("#preview article.match"),plan=[];
+for(var i=0;i<arts.length;i++){
+var a=arts[i],sl=a.querySelector(".lv-slot");if(!sl)return;
+var L=sl.getAttribute("data-l"),R=sl.getAttribute("data-r"),pk=sl.getAttribute("data-pick"),g=null;
+for(var j=0;j<v.games.length;j++){var x=v.games[j];if((x.h===L&&x.a===R)||(x.h===R&&x.a===L)){g=x;break}}
+if(!g)return;
+var lw=g.h===L?g.hw:1-g.hw,le=g.h===L?g.he:9-g.he;
+plan.push({a:a,L:L,R:R,pk:pk,lw:lw,le:le});
+}
+plan.forEach(function(m){
+var lp=Math.round(m.lw*100),rp=100-lp,a=m.a;
+var tag=a.querySelector(".tag");if(tag)tag.innerHTML="EXPECTED CATEGORY SCORE "+m.le.toFixed(1)+"&ndash;"+(9-m.le).toFixed(1);
+var pt=a.querySelector(".pteams");
+if(pt)pt.innerHTML="<span>"+m.L+" <b class=\""+(lp>=50?"hi":"lo")+"\">"+lp+"%</b></span><span><b class=\""+(rp>50?"hi":"lo")+"\">"+rp+"%</b> "+m.R+"</span>";
+var bar=a.querySelector(".pbar");
+if(bar){bar.className="pbar "+(lp>=50?"a-win":"b-win");var bi=bar.querySelector("i");if(bi)bi.style.width=lp+"%"}
+var top=a.querySelector(".top"),vd=top&&top.querySelector(".verdict");
+var fav=lp>=50?m.L:m.R,upset=m.pk&&m.pk!==fav&&lp!==50;
+if(upset&&!vd&&top){var sp=document.createElement("span");sp.className="verdict v-upset";sp.textContent="Upset special";top.appendChild(sp)}
+else if(!upset&&vd&&vd.classList.contains("v-upset"))vd.parentNode.removeChild(vd);
+});
+}
+function go(){try{fetch(API).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&d.weeks>=1){render(d);try{fetch(API.replace("season","odds")).then(function(r){return r.json()}).then(function(o){renderStand(d,o)}).catch(function(){})}catch(e){}try{fetch(API.replace("season","preview")).then(function(r){return r.json()}).then(function(v){renderPreview(v)}).catch(function(){})}catch(e){}}}).catch(function(){})}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
-window.chingooSeasonRender=render;
+window.chingooSeasonRender=render;window.chingooPreviewRender=renderPreview;
 })();
 </script>
 </body>
