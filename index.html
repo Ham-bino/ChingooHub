@@ -529,16 +529,30 @@ details.rival{border-top:1px solid var(--rule)}
 #sidepots .t5 .small{font-size:12.5px;margin-top:1px}
 #sidepots .row{padding-top:7px!important;padding-bottom:7px!important;font-size:13.5px}
 </style><style>#stTable td.lk.pos{color:#5fc08a}#stTable td.lk.neg{color:#e58f78}:root[data-theme="light"] #stTable td.lk.pos{color:#1f7a4a}:root[data-theme="light"] #stTable td.lk.neg{color:#b9461f}</style><style>.row.mine-row,.rc.mine-row,.wc.mine-row{padding-left:10px!important;padding-right:10px!important;margin-left:-10px;margin-right:-10px}</style><style id="mine2">
-td.tm.mine{box-shadow:none!important}
-tr.mine-row td:first-child{box-shadow:inset 3px 0 0 var(--you)}
-#standings table td:first-child,#standings table th:first-child,#season table td:first-child,#season table th:first-child{padding-left:12px!important}
-.row.mine-row,.rc.mine-row,.wc.mine-row{padding-left:14px!important;padding-right:14px!important;margin-left:-14px;margin-right:-14px}
-@media(max-width:560px){
-#stTable tr.mine-row td:first-child{box-shadow:none}
-#stTable td.tm.mine{box-shadow:inset 3px 0 0 var(--you)!important}
-#stTable td.tm,#stTable th:nth-child(2){padding-left:12px!important}
-}
-#prizes,#rules{border-top:1px solid var(--rule);margin-top:40px;padding-top:30px}
+/* bar sits on the team cell, text starts a few px after it, all team cells share the same indent */
+td.tm.mine{box-shadow:inset 3px 0 0 var(--you)!important}
+tr.mine-row td:first-child{box-shadow:none}
+#season table td.tm,#season table th:first-child,#stTable td.tm,#stTable th:nth-child(2){padding-left:9px!important}
+.row.mine-row,.rc.mine-row,.wc.mine-row{padding-left:9px!important;padding-right:9px!important;margin-left:-9px;margin-right:-9px}
+/* one divider above prize pool and rules */
+#prizes,#rules{border-top:0;margin-top:0;padding-top:0}
+.duo.duo-prize{border-top:1px solid var(--rule);margin-top:40px;padding-top:30px}
+/* side pots: more air */
+#sidepots .card.pot{padding:24px 0 28px!important;margin-top:6px}
+#sidepots dl.rules{gap:14px 14px;margin:14px 0 4px}
+#sidepots dl.rules dd{line-height:1.6}
+#sidepots .sublabel{margin:22px 0 8px;padding-top:16px}
+#sidepots .t5{padding:10px 0}
+#sidepots .row{padding-top:9px!important;padding-bottom:9px!important}
+</style><style id="rdd">
+details.rulesdd{margin:6px 0 2px}
+details.rulesdd summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font:500 11px "DM Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:10px 0}
+details.rulesdd summary::-webkit-details-marker{display:none}
+details.rulesdd summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease;flex:none;margin-right:4px}
+details.rulesdd[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+details.rulesdd summary:hover{color:var(--ink)}
+details.rulesdd dl.rules{margin-top:4px}
+@media (prefers-reduced-motion:reduce){details.rulesdd summary::after{transition:none}}
 </style></head>
 <body>
 <header><div class="brand"><h1 class="site"><span>Chingoo</span> League</h1><div class="brandright"><button id="myBtn" class="tbtn mybtn" type="button" aria-haspopup="dialog">My team</button><button id="themeBtn" class="tbtn" type="button" aria-label="Switch between light and dark">Light</button><div class="stamp">Updated Dec 18, 2026 &middot; through Week 8 &middot; Week 9 in progress</div></div></div></header>
@@ -807,12 +821,12 @@ tr.mine-row td:first-child{box-shadow:inset 3px 0 0 var(--you)}
 <h2>Side pots</h2>
 <p class="small">Four awards, $50 each. Updated Dec 18.</p>
 <div class="card pot"><div class="ch"><h3>Waiver Wire Warrior</h3><span class="amt">$50</span></div>
-<dl class="rules">
+<details class="rulesdd"><summary>How it works</summary><dl class="rules">
 <dt>The goal</dt><dd>Own the best free-agent or waiver pickup on the final roster.</dd>
 <dt>How it’s judged</dt><dd>The league votes on how it’s judged at the end of the season, and the live list below shows who’s in the running.</dd>
 <dt>Counts</dt><dd>Players nobody drafted. Whoever holds the player at season’s end gets the credit, so a trade for him counts.</dd>
 <dt>Doesn’t count</dt><dd>Anyone drafted in the league, even if he was dropped and picked up later.</dd>
-</dl>
+</dl></details>
 <div class="sublabel">Top 5 potential <span class="bd live">Live</span> <span class="small" id="wwStamp"></span></div>
 <div id="wwTop"><div class="t5"><span class="tn">1</span><div><b>Ajay Mitchell</b> <span class="small">Doodoo Water</span><div class="small">17.5 PPG, 3.8 APG, 49% FG. The most-owned of the group.</div></div></div>
 <div class="t5"><span class="tn">2</span><div><b>Jalen Smith</b> <span class="small">The Undertaker</span><div class="small">14.5 PPG, 7.4 RPG, 54% FG, 41% from three.</div></div></div>
@@ -823,11 +837,11 @@ tr.mine-row td:first-child{box-shadow:inset 3px 0 0 var(--you)}
 <details class="arch" style="margin-top:12px"><summary>Live: undrafted pickups now on rosters</summary><div id="wwLive" class="small">Loading…</div></details>
 </div>
 <div class="card pot"><div class="ch"><h3>Diamond Hands</h3><span class="amt">$50</span></div>
-<dl class="rules">
+<details class="rulesdd"><summary>How it works</summary><dl class="rules">
 <dt>The goal</dt><dd>Keep the most of your own original draft picks on your roster, out of 13.</dd>
 <dt>Counts</dt><dd>Your own picks. If you drop one and re-add him, he still counts.</dd>
 <dt>Doesn’t count</dt><dd>Players someone else drafted that you picked up from waivers.</dd>
-</dl>
+</dl></details>
 <div class="sublabel">Standings <span class="bd live">Live</span> <span class="small" id="dhStamp"></span></div>
 <div id="dhLive"><div class="row"><span>Albert wants trades</span><b>11</b></div>
 <div class="row"><span>Who is Leroy James?, The Undertaker, Flint Tropics, Bing Bong, Byeontae Bandits</span><b>10</b></div>
@@ -836,24 +850,24 @@ tr.mine-row td:first-child{box-shadow:inset 3px 0 0 var(--you)}
 <div class="row"><span>Scrib Gooner</span><b>6</b></div></div>
 </div>
 <div class="card pot"><div class="ch"><h3>The Instigator</h3><span class="amt">$50</span></div>
-<dl class="rules">
+<details class="rulesdd"><summary>How it works</summary><dl class="rules">
 <dt>The goal</dt><dd>Complete the most trades.</dd>
 <dt>Counts</dt><dd>The number of completed trades. How many players move doesn’t matter.</dd>
 <dt>Doesn’t count</dt><dd>Free-agent swaps, or anything that doesn’t complete.</dd>
-</dl>
+</dl></details>
 <div class="sublabel">Standings <span class="bd live">Live</span></div>
 <div id="inLive"><div class="row"><span>Scrib Gooner, Torta Scientist (Week 3)</span><b>1</b></div>
 <p class="small" style="margin-top:10px">No trades since Week 3.</p></div>
 </div>
 <div class="card pot"><div class="ch"><h3>Lower Bracket Champion</h3><span class="amt">$50</span></div>
-<dl class="rules">
+<details class="rulesdd"><summary>How it works</summary><dl class="rules">
 <dt>The goal</dt><dd>Win the consolation bracket.</dd>
 <dt>Who plays</dt><dd>The six teams that miss the playoffs.</dd>
 <dt>Status</dt><dd>TBD until the playoffs start. Seeds 7&ndash;12 right now: Albert wants trades, Byeontae Bandits, Buze Cruise, Scrib Gooner, The Undertaker, Kamala Harris.</dd>
-</dl>
+</dl></details>
 </div>
 </div>
-<div class="duo">
+<div class="duo duo-prize">
 <div id="prizes" class="sub">
 <h2>Prize pool</h2>
 <p>Buy-in is $150 per team. The team that finishes last in the lower bracket playoff pays an extra $150 at season end, for a total pot of $1,950. The lower bracket starts when the playoffs do, so nobody owes it yet.</p>
