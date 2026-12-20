@@ -431,6 +431,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <style>.lv-slot{margin:14px 0;padding:12px 0 2px;border-top:1px dashed var(--rule)}.lv-slot .lv-h{font-size:14px}.lv-line{text-align:center;font-size:13px;margin:8px 0 0;color:var(--mute)}.lv-line b{color:var(--ink)}</style>
 <style>.tk-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;margin-right:6px;vertical-align:middle;background:var(--soft);color:var(--mute)}#stReacts .rc{padding:9px 0;border-top:1px solid var(--hair)}#stReacts .rc:first-child{border-top:0;padding-top:0}</style>
 <style>.note{color:var(--mute);font-size:12.5px;line-height:1.5;margin:6px 0 14px;max-width:64ch}.pm{padding:14px 16px;margin:6px 0 14px}.pm p{margin:0;font-size:14px;line-height:1.5}.pm .eyebrow{margin-bottom:6px}.pm .pm-r{margin-top:8px;font-size:13px;color:var(--mute)}nav a span{text-align:center;line-height:1.1}</style>
+<style>.bd{display:inline-block;font:500 10.5px "DM Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);vertical-align:middle;white-space:nowrap}.bd.live{color:var(--accent);border-color:var(--accent)}.bd.live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px}.bdrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}.bdrow .bd{font-size:10px;padding:1px 8px;line-height:1.6}.sublabel .bd{margin-left:6px}</style>
 </head>
 <body>
 <header><div class="brand"><h1 class="site"><span>Chingoo</span> League</h1><div class="brandright"><button id="themeBtn" class="tbtn" type="button" aria-label="Switch between light and dark">Light</button><div class="stamp">Updated Dec 18, 2026 &middot; through Week 8 &middot; Week 9 in progress</div></div></div></header>
@@ -444,6 +445,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 </nav>
 <main>
 <section id="home">
+<div class="bdrow"><span class="bd">Updated Mondays</span></div>
 <figure class="cover">
 <svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art: a flying saucer marked 9-0 beams up a basketball, next to a missing poster for nine categories last seen with Kamala Harris.">
 <rect width="1000" height="440" style="fill:var(--card)"/>
@@ -550,6 +552,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 </section>
 <section id="preview">
 <h2>Week 9: preview and live</h2>
+<div class="bdrow"><span class="bd live">Live scores</span><span class="bd">Picks: Mondays</span></div>
 <p class="lv-note" id="lvStamp">Loading live ESPN scores…</p>
 <p class="note">Win chances come from a model that rates every team in all nine categories using eight weeks of results. They’re pre-week estimates and don’t update during the week. The live score sits under each pick.</p>
 <article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.6&ndash;4.4</div></div><div class="pteams"><span>Torta Scientist <b class="hi">53%</b></span><span><b class="lo">47%</b> Doodoo Water</span></div><div class="pbar a-win"><i style="width:53%"></i></div><p class="small"><b>Key battle:</b> Assists, a true coin flip. Torta leans on turnovers and field goals, Doodoo on rebounds and free throws.</p><div class="lv-slot" data-l="Torta Scientist" data-r="Doodoo Water" data-pick="Torta Scientist"><p class="live behind"><b>Live:</b> Doodoo Water leads 6&ndash;3 through Thursday night. Stephen’s pick is behind, and Stephen blames the schedule.</p></div>
@@ -571,6 +574,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <section id="stephen">
 <div class="eyebrow">Unfiltered</div>
 <h2>Stephen AI Smith</h2>
+<div class="bdrow"><span class="bd">Updated by Stephen</span></div>
 <p class="lede">Nobody asked. Everybody’s reading.</p>
 <h3 style="margin-top:30px">Weekly news</h3>
 <p class="note" id="rcNote">My take on the week’s biggest news. Loading…</p>
@@ -594,6 +598,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 </section>
 <section id="standings">
 <h2>Standings and power rankings</h2>
+<div class="bdrow"><span class="bd">Updated Mondays</span></div>
 <div class="tiles">
 <div class="tile"><div class="lc-cat">Current week</div><div class="lc-val">Week 9</div></div>
 <div class="tile"><div class="lc-cat">Weeks left</div><div class="lc-val">9/17</div><div class="lc-sub">including this week, before playoffs</div></div>
@@ -628,6 +633,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 </section>
 <section id="season">
 <h2>Season results</h2>
+<div class="bdrow"><span class="bd">Updated Mondays</span></div>
 <p class="small">Every matchup so far, as category scores. Green is a win, red is a loss. Hover a cell for the opponent.</p>
 <div class="card flush"><div class="wrap"><table class="res"><tr><th>Team</th><th class="n">W1</th><th class="n">W2</th><th class="n">W3</th><th class="n">W4</th><th class="n">W5</th><th class="n">W6</th><th class="n">W7</th><th class="n">W8</th><th class="n">Total</th></tr>
 <tr><td class="tm">Doodoo Water</td><td class="n w" title="vs Kamala Harris">5&ndash;4</td><td class="n w" title="vs Buze Cruise">8&ndash;1</td><td class="n w" title="vs The Undertaker">6&ndash;3</td><td class="n w" title="vs Washington Aliens">5&ndash;4</td><td class="n w" title="vs Scrib Gooner">7&ndash;2</td><td class="n l" title="vs Bing Bong">4&ndash;5</td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n w" title="vs Byeontae Bandits">5&ndash;4</td><td class="n"><b>45-27</b></td></tr>
@@ -734,7 +740,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <dt>Counts</dt><dd>Players nobody drafted. Whoever holds the player at season’s end gets the credit, so a trade for him counts.</dd>
 <dt>Doesn’t count</dt><dd>Anyone drafted in the league, even if he was dropped and picked up later.</dd>
 </dl>
-<div class="sublabel">Top 5 potential <span class="small" id="wwStamp"></span></div>
+<div class="sublabel">Top 5 potential <span class="bd live">Live</span> <span class="small" id="wwStamp"></span></div>
 <div id="wwTop"><div class="t5"><span class="tn">1</span><div><b>Ajay Mitchell</b> <span class="small">Doodoo Water</span><div class="small">17.5 PPG, 3.8 APG, 49% FG. The most-owned of the group.</div></div></div>
 <div class="t5"><span class="tn">2</span><div><b>Jalen Smith</b> <span class="small">The Undertaker</span><div class="small">14.5 PPG, 7.4 RPG, 54% FG, 41% from three.</div></div></div>
 <div class="t5"><span class="tn">3</span><div><b>Anthony Black</b> <span class="small">The Undertaker</span><div class="small">14.7 PPG, 5.1 APG, 1.7 SPG.</div></div></div>
@@ -749,7 +755,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <dt>Counts</dt><dd>Your own picks. If you drop one and re-add him, he still counts.</dd>
 <dt>Doesn’t count</dt><dd>Players someone else drafted that you picked up from waivers.</dd>
 </dl>
-<div class="sublabel">Standings <span class="small" id="dhStamp"></span></div>
+<div class="sublabel">Standings <span class="bd live">Live</span> <span class="small" id="dhStamp"></span></div>
 <div id="dhLive"><div class="row"><span>Albert wants trades</span><b>11</b></div>
 <div class="row"><span>Who is Leroy James?, The Undertaker, Flint Tropics, Bing Bong, Byeontae Bandits</span><b>10</b></div>
 <div class="row"><span>Doodoo Water, Washington Aliens, Kamala Harris, Buze Cruise</span><b>9</b></div>
@@ -762,7 +768,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <dt>Counts</dt><dd>The number of completed trades. How many players move doesn’t matter.</dd>
 <dt>Doesn’t count</dt><dd>Free-agent swaps, offers, or declined trades.</dd>
 </dl>
-<div class="sublabel">Standings</div>
+<div class="sublabel">Standings <span class="bd live">Live</span></div>
 <div id="inLive"><div class="row"><span>Scrib Gooner, Torta Scientist (Week 3)</span><b>1</b></div>
 <div class="row"><span>Everyone else</span><b>0</b></div>
 <p class="small" style="margin-top:10px">No trades since Week 3.</p></div>
