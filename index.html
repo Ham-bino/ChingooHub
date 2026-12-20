@@ -859,8 +859,10 @@ function loadScores(){fetch("https://chingoo-live.9cat.workers.dev/api/nba").the
 var FB={edition:"",breaking:null,sections:[]};
 function renderNews(d){var el=document.getElementById("stNews");if(!el)return;
  function it(x){return '<div class="rc">'+(x.tag?'<span class="tg">'+x.tag+'</span>':'')+'<span class="hd">'+x.h+'</span>'+(x.d?'<div class="dk">'+x.d+'</div>':'')+(x.q?'<div class="qp"><b>Stephen:</b> '+x.q+'</div>':'')+'</div>'}
- var h='';if(d.breaking)h+='<div class="card brk"><div class="eyebrow">Breaking</div>'+it(d.breaking)+'</div>';
- (d.sections||[]).forEach(function(s){if(s.key==="daily"&&s.items&&s.items.length){h+='<h3 style="margin-top:22px">Daily News</h3><div class="card seg">'+s.items.slice(0,6).map(it).join("")+'</div><div class="rdsc" id="rdScores"></div>'}});
+ var h='';
+ var all=(d.breaking?[d.breaking]:[]);(d.sections||[]).forEach(function(s){if(s.key==="daily"||s.key==="week")all=all.concat(s.items||[])});
+ (function(){var items=all.filter(function(x){return String(x.tag).indexOf("FINAL")!==0&&x.tag!=="COACH"}).slice(0,10);if(items.length)h+='<h3 style="margin-top:22px">Newsroom</h3><div class="card seg">'+items.map(it).join("")+'</div>'})();
+ h+='<div class="rdsc" id="rdScores"></div>';
  if(!h)h='<div class="card seg"><div class="rc">Quiet day. Nothing to report yet.</div></div>';
  el.innerHTML=h;var dl=document.getElementById("stDate");if(dl)dl.textContent=d.edition||"";loadScores()}
 renderNews(FB);
@@ -876,12 +878,12 @@ if(Date.now()-wkT<60000)return;wkT=Date.now();
 var n=document.getElementById("wkNote");
 fetch("https://chingoo-live.9cat.workers.dev/api/weekly").then(function(r){return r.json()}).then(function(d){
  if(!d||!d.ok)throw new Error(d&&d.error||"none");
- function card(x){return '<div class="wc"><div class="wh"><span class="rk">'+x.rank+'</span><b>'+x.player+'</b></div><div class="wt">'+x.team+' · '+x.gp+' GP</div><div class="ws">'+x.line+'</div><div class="wb"><b>Best day</b> '+x.best+'</div><div class="wr">'+x.reason+'</div></div>'}
+ function card(x,k){var rs=k==='s'?x.reason.replace(/Strongest:[^.]*\.\s*/,''):x.reason;return '<div class="wc"><div class="wh"><span class="rk">'+x.rank+'</span><b>'+x.player+'</b></div><div class="wt">'+x.team+' · '+x.gp+' GP</div><div class="ws">'+x.line+'</div>'+(k==='s'?'<div class="wb"><b>Best day</b> '+x.best+'</div>':'')+(k==='s'?'':'<div class="wr">'+rs+'</div>')+'</div>'}
  if(d.empty||!d.studs.length){n.textContent="Not enough games played yet this week.";return}
  var v=d.verified||{};
  n.textContent="Week "+d.week+" to date, "+d.days+" of "+d.total+" days counted. Active lineup slots only, ranked by nine-category value (z-scores, FG% and FT% weighted by volume, fewer TO is better). "+(v.total?"Totals tie out to ESPN for "+(v.ok===v.total?"all "+v.total:v.ok+" of "+v.total)+" teams"+(v.through?" through "+v.through:"")+".":"");
- document.getElementById("wkS").innerHTML=d.studs.map(card).join("");
- document.getElementById("wkD").innerHTML=d.duds.map(card).join("")}).catch(function(e){wkT=0;n.textContent="Weekly numbers are taking a break ("+(e&&e.message?e.message:"unknown")+"). Try again in a minute."})}
+ document.getElementById("wkS").innerHTML=d.studs.map(function(x){return card(x,"s")}).join("");
+ document.getElementById("wkD").innerHTML=d.duds.map(function(x){return card(x,"d")}).join("")}).catch(function(e){wkT=0;n.textContent="Weekly numbers are taking a break ("+(e&&e.message?e.message:"unknown")+"). Try again in a minute."})}
 var LD=null;
 var WK0=Date.UTC(2026,11,14,8);
 function nm(x){return String(x||"").trim().toLowerCase()}
