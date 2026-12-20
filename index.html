@@ -432,30 +432,44 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <style>.tk-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;margin-right:6px;vertical-align:middle;background:var(--soft);color:var(--mute)}#stReacts .rc{padding:9px 0;border-top:1px solid var(--hair)}#stReacts .rc:first-child{border-top:0;padding-top:0}</style>
 <style>.note{color:var(--mute);font-size:12.5px;line-height:1.5;margin:6px 0 14px;max-width:64ch}.pm{padding:14px 16px;margin:6px 0 14px}.pm p{margin:0;font-size:14px;line-height:1.5}.pm .eyebrow{margin-bottom:6px}.pm .pm-r{margin-top:8px;font-size:13px;color:var(--mute)}nav a span{text-align:center;line-height:1.1}</style>
 <style>.bd{display:inline-block;font:500 10.5px "DM Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);vertical-align:middle;white-space:nowrap}.bd.live{color:var(--accent);border-color:var(--accent)}.bd.live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px}.bdrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}.bdrow .bd{font-size:10px;padding:1px 8px;line-height:1.6}.sublabel .bd{margin-left:6px}</style>
+<style>nav a .sh{display:none}@media (max-width:720px){nav a .lg{display:none}nav a .sh{display:inline}nav{padding-left:4px;padding-right:4px;gap:0}nav a{font-size:10.5px;letter-spacing:.02em;min-width:0;padding:6px 1px}nav a .ic{width:24px;height:24px}}</style>
+<style>b,strong{font-weight:600}.rc b{color:var(--ink)}</style>
+<style>#stHL .rc,#stWire .rc,#stBW .rc{padding:12px 0;border-top:1px solid var(--hair);line-height:1.6;font-size:15px}#stHL .rc:first-child,#stWire .rc:first-child,#stBW .rc:first-child{border-top:0;padding-top:0}#stHL .rc:last-child,#stWire .rc:last-child,#stBW .rc:last-child{padding-bottom:0}</style>
+<style>.pmini{margin-left:auto;border:1px solid var(--rule);border-radius:10px;padding:5px 10px;text-align:right;line-height:1.3}.pmini .pl{font:500 9.5px "DM Mono",ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}.pmini .pv{font-size:13px;font-weight:600}</style>
+<style>#stNba .rc,#stLg .rc{padding:11px 0;border-top:1px solid var(--hair);line-height:1.6;font-size:15px}#stNba .rc:first-child,#stLg .rc:first-child{border-top:0;padding-top:4px}#stRd .sublabel{margin:22px 0 6px}.rdsc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rdsc .gl{width:100%;font:500 10px "DM Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.gm{font:500 11px "DM Mono",ui-monospace,monospace;border:1px solid var(--rule);border-radius:8px;padding:3px 8px;color:var(--mute)}.gm .w{color:var(--ink);font-weight:600}</style>
+<style>.dl{font:500 11px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:2px 0 14px}.brk{padding:14px 16px;margin:6px 0 0;border-left:3px solid var(--accent)}.brk .eyebrow{margin-bottom:8px}#stNews .rc{padding:11px 0;border-top:1px solid var(--hair)}#stNews .rc:first-child{border-top:0;padding-top:0}#stNews .rc:last-child{padding-bottom:0}#stNews .hd{font-weight:600;line-height:1.35}#stNews .dk{color:var(--mute);font-size:13.5px;line-height:1.45;margin-top:3px}#stNews .tg{display:inline-block;font:600 9.5px "DM Mono",monospace;letter-spacing:.07em;text-transform:uppercase;padding:2px 6px;border-radius:5px;margin-right:7px;vertical-align:1px;background:var(--soft);color:var(--mute)}</style>
+<style>#stNews .qp{font-size:13.5px;line-height:1.45;margin-top:5px;font-style:italic}#stNews .qp b{font-style:normal}</style>
+<style>.sdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:8px}.wc{border:1px solid var(--hair);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;line-height:1.4;background:var(--card)}.wh{display:flex;gap:8px;align-items:baseline;font-size:14px}.wh .rk{font:600 11px "DM Mono",monospace;color:var(--mute)}.wt{color:var(--mute);font-size:12px;margin:1px 0 6px}.ws{font-weight:500}.wb,.wr{color:var(--mute);margin-top:5px}.wb b{font-weight:600;color:inherit}</style>
+<style>#txs .rc{padding:11px 0;border-top:1px solid var(--hair);line-height:1.5}#txs .eyebrow+.rc{border-top:0;padding-top:4px}#txs .rc:last-child{padding-bottom:0}</style>
 </head>
 <body>
 <header><div class="brand"><h1 class="site"><span>Chingoo</span> League</h1><div class="brandright"><button id="themeBtn" class="tbtn" type="button" aria-label="Switch between light and dark">Light</button><div class="stamp">Updated Dec 18, 2026 &middot; through Week 8 &middot; Week 9 in progress</div></div></div></header>
 <nav id="nav" aria-label="Sections">
-<a href="#home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 12h5M8 15h3"/></svg><span>Chingoo Times</span></a>
-<a href="#preview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>Current Week</span></a>
-<a href="#stephen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><span>Stephen AI Smith</span></a>
-<a href="#standings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V10M12 19V5M19 19v-6"/></svg><span>Standings</span></a>
-<a href="#season"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg><span>Season</span></a>
-<a href="#league"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg><span>League</span></a>
+<a href="#league"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg><span class="lg">League</span><span class="sh">League</span></a>
+<a href="#preview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="lg">Current Week</span><span class="sh">Week</span></a>
+<a href="#home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 12h5M8 15h3"/></svg><span class="lg">Chingoo Times</span><span class="sh">Times</span></a>
+<a href="#standings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V10M12 19V5M19 19v-6"/></svg><span class="lg">Standings</span><span class="sh">Standings</span></a>
+<a href="#season"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg><span class="lg">Season</span><span class="sh">Season</span></a>
 </nav>
 <main>
 <section id="home">
 <div class="bdrow"><span class="bd">Updated Mondays</span></div>
 <figure class="cover">
-<svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art: a flying saucer marked 9-0 beams up a basketball, next to a missing poster for nine categories last seen with Kamala Harris.">
+<svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art: a flying saucer marked 9-0 beams up a startled cartoon manager, next to a missing poster for nine categories last seen with Kamala Harris.">
 <rect width="1000" height="440" style="fill:var(--card)"/>
 <circle cx="70" cy="60" r="3.5" style="fill:var(--mute);opacity:.55"/><circle cx="150" cy="120" r="2.5" style="fill:var(--mute);opacity:.55"/><circle cx="120" cy="230" r="2.5" style="fill:var(--mute);opacity:.55"/><circle cx="60" cy="330" r="3.5" style="fill:var(--mute);opacity:.55"/><circle cx="240" cy="40" r="2.5" style="fill:var(--mute);opacity:.55"/><circle cx="210" cy="300" r="2.5" style="fill:var(--mute);opacity:.55"/><circle cx="520" cy="50" r="3.5" style="fill:var(--mute);opacity:.55"/><circle cx="600" cy="110" r="2.5" style="fill:var(--mute);opacity:.55"/><circle cx="570" cy="250" r="2.5" style="fill:var(--mute);opacity:.55"/><circle cx="480" cy="330" r="3.5" style="fill:var(--mute);opacity:.55"/><circle cx="620" cy="380" r="2.5" style="fill:var(--mute);opacity:.55"/><circle cx="900" cy="30" r="2.5" style="fill:var(--mute);opacity:.55"/><circle cx="960" cy="420" r="3.5" style="fill:var(--mute);opacity:.55"/><circle cx="40" cy="150" r="2.5" style="fill:var(--mute);opacity:.55"/><circle cx="610" cy="30" r="2.5" style="fill:var(--mute);opacity:.55"/>
 <polygon class="beam" points="296,186 424,186 566,440 154,440" style="fill:var(--accent);opacity:.17"/>
-<g class="ball"><g transform="translate(360 312)">
-<circle r="54" style="fill:var(--soft);stroke:var(--ink);stroke-width:5"/>
-<path d="M0 -54V54M-54 0H54" style="fill:none;stroke:var(--ink);stroke-width:4"/>
-<path d="M-38 -38Q-14 0 -38 38M38 -38Q14 0 38 38" style="fill:none;stroke:var(--ink);stroke-width:4"/>
-</g></g>
+<g class="ball"><g transform="translate(360 300) rotate(-8)">
+<path d="M-18 -4L-52 -40M18 -4L52 -40" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M-12 44L-26 84M12 44L26 84" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+<rect x="-24" y="-8" width="48" height="58" rx="18" style="fill:var(--accent);stroke:var(--ink);stroke-width:5"/>
+<circle cx="0" cy="-34" r="30" style="fill:var(--soft);stroke:var(--ink);stroke-width:5"/>
+<path d="M-31 -38Q-30 -66 0 -66Q30 -66 31 -38Q14 -50 0 -48Q-14 -50 -31 -38Z" style="fill:var(--ink)"/>
+<circle cx="-10" cy="-32" r="4" style="fill:var(--ink)"/><circle cx="10" cy="-32" r="4" style="fill:var(--ink)"/>
+<ellipse cx="0" cy="-17" rx="7" ry="9" style="fill:var(--ink)"/>
+</g>
+<rect x="262" y="396" width="196" height="28" rx="6" style="fill:var(--bg);stroke:var(--ink);stroke-width:3"/>
+<text x="360" y="416" text-anchor="middle" style="font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:14px;letter-spacing:.04em;fill:var(--ink)">TEAM KAMALA HARRIS</text></g>
 <g class="ufo">
 <ellipse cx="360" cy="94" rx="98" ry="66" style="fill:var(--soft);stroke:var(--ink);stroke-width:5"/>
 <text x="360" y="104" text-anchor="middle" style="font-family:Anton,Impact,'Arial Narrow',sans-serif;font-size:70px;fill:var(--good)">9–0</text>
@@ -474,7 +488,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <text x="800" y="378" text-anchor="middle" style="font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:20px;fill:var(--mute)">WEEK 8 · DEC 7–13</text>
 </g>
 </svg>
-<figcaption>THIS WEEK’S COVER &middot; THE ALIENS TOOK EVERYTHING</figcaption>
+<figcaption>THE ALIENS TOOK EVERYTHING</figcaption>
 </figure>
 <div class="hero">
 <div class="eyebrow">The Chingoo Times &middot; Vol. 001 &middot; Week 8 &middot; Dec 7&ndash;13</div>
@@ -482,7 +496,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <div class="by">By Stephen AI Smith</div>
 <div class="by" style="margin-top:4px">Next issue lands Monday, after Week 9 wraps.</div>
 </div>
-<details class="arch"><summary>Back issues</summary>
+<details id="tmback" class="arch"><summary>Back issues</summary>
 <div class="archbody">
 <div class="tag" style="margin-top:14px">VOL. 001 &middot; WEEK 6 &middot; DEC 2, 2026</div>
 <h4 class="ah">The opening statement</h4>
@@ -549,10 +563,14 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <p class="small"><b>NO MERCY. NO EXCUSES. NO REFUNDS.</b></p>
 
 
+l week, and he’s first.</p>
+<p class="small"><b>NO MERCY. NO EXCUSES. NO REFUNDS.</b></p>
+
+
 </section>
 <section id="preview">
 <h2>Week 9: preview and live</h2>
-<div class="bdrow"><span class="bd live">Live scores</span><span class="bd">Picks: Mondays</span></div>
+<div class="bdrow"><span class="bd live">Live scores</span><span class="bd">Picks: Mondays</span><div class="pmini"><div class="pl">Stephen’s predictions</div><div class="pv">Season 0&ndash;0 &middot; <span id="stRec">Ahead 4 of 6</span></div></div></div>
 <p class="lv-note" id="lvStamp">Loading live ESPN scores…</p>
 <p class="note">Win chances come from a model that rates every team in all nine categories using eight weeks of results. They’re pre-week estimates and don’t update during the week. The live score sits under each pick.</p>
 <article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.6&ndash;4.4</div></div><div class="pteams"><span>Torta Scientist <b class="hi">53%</b></span><span><b class="lo">47%</b> Doodoo Water</span></div><div class="pbar a-win"><i style="width:53%"></i></div><p class="small"><b>Key battle:</b> Assists, a true coin flip. Torta leans on turnovers and field goals, Doodoo on rebounds and free throws.</p><div class="lv-slot" data-l="Torta Scientist" data-r="Doodoo Water" data-pick="Torta Scientist"><p class="live behind"><b>Live:</b> Doodoo Water leads 6&ndash;3 through Thursday night. Stephen’s pick is behind, and Stephen blames the schedule.</p></div>
@@ -567,34 +585,6 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <p><b>Stephen’s pick: Scrib Gooner.</b> The model says Buze Cruise. The model has never seen a man add three players in forty hours and come out first in rebounds and threes. Buze won seven categories last week while scoring like it was on vacation, and the sunshine has to end somewhere. I’m picking chaos. Scrib.</p></article>
 <article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.6&ndash;3.4</div></div><div class="pteams"><span>Washington Aliens <b class="hi">82%</b></span><span><b class="lo">18%</b> The Undertaker</span></div><div class="pbar a-win"><i style="width:82%"></i></div><p class="small"><b>Key battle:</b> Field goal percentage, the only category that’s even close.</p><div class="lv-slot" data-l="Washington Aliens" data-r="The Undertaker" data-pick="Washington Aliens"><p class="live ahead"><b>Live:</b> Washington Aliens lead 5&ndash;4 through Thursday night. Stephen’s pick is ahead.</p></div>
 <p><b>Stephen’s pick: Washington Aliens.</b> The Aliens are coming off a 9&ndash;0 sweep and own the league’s best block total. The Undertaker will win assists, which is the sports equivalent of winning the participation trophy, and lose almost everything else. Aliens, and I wouldn’t bring a casket.</p></article>
-<h3 style="margin-top:34px">Prediction Market</h3>
-<p class="note">I study every roster. I pick every matchup. I have more takes than all twelve of you combined, I am the only man in this league who gets paid by the volume. Nobody asked. Everybody’s reading.</p>
-<div class="card seg"><p><b>Picks: 0&ndash;0 on the season.</b> <span id="stRec">Right now I’m ahead in four of my six picks. It won’t last.</span></p></div>
-</section>
-<section id="stephen">
-<div class="eyebrow">Unfiltered</div>
-<h2>Stephen AI Smith</h2>
-<div class="bdrow"><span class="bd">Updated by Stephen</span></div>
-<p class="lede">Nobody asked. Everybody’s reading.</p>
-<h3 style="margin-top:30px">Weekly news</h3>
-<p class="note" id="rcNote">My take on the week’s biggest news. Loading…</p>
-<div class="card seg" id="stReacts"><p>I am writing this week’s reactions. Check back soon.</p></div>
-<h3 style="margin-top:30px">Weekly hot takes</h3>
-<div class="card seg" id="stHot">
-<div class="row"><span><b>Doodoo Water is the best team in the league and the most boring one.</b></span></div>
-<div class="row"><span><b>Who is Leroy James? is the most overrated fourth seed in league history.</b></span></div>
-<div class="row"><span><b>Scrib Gooner would be better off if the waiver wire closed on Mondays.</b> Forty adds and a 10th-place team.</span></div>
-<div class="row"><span><b>Rebounds are the most useless category in the league.</b> Kamala Harris owns the best total on the board and still lost 9&ndash;0.</span></div>
-<div class="row"><span><b>The commissioner should fine Albert wants trades for dignity.</b> Zero trades.</span></div>
-</div>
-<h3 style="margin-top:30px">Season predictions</h3>
-<div class="card seg" id="stPred">
-<div class="row"><span><b>Doodoo Water</b> locks the No. 1 seed.</span><b>Model: 56%</b></div>
-<div class="row"><span><b>Byeontae Bandits</b> sneak into the playoffs.</span><b>Model: 12%</b></div>
-<div class="row"><span><b>Torta Scientist</b> completes a second trade before the deadline.</span><b>Prediction: 40%</b></div>
-<div class="row"><span><b>Albert wants trades</b> finally makes a trade before the deadline.</span><b>Prediction: 25%</b></div>
-</div>
-<p class="note" id="stPredNote">I grade these at the end of the season. The model supplies the odds where it has them, and I supply my own odds where it doesn’t.</p>
 </section>
 <section id="standings">
 <h2>Standings and power rankings</h2>
@@ -632,7 +622,8 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <div id="posts"></div>
 </section>
 <section id="season">
-<h2>Season results</h2>
+<div class="subnav"><a href="#seres">Results</a><a href="#seleaders">Leaders</a><a href="#seluck">Luck</a><a href="#setx">Transactions</a><a href="#serec">Records</a></div>
+<h2 id="seres" class="sub">Season results</h2>
 <div class="bdrow"><span class="bd">Updated Mondays</span></div>
 <p class="small">Every matchup so far, as category scores. Green is a win, red is a loss. Hover a cell for the opponent.</p>
 <div class="card flush"><div class="wrap"><table class="res"><tr><th>Team</th><th class="n">W1</th><th class="n">W2</th><th class="n">W3</th><th class="n">W4</th><th class="n">W5</th><th class="n">W6</th><th class="n">W7</th><th class="n">W8</th><th class="n">Total</th></tr>
@@ -650,20 +641,20 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <tr><td class="tm">Kamala Harris</td><td class="n l" title="vs Doodoo Water">4&ndash;5</td><td class="n d" title="vs The Undertaker">4&ndash;4&ndash;1</td><td class="n l" title="vs Scrib Gooner">1&ndash;8</td><td class="n l" title="vs Albert wants trades">4&ndash;5</td><td class="n w" title="vs Torta Scientist">6&ndash;3</td><td class="n l" title="vs Flint Tropics">3&ndash;6</td><td class="n l" title="vs Buze Cruise">3&ndash;6</td><td class="n l" title="vs Washington Aliens">0&ndash;9</td><td class="n"><b>25-46-1</b></td></tr>
 </table></div></div>
 
-<h2>Category leaders</h2>
+<h2 id="seleaders" class="sub">Category leaders</h2>
 <p class="note">Season totals through Week 8. For turnovers, fewest wins. Percentages use total makes and attempts. The free throw race is razor close: Doodoo Water leads Byeontae Bandits by about 0.03 points.</p>
 <div class="lead-grid compact">
-<div class="lead-card"><div class="lc-cat">Points</div><div class="lc-val">5,042</div><div class="lc-team">Byeontae Bandits</div><div class="lc-sub">Flint Tropics 4,945 &middot; Torta Scientist 4,919</div><div class="lc-sub low">Last: The Undertaker 4,170</div></div>
-<div class="lead-card"><div class="lc-cat">Rebounds</div><div class="lc-val">1,788</div><div class="lc-team">Kamala Harris</div><div class="lc-sub">Doodoo Water 1,777 &middot; Bing Bong 1,768</div><div class="lc-sub low">Last: Byeontae Bandits 1,512</div></div>
-<div class="lead-card"><div class="lc-cat">Assists</div><div class="lc-val">1,311</div><div class="lc-team">Byeontae Bandits</div><div class="lc-sub">The Undertaker 1,288 &middot; Albert wants trades 1,242</div><div class="lc-sub low">Last: Washington Aliens 887</div></div>
-<div class="lead-card"><div class="lc-cat">Steals</div><div class="lc-val">316</div><div class="lc-team">Torta Scientist</div><div class="lc-sub">Scrib Gooner 313 &middot; Who is Leroy James? 312</div><div class="lc-sub low">Last: Kamala Harris 266</div></div>
-<div class="lead-card"><div class="lc-cat">Blocks</div><div class="lc-val">239</div><div class="lc-team">Washington Aliens</div><div class="lc-sub">Bing Bong 225 &middot; Doodoo Water 216</div><div class="lc-sub low">Last: Byeontae Bandits 122</div></div>
-<div class="lead-card"><div class="lc-cat">Threes</div><div class="lc-val">624</div><div class="lc-team">Flint Tropics</div><div class="lc-sub">Byeontae Bandits 565 &middot; Torta Scientist 537</div><div class="lc-sub low">Last: Kamala Harris 426</div></div>
-<div class="lead-card"><div class="lc-cat">Field goal %</div><div class="lc-val">49.26%</div><div class="lc-team">Washington Aliens</div><div class="lc-sub">Who is Leroy James? 48.41% &middot; The Undertaker 47.95%</div><div class="lc-sub low">Last: Kamala Harris 45.19%</div></div>
-<div class="lead-card"><div class="lc-cat">Free throw %</div><div class="lc-val">81.32%</div><div class="lc-team">Doodoo Water</div><div class="lc-sub">Byeontae Bandits 81.29% &middot; Buze Cruise 80.94%</div><div class="lc-sub low">Last: The Undertaker 75.32%</div></div>
-<div class="lead-card"><div class="lc-cat">Turnovers (fewest)</div><div class="lc-val">514</div><div class="lc-team">Scrib Gooner</div><div class="lc-sub">Kamala Harris 524 &middot; Washington Aliens 528</div><div class="lc-sub low">Most: Doodoo Water 680</div></div>
+<div class="lead-card"><div class="lc-cat">PTS</div><div class="lc-val">5,042</div><div class="lc-team">Byeontae Bandits</div><div class="lc-sub">Flint Tropics 4,945 &middot; Torta Scientist 4,919</div><div class="lc-sub low">Last: The Undertaker 4,170</div></div>
+<div class="lead-card"><div class="lc-cat">REB</div><div class="lc-val">1,788</div><div class="lc-team">Kamala Harris</div><div class="lc-sub">Doodoo Water 1,777 &middot; Bing Bong 1,768</div><div class="lc-sub low">Last: Byeontae Bandits 1,512</div></div>
+<div class="lead-card"><div class="lc-cat">AST</div><div class="lc-val">1,311</div><div class="lc-team">Byeontae Bandits</div><div class="lc-sub">The Undertaker 1,288 &middot; Albert wants trades 1,242</div><div class="lc-sub low">Last: Washington Aliens 887</div></div>
+<div class="lead-card"><div class="lc-cat">STL</div><div class="lc-val">316</div><div class="lc-team">Torta Scientist</div><div class="lc-sub">Scrib Gooner 313 &middot; Who is Leroy James? 312</div><div class="lc-sub low">Last: Kamala Harris 266</div></div>
+<div class="lead-card"><div class="lc-cat">BLK</div><div class="lc-val">239</div><div class="lc-team">Washington Aliens</div><div class="lc-sub">Bing Bong 225 &middot; Doodoo Water 216</div><div class="lc-sub low">Last: Byeontae Bandits 122</div></div>
+<div class="lead-card"><div class="lc-cat">3PM</div><div class="lc-val">624</div><div class="lc-team">Flint Tropics</div><div class="lc-sub">Byeontae Bandits 565 &middot; Torta Scientist 537</div><div class="lc-sub low">Last: Kamala Harris 426</div></div>
+<div class="lead-card"><div class="lc-cat">FG%</div><div class="lc-val">49.26%</div><div class="lc-team">Washington Aliens</div><div class="lc-sub">Who is Leroy James? 48.41% &middot; The Undertaker 47.95%</div><div class="lc-sub low">Last: Kamala Harris 45.19%</div></div>
+<div class="lead-card"><div class="lc-cat">FT%</div><div class="lc-val">81.32%</div><div class="lc-team">Doodoo Water</div><div class="lc-sub">Byeontae Bandits 81.29% &middot; Buze Cruise 80.94%</div><div class="lc-sub low">Last: The Undertaker 75.32%</div></div>
+<div class="lead-card"><div class="lc-cat">TO (fewest)</div><div class="lc-val">514</div><div class="lc-team">Scrib Gooner</div><div class="lc-sub">Kamala Harris 524 &middot; Washington Aliens 528</div><div class="lc-sub low">Most: Doodoo Water 680</div></div>
 </div>
-<h2>Luck leaderboard</h2>
+<h2 id="seluck" class="sub">Luck leaderboard</h2>
 <p class="note">Expected wins score each team’s weekly totals against all 11 opponents. Luck is actual minus expected over eight weeks; positive means a kind schedule.</p>
 <div class="card flush"><div class="wrap"><table><tr><th>Team</th><th class="n">Expected</th><th class="n">Actual</th><th class="n">Luck</th></tr>
 <tr><td class="tm">Who is Leroy James?</td><td class="n">33.1</td><td class="n">40.0</td><td class="n"><b>+6.9</b></td></tr>
@@ -680,7 +671,7 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <tr><td class="tm">Buze Cruise</td><td class="n">35.8</td><td class="n">31.5</td><td class="n"><b>-4.3</b></td></tr>
 </table></div></div>
 
-<h2>Transaction desk</h2>
+<h2 id="setx" class="sub">Transaction desk</h2>
 <p class="note">Every move this season through Week 9 (Dec 19). Adds include waiver claims; offers are trades a team proposed.</p>
 <div class="card flush"><div class="wrap"><table>
 <tr><th>Team</th><th class="n">Adds</th><th class="n">Drops</th><th class="n">Offers</th></tr>
@@ -697,17 +688,17 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <tr><td class="tm">The Undertaker</td><td class="n"><b>16</b></td><td class="n">13</td><td class="n">0</td></tr>
 <tr><td class="tm">Who is Leroy James?</td><td class="n"><b>11</b></td><td class="n">9</td><td class="n">0</td></tr>
 </table></div></div>
-<div class="card seg" style="margin-top:18px"><div class="eyebrow">Stephen at the transaction desk</div>
-<p><b>Scrib Gooner has 40 adds and 37 drops, the busiest roster in the league, and sits 10th.</b> Activity is not a strategy. It is a hobby that costs $150.</p>
-<p><b>Who is Leroy James? has made 11 adds, the fewest in the league, and holds the fourth seed.</b> Stephen has seen the luck numbers. Doing nothing and winning is the one move nobody else tried.</p>
-<p><b>Torta Scientist has sent six trade offers and has one completed trade to show for it.</b> That is a scientist who keeps running the experiment and never writes down the result.</p>
-<p><b>Julian Champagnie has been added eight times and dropped seven.</b> He is the most-traveled man in the league and not one manager has held on to him for a month.</p>
-<p><b>Week 2 was the panic week with 50 moves. Week 8 was the quietest at 22.</b> Stephen assumes everyone was too busy losing to Aliens fans to click add.</p>
-<p><b>The Undertaker, Byeontae Bandits, Scrib Gooner and Buze Cruise each lost two waiver bids.</b> Being late to the player everyone wanted is a skill, and these four have mastered it.</p>
+<div class="card seg" id="txs" style="margin-top:18px"><div class="eyebrow">Stephen at the transaction desk</div>
+<div class="rc"><b>Scrib Gooner</b> has 40 adds and 37 drops, the busiest roster in the league, and sits 10th. Activity is not a strategy. It is a hobby that costs $150.</div>
+<div class="rc"><b>Who is Leroy James?</b> has made 11 adds, the fewest in the league, and holds the fourth seed. Stephen has seen the luck numbers. Doing nothing and winning is the one move nobody else tried.</div>
+<div class="rc"><b>Torta Scientist</b> has sent six trade offers and has one completed trade to show for it. That is a scientist who keeps running the experiment and never writes down the result.</div>
+<div class="rc"><b>Julian Champagnie</b> has been added eight times and dropped seven. He is the most-traveled man in the league and not one manager has held on to him for a month.</div>
+<div class="rc">Week 2 was the panic week with 50 moves, and Week 8 was the quietest at 22. Stephen assumes everyone was too busy losing to Aliens fans to click add.</div>
+<div class="rc"><b>The Undertaker</b>, <b>Byeontae Bandits</b>, <b>Scrib Gooner</b> and <b>Buze Cruise</b> each lost two waiver bids. Being late to the player everyone wanted is a skill, and these four have mastered it.</div>
 </div>
-<h2>Record book</h2>
+<h2 id="serec" class="sub">Record book</h2>
 <p class="small">Single-week bests through Week 8. Only counting highs, since some weeks are shorter than others.</p>
-<div class="card"><div class="row"><span>Most points in a week</span><b>825 <span class="small">Byeontae Bandits, Week 3</span></b></div><div class="row"><span>Most rebounds in a week</span><b>316 <span class="small">Kamala Harris, Week 5</span></b></div><div class="row"><span>Most assists in a week</span><b>202 <span class="small">Albert wants trades, Week 5</span></b></div><div class="row"><span>Most steals in a week</span><b>61 <span class="small">Washington Aliens, Week 5</span></b></div><div class="row"><span>Most blocks in a week</span><b>52 <span class="small">Washington Aliens, Week 4</span></b></div><div class="row"><span>Most threes in a week</span><b>95 <span class="small">Flint Tropics, Week 2</span></b></div><div class="row"><span>Best FG% in a week</span><b>53.0% <span class="small">Torta Scientist, Week 7</span></b></div><div class="row"><span>Best FT% in a week</span><b>87.6% <span class="small">Byeontae Bandits, Week 2</span></b></div><div class="row"><span>Biggest blowout</span><b>9&ndash;0 <span class="small">Washington Aliens over Kamala Harris, Week 8</span></b></div><div class="row"><span>Longest winning streak</span><b>5 matchups <span class="small">Doodoo Water</span></b></div><div class="row"><span>Longest losing streak</span><b>4 matchups <span class="small">Buze Cruise, Byeontae Bandits</span></b></div><div class="row"><span>Highest-scoring loss</span><b>726 points <span class="small">Washington Aliens, Week 5</span></b></div></div>
+<div class="card"><div class="row"><span>Most PTS in a week</span><b>825 <span class="small">Byeontae Bandits, Week 3</span></b></div><div class="row"><span>Most REB in a week</span><b>316 <span class="small">Kamala Harris, Week 5</span></b></div><div class="row"><span>Most AST in a week</span><b>202 <span class="small">Albert wants trades, Week 5</span></b></div><div class="row"><span>Most STL in a week</span><b>61 <span class="small">Washington Aliens, Week 5</span></b></div><div class="row"><span>Most BLK in a week</span><b>52 <span class="small">Washington Aliens, Week 4</span></b></div><div class="row"><span>Most 3PM in a week</span><b>95 <span class="small">Flint Tropics, Week 2</span></b></div><div class="row"><span>Best FG% in a week</span><b>53.0% <span class="small">Torta Scientist, Week 7</span></b></div><div class="row"><span>Best FT% in a week</span><b>87.6% <span class="small">Byeontae Bandits, Week 2</span></b></div><div class="row"><span>Biggest blowout</span><b>9&ndash;0 <span class="small">Washington Aliens over Kamala Harris, Week 8</span></b></div><div class="row"><span>Longest winning streak</span><b>5 matchups <span class="small">Doodoo Water</span></b></div><div class="row"><span>Longest losing streak</span><b>4 matchups <span class="small">Buze Cruise, Byeontae Bandits</span></b></div><div class="row"><span>Highest-scoring loss</span><b>726 points <span class="small">Washington Aliens, Week 5</span></b></div></div>
 <!-- Category heat map: built and hidden for now. Remove the hidden attribute to bring it back. -->
 <div hidden>
 <h2>Category heat map</h2>
@@ -729,7 +720,17 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 </div>
 </section>
 <section id="league">
-<div class="subnav"><a href="#sidepots">Side pots</a><a href="#prizes">Prize pool</a><a href="#rules">Rules</a></div>
+<div class="subnav"><a href="#news">Bulletin</a><a href="#sidepots">Side pots</a><a href="#prizes">Prize pool</a><a href="#rules">Rules</a></div>
+<div id="news" class="sub">
+<h2>Bulletin</h2>
+<div class="bdrow"><span class="bd">Auto-updated</span></div>
+<div class="dl" id="stDate"></div>
+<p class="note" id="stMan" style="display:none"></p>
+<div id="stNews"></div>
+<h3 style="margin-top:30px">Weekly Studs and Duds</h3>
+<p class="note" id="wkNote">Loading the week’s numbers…</p>
+<div class="sdg"><div><div class="sublabel" style="margin-top:0;padding-top:0;border-top:0">Studs</div><div id="wkS"></div></div><div><div class="sublabel" style="margin-top:0;padding-top:0;border-top:0">Duds</div><div id="wkD"></div></div></div>
+</div>
 <div id="sidepots" class="sub">
 <h2>Side pots</h2>
 <p class="small">Four awards, $50 each. Updated Dec 18.</p>
@@ -812,8 +813,8 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <footer class="foot">Twelve teams. Nine categories. Zero dignity.</footer>
 <script>
 (function(){
-var ids=["home","preview","stephen","standings","season","league"];
-var sub={sidepots:"league",prizes:"league",rules:"league",live:"preview"};
+var ids=["home","preview","standings","season","league"];
+var sub={tmopen:"home",tmmatch:"home",tmawards:"home",tmfinal:"home",tmback:"home",seres:"season",seleaders:"season",seluck:"season",setx:"season",serec:"season",news:"league",sidepots:"league",prizes:"league",rules:"league",live:"preview"};
 
 var LIVE_URL="https://chingoo-live.9cat.workers.dev/api/live",lvT=0;
 var CATS=[[0,"PTS"],[6,"REB"],[3,"AST"],[2,"STL"],[1,"BLK"],[17,"3PM"],[19,"FG%"],[20,"FT%"],[11,"TO"]];
@@ -854,15 +855,33 @@ document.getElementById("wwTop").innerHTML=h;document.getElementById("wwStamp").
 
 var WWTOP=[];
 var SURL="https://chingoo-live.9cat.workers.dev/api/stephen",stT=0;
+function loadScores(){fetch("https://chingoo-live.9cat.workers.dev/api/nba").then(function(r){return r.json()}).then(function(d){var el=document.getElementById("rdScores");if(!el||!d||!d.ok||!d.games||!d.games.length)return;var ds=String(d.date),dt=new Date(+ds.slice(0,4),+ds.slice(4,6)-1,+ds.slice(6,8));el.innerHTML='<div class="gl">Final scores · '+dt.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+'</div>'+d.games.map(function(g){var hw=g.hs>g.as,w=hw?g.h+" "+g.hs:g.a+" "+g.as,l=hw?g.a+" "+g.as:g.h+" "+g.hs;return '<span class="gm"><span class="w">'+w+'</span> · '+l+'</span>'}).join("")}).catch(function(){})}
+var FB={edition:"",breaking:null,sections:[]};
+function renderNews(d){var el=document.getElementById("stNews");if(!el)return;
+ function it(x){return '<div class="rc">'+(x.tag?'<span class="tg">'+x.tag+'</span>':'')+'<span class="hd">'+x.h+'</span>'+(x.d?'<div class="dk">'+x.d+'</div>':'')+(x.q?'<div class="qp"><b>Stephen:</b> '+x.q+'</div>':'')+'</div>'}
+ var h='';if(d.breaking)h+='<div class="card brk"><div class="eyebrow">Breaking</div>'+it(d.breaking)+'</div>';
+ (d.sections||[]).forEach(function(s){if(s.key==="daily"&&s.items&&s.items.length){h+='<h3 style="margin-top:22px">Daily News</h3><div class="card seg">'+s.items.slice(0,6).map(it).join("")+'</div><div class="rdsc" id="rdScores"></div>'}});
+ if(!h)h='<div class="card seg"><div class="rc">Quiet day. Nothing to report yet.</div></div>';
+ el.innerHTML=h;var dl=document.getElementById("stDate");if(dl)dl.textContent=d.edition||"";loadScores()}
+renderNews(FB);
 function loadStephen(){
 if(Date.now()-stT<30000)return;stT=Date.now();
 fetch(SURL).then(function(r){return r.json()}).then(function(d){
- if(!d||!d.ok||!d.reacts)throw new Error("none");
- document.getElementById("stReacts").innerHTML=d.reacts.map(function(r){return '<div class="rc">'+r.x+'</div>'}).join("");
- var n=document.getElementById("rcNote");if(n)n.textContent="My take on the week’s biggest news. Updated "+new Date(d.updated).toLocaleDateString(undefined,{month:"short",day:"numeric"})+".";
- if(d.hot&&d.hot.length)document.getElementById("stHot").innerHTML=d.hot.map(function(h){return '<div class="row"><span>'+h+'</span></div>'}).join("");
- if(d.preds&&d.preds.length)document.getElementById("stPred").innerHTML=d.preds.map(function(p){return '<div class="row"><span>'+p.x+'</span><b>'+p.l+'</b></div>'}).join("");
- if(d.predNote)document.getElementById("stPredNote").textContent=d.predNote}).catch(function(){stT=0;var n=document.getElementById("rcNote");if(n)n.textContent="My take on the week’s biggest news. It’s not loading right now, try again in a minute."})}
+ if(!d||!d.ok||d.v!==2)throw new Error("none");
+ renderNews(d);
+ var nt=document.getElementById("stMan");if(nt){if(d.note){nt.textContent=d.note;nt.style.display=""}else nt.style.display="none"}}).catch(function(){stT=0})}
+var wkT=0;
+function loadWeekly(){
+if(Date.now()-wkT<60000)return;wkT=Date.now();
+var n=document.getElementById("wkNote");
+fetch("https://chingoo-live.9cat.workers.dev/api/weekly").then(function(r){return r.json()}).then(function(d){
+ if(!d||!d.ok)throw new Error(d&&d.error||"none");
+ function card(x){return '<div class="wc"><div class="wh"><span class="rk">'+x.rank+'</span><b>'+x.player+'</b></div><div class="wt">'+x.team+' · '+x.gp+' GP</div><div class="ws">'+x.line+'</div><div class="wb"><b>Best day</b> '+x.best+'</div><div class="wr">'+x.reason+'</div></div>'}
+ if(d.empty||!d.studs.length){n.textContent="Not enough games played yet this week.";return}
+ var v=d.verified||{};
+ n.textContent="Week "+d.week+" to date, "+d.days+" of "+d.total+" days counted. Active lineup slots only, ranked by nine-category value (z-scores, FG% and FT% weighted by volume, fewer TO is better). "+(v.total?"Totals tie out to ESPN for "+(v.ok===v.total?"all "+v.total:v.ok+" of "+v.total)+" teams"+(v.through?" through "+v.through:"")+".":"");
+ document.getElementById("wkS").innerHTML=d.studs.map(card).join("");
+ document.getElementById("wkD").innerHTML=d.duds.map(card).join("")}).catch(function(e){wkT=0;n.textContent="Weekly numbers are taking a break ("+(e&&e.message?e.message:"unknown")+"). Try again in a minute."})}
 var LD=null;
 var WK0=Date.UTC(2026,11,14,8);
 function nm(x){return String(x||"").trim().toLowerCase()}
@@ -883,13 +902,13 @@ total++;if(pickAhead)ahead++;
 var a=inj(ln),b=inj(rn),ih="";
 if(a||b)ih='<div class="lv-i">'+(a?esc(ln)+': '+a:"")+(a&&b?'<br>':"")+(b?esc(rn)+': '+b:"")+'</div>';
 el.innerHTML='<div class="lv-h"><span>Live</span><span class="lv-s">'+lw+'–'+rw+'</span><span></span></div><div class="lv-c">'+pills+'</div><p class="lv-line">'+status+'</p>'+ih});
-var sr=document.getElementById("stRec");if(sr&&total)sr.textContent="Right now I’m ahead in "+ahead+" of my "+total+" picks. It won’t last.";var s2=document.getElementById("stRec2");if(s2&&total)s2.textContent="Week 9 live: I am ahead in "+ahead+" of "+total+" picks.";
+var sr=document.getElementById("stRec");if(sr&&total)sr.textContent="Ahead "+ahead+" of "+total;var s2=document.getElementById("stRec2");if(s2&&total)s2.textContent="Week 9 live: I am ahead in "+ahead+" of "+total+" picks.";
 var mv=(d.feed||[]).filter(function(f){return f.when>=WK0});
 var cnt=document.getElementById("wkCount");if(cnt)cnt.textContent=mv.length+" adds and drops since Monday, newest first.";
 var box=document.getElementById("wkMoves");if(box)box.innerHTML=mv.length?rows(mv,function(f){var add=f.type==="ADD";return '<div class="lv-r"><span><span class="'+(add?"lv-add":"lv-drop")+'">'+(add?"ADD":"DROP")+'</span> '+esc(f.player)+'</span><span>'+esc(f.team)+'</span></div>'}):'<p class="small">No moves yet this week.</p>';
 document.getElementById("lvStamp").textContent="Live from ESPN · updated "+ago(d.updated)}
 function paintPots(d){
-var sl=document.getElementById("stLive");if(sl&&d.scoreboard&&d.scoreboard.length){sl.innerHTML=rows(d.scoreboard,function(m){var a=m.home.wins||0,b=m.away.wins||0;var t=a===b?'<b>'+esc(m.home.name)+'</b> and '+esc(m.away.name)+' are tied':(a>b?'<b>'+esc(m.home.name)+'</b> leads '+esc(m.away.name):'<b>'+esc(m.away.name)+'</b> leads '+esc(m.home.name));return '<div class="row"><span>'+t+'</span><b>'+Math.max(a,b)+'&ndash;'+Math.min(a,b)+'</b></div>'});document.getElementById("stNote").textContent="Live from ESPN, "+ago(d.updated)+". Final results land Sunday."}
+var sl=document.getElementById("stLive");if(sl&&d.scoreboard&&d.scoreboard.length){sl.innerHTML=rows(d.scoreboard,function(m){var a=m.home.wins||0,b=m.away.wins||0;var t=a===b?'<b>'+esc(m.home.name)+'</b> and '+esc(m.away.name)+' are tied':(a>b?'<b>'+esc(m.home.name)+'</b> leads '+esc(m.away.name):'<b>'+esc(m.away.name)+'</b> leads '+esc(m.home.name));return '<div class="row"><span>'+t+'</span><b>'+Math.max(a,b)+'&ndash;'+Math.min(a,b)+'</b></div>'});var sn=document.getElementById("stNote");if(sn)sn.textContent="Live from ESPN, "+ago(d.updated)+". Final results land Sunday."}
 var sp=d.sidepots||{};
 document.getElementById("dhLive").innerHTML=rows(sp.diamond||[],function(i){return '<div class="row"><span>'+esc(i.team)+'</span><b>'+i.count+'</b></div>'});
 document.getElementById("dhStamp").textContent="· live, "+ago(d.updated);
@@ -901,15 +920,15 @@ fetch(LIVE_URL).then(function(r){return r.json()}).then(function(d){
  if(!d.ok)throw new Error(d.error||"error");paintLive(d);paintPots(d);try{rankWaiver(d)}catch(e){}}).catch(function(e){
  document.getElementById("lvStamp").textContent="Live data is taking a break ("+(e&&e.message?e.message:"unknown")+" on "+location.origin+"). Try again in a minute.";lvT=0})}
 function show(){
-var h=(location.hash||"#home").slice(1);
+var h=(location.hash||"#league").slice(1);
 var tab=sub[h]||h;
-if(ids.indexOf(tab)<0){tab="home";h="home"}
+if(ids.indexOf(tab)<0){tab="league";h="league"}
 ids.forEach(function(i){document.getElementById(i).classList.toggle("on",i===tab)});
 var links=document.querySelectorAll("#nav a");
 for(var k=0;k<links.length;k++){var on=links[k].getAttribute("href")==="#"+tab;links[k].classList.toggle("on",on);if(on){links[k].setAttribute("aria-current","page")}else{links[k].removeAttribute("aria-current")}}
 if(tab==="preview"||tab==="league")loadLive();
-if(tab==="stephen")loadStephen();
-if(sub[h]){var el=document.getElementById(h);if(el)el.scrollIntoView()}else{window.scrollTo(0,0)}
+if(tab==="league"){loadStephen();loadWeekly()}
+if(h==="tmback"){var bk=document.getElementById("tmback");if(bk)bk.open=true}if(sub[h]){var el=document.getElementById(h);if(el)el.scrollIntoView()}else{window.scrollTo(0,0)}
 }
 window.addEventListener("hashchange",show);show();
 setInterval(function(){var t=(location.hash||"#home").slice(1);if(document.visibilityState!=="hidden"&&t==="preview"){lvT=0;loadLive()}},60000);
