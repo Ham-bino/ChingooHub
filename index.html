@@ -487,7 +487,23 @@ article.match.mine::before{content:attr(data-mine);display:block;font:600 10px "
 nav a{position:relative}
 nav a.nd::after{content:"";position:absolute;top:5px;right:calc(50% - 20px);width:8px;height:8px;border-radius:50%;background:var(--you);box-shadow:0 0 0 2px var(--bg)}
 </style>
-</head>
+<style id="flat">
+/* pills and capsules become plain mono text */
+.bd,.bdrow .bd{border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:var(--mute)!important;letter-spacing:.09em}
+.bdrow .bd+.bd:before{content:"\00b7";margin-right:8px;color:var(--mute)}
+.bd.live{color:var(--accent)!important}
+.chip{border:0!important;border-radius:0!important;padding:0!important;color:var(--mute)!important;background:none!important}
+.chips{gap:0 14px!important}
+.chip+.chip:before{content:"\00b7";margin-right:14px}
+.pmini{border:0!important;border-left:1px solid var(--rule)!important;border-radius:0!important;padding:2px 0 2px 12px!important}
+.verdict{border-radius:0!important}
+/* segment boxes become a heading and a hairline */
+.card.seg,.card.pot{background:none!important;border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;padding:16px 0 20px!important}
+/* matchup cards: keep as the signature box, but flatter and quieter */
+article.match{background:none!important;border:0!important;border-top:1px solid var(--rule)!important;border-bottom:0!important;border-radius:0!important;padding:22px 0 8px!important;box-shadow:none!important}
+details.rival{border-top:1px solid var(--rule)}
+.lv-slot{background:none!important}
+</style></head>
 <body>
 <header><div class="brand"><h1 class="site"><span>Chingoo</span> League</h1><div class="brandright"><button id="myBtn" class="tbtn mybtn" type="button" aria-haspopup="dialog">My team</button><button id="themeBtn" class="tbtn" type="button" aria-label="Switch between light and dark">Light</button><div class="stamp">Updated Dec 18, 2026 &middot; through Week 8 &middot; Week 9 in progress</div></div></div></header>
 <nav id="nav" aria-label="Sections">
@@ -608,18 +624,18 @@ nav a.nd::after{content:"";position:absolute;top:5px;right:calc(50% - 20px);widt
 <div class="bdrow"><span class="bd live">Live scores</span><span class="bd">Picks: Mondays</span><div class="pmini"><div class="pl">Stephen’s predictions</div><div class="pv">Season 0&ndash;0 &middot; <span id="stRec">Ahead 4 of 6</span></div></div></div>
 <p class="lv-note" id="lvStamp">Loading live ESPN scores…</p>
 <p class="note">Win chances come from a model that rates every team in all nine categories using eight weeks of results. They’re pre-week estimates and don’t update during the week. The live score sits under each pick.</p>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.6&ndash;4.4</div></div><div class="pteams"><span>Torta Scientist <b class="hi">53%</b></span><span><b class="lo">47%</b> Doodoo Water</span></div><div class="pbar a-win"><i style="width:53%"></i></div><p class="small"><b>Key battle:</b> Assists, a true coin flip. Torta leans on turnovers and field goals, Doodoo on rebounds and free throws.</p><div class="lv-slot" data-l="Torta Scientist" data-r="Doodoo Water" data-pick="Torta Scientist"><p class="live behind"><b>Live:</b> Doodoo Water leads 6&ndash;3 through Thursday night. Stephen’s pick is behind, and Stephen blames the schedule.</p></div>
-<p><b>Stephen’s pick: Torta Scientist.</b> The lab has led the league in field-goal percentage two weeks running and takes this one on shooting and clean hands. The commissioner has been bottom four in turnovers for five straight weeks and touched nothing last week. This week, touching nothing is called a plan. Torta by a whisker, and I will hear nothing about it.</p></article>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.8&ndash;4.2</div></div><div class="pteams"><span>Byeontae Bandits <b class="hi">60%</b></span><span><b class="lo">40%</b> Who is Leroy James?</span></div><div class="pbar a-win"><i style="width:60%"></i></div><p class="small"><b>Key battle:</b> Rebounds. Everything else leans one way or the other, so this one decides it.</p><div class="lv-slot" data-l="Byeontae Bandits" data-r="Who is Leroy James?" data-pick="Byeontae Bandits"><p class="live behind"><b>Live:</b> Who is Leroy James? leads 6&ndash;3 through Thursday night. Stephen’s pick is behind, and Stephen has stopped answering texts.</p></div>
-<p><b>Stephen’s pick: Byeontae Bandits.</b> Byeontae owns the league’s best passing and has been bottom four in field-goal percentage five weeks running, a team that assists on layups it then misses. Leroy scores like a contender now and passes like a hermit. Byeontae wins the assists by a mile, Leroy wins the shooting, and the rebounds pick the winner. Byeontae, because somebody has to.</p></article>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.3&ndash;4.7</div></div><div class="pteams"><span>Albert wants trades <b class="lo">45%</b></span><span><b class="hi">55%</b> Flint Tropics</span></div><div class="pbar b-win"><i style="width:45%"></i></div><p class="small"><b>Key battle:</b> Steals, a dead-even category. Flint owns the threes, Albert owns free throws and assists.</p><div class="lv-slot" data-l="Albert wants trades" data-r="Flint Tropics" data-pick="Flint Tropics"><p class="live ahead"><b>Live:</b> Flint Tropics leads 7&ndash;2 through Thursday night. Stephen’s pick is ahead.</p></div>
-<p><b>Stephen’s pick: Flint Tropics.</b> Flint has the league’s most threes this season and one very bad week to forget. Albert wants trades has the league’s most honest name and the league’s emptiest trade log. I’ll take the team that shoots over the team that hopes. Flint, narrowly, and Albert can pay for the pick with a trade he finally makes.</p></article>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.6&ndash;3.4</div></div><div class="pteams"><span>Bing Bong <b class="hi">79%</b></span><span><b class="lo">21%</b> Kamala Harris</span></div><div class="pbar a-win"><i style="width:79%"></i></div><p class="small"><b>Key battle:</b> Rebounds. Kamala’s one real edge, and even that is a coin flip.</p><div class="lv-slot" data-l="Bing Bong" data-r="Kamala Harris" data-pick="Bing Bong"><p class="live ahead"><b>Live:</b> Bing Bong leads 5&ndash;4 through Thursday night. Stephen’s pick is ahead, and Stephen is crediting the King.</p></div>
-<p><b>Stephen’s pick: Bing Bong.</b> Bing Bong has LeBron James and has finally drawn the one opponent that went 0&ndash;9 last week. Kamala Harris has the league’s best rebounding total on the season and the league’s worst record. If Bing Bong loses this one, the King files a transfer request. Bing Bong, comfortably.</p></article>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.2&ndash;4.8</div><span class="verdict v-upset">Upset special</span></div><div class="pteams"><span>Scrib Gooner <b class="lo">40%</b></span><span><b class="hi">60%</b> Buze Cruise</span></div><div class="pbar b-win"><i style="width:40%"></i></div><p class="small"><b>Key battle:</b> Assists, another coin flip. Scrib has threes and steals, Buze has free throws and blocks.</p><div class="lv-slot" data-l="Scrib Gooner" data-r="Buze Cruise" data-pick="Scrib Gooner"><p class="live ahead"><b>Live:</b> Scrib Gooner leads 6&ndash;3 through Thursday night. The upset special is cooking.</p></div>
-<p><b>Stephen’s pick: Scrib Gooner.</b> The model says Buze Cruise. The model has never seen a man add three players in forty hours and come out first in rebounds and threes. Buze won seven categories last week while scoring like it was on vacation, and the sunshine has to end somewhere. I’m picking chaos. Scrib.</p></article>
-<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.6&ndash;3.4</div></div><div class="pteams"><span>Washington Aliens <b class="hi">82%</b></span><span><b class="lo">18%</b> The Undertaker</span></div><div class="pbar a-win"><i style="width:82%"></i></div><p class="small"><b>Key battle:</b> Field goal percentage, the only category that’s even close.</p><div class="lv-slot" data-l="Washington Aliens" data-r="The Undertaker" data-pick="Washington Aliens"><p class="live ahead"><b>Live:</b> Washington Aliens lead 5&ndash;4 through Thursday night. Stephen’s pick is ahead.</p></div>
-<p><b>Stephen’s pick: Washington Aliens.</b> The Aliens are coming off a 9&ndash;0 sweep and own the league’s best block total. The Undertaker will win assists, which is the sports equivalent of winning the participation trophy, and lose almost everything else. Aliens, and I wouldn’t bring a casket.</p></article>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.6&ndash;4.4</div></div><div class="pteams"><span>Torta Scientist <b class="hi">53%</b></span><span><b class="lo">47%</b> Doodoo Water</span></div><div class="pbar a-win"><i style="width:53%"></i></div><p><b>My pick: Torta Scientist.</b> The lab leads the league in FG% two weeks running. Doodoo has been bottom four in turnovers FIVE straight weeks and touched NOTHING last week. Commissioner, look at me: doing nothing is not a plan. TORTA, by a whisker.</p><p class="small"><b>Key battle:</b> Assists, a true coin flip. Torta leans on turnovers and field goals, Doodoo on rebounds and free throws.</p><div class="lv-slot" data-l="Torta Scientist" data-r="Doodoo Water" data-pick="Torta Scientist"><p class="live behind"><b>Live:</b> Doodoo Water leads 6&ndash;3 through Thursday night. My pick is behind, and I blame the schedule.</p></div>
+</article>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.8&ndash;4.2</div></div><div class="pteams"><span>Byeontae Bandits <b class="hi">60%</b></span><span><b class="lo">40%</b> Who is Leroy James?</span></div><div class="pbar a-win"><i style="width:60%"></i></div><p><b>My pick: Byeontae Bandits.</b> Best passing in the league, bottom four in FG% five weeks running. They assist on layups and then MISS them! Leroy scores like a contender and passes like a hermit. Byeontae wins assists, Leroy wins shooting, and rebounds decide it. BYEONTAE, because somebody has to.</p><p class="small"><b>Key battle:</b> Rebounds. Everything else leans one way or the other, so this one decides it.</p><div class="lv-slot" data-l="Byeontae Bandits" data-r="Who is Leroy James?" data-pick="Byeontae Bandits"><p class="live behind"><b>Live:</b> Who is Leroy James? leads 6&ndash;3 through Thursday night. My pick is behind, and I have stopped answering texts.</p></div>
+</article>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.3&ndash;4.7</div></div><div class="pteams"><span>Albert wants trades <b class="lo">45%</b></span><span><b class="hi">55%</b> Flint Tropics</span></div><div class="pbar b-win"><i style="width:45%"></i></div><p><b>My pick: Flint Tropics.</b> Most threes in the league and ONE bad week they have already paid for. Albert has the free throws and the assists, and I will take the team that SHOOTS over the team that hopes. FLINT, narrowly.</p><p class="small"><b>Key battle:</b> Steals, a dead-even category. Flint owns the threes, Albert owns free throws and assists.</p><div class="lv-slot" data-l="Albert wants trades" data-r="Flint Tropics" data-pick="Flint Tropics"><p class="live ahead"><b>Live:</b> Flint Tropics leads 7&ndash;2 through Thursday night. My pick is ahead.</p></div>
+</article>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.6&ndash;3.4</div></div><div class="pteams"><span>Bing Bong <b class="hi">79%</b></span><span><b class="lo">21%</b> Kamala Harris</span></div><div class="pbar a-win"><i style="width:79%"></i></div><p><b>My pick: Bing Bong.</b> Bing Bong has LEBRON and finally drew the team that went 0&ndash;9 last week. Kamala owns the best rebounding total in the league and the WORST record. Rebounds do not win matchups, people! If Bing Bong loses this, the King files a transfer request. BING BONG, comfortably.</p><p class="small"><b>Key battle:</b> Rebounds. Kamala’s one real edge, and even that is a coin flip.</p><div class="lv-slot" data-l="Bing Bong" data-r="Kamala Harris" data-pick="Bing Bong"><p class="live ahead"><b>Live:</b> Bing Bong leads 5&ndash;4 through Thursday night. My pick is ahead, and I am crediting the King.</p></div>
+</article>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.2&ndash;4.8</div><span class="verdict v-upset">Upset special</span></div><div class="pteams"><span>Scrib Gooner <b class="lo">40%</b></span><span><b class="hi">60%</b> Buze Cruise</span></div><div class="pbar b-win"><i style="width:40%"></i></div><p><b>My pick: Scrib Gooner.</b> The model says Buze Cruise. The model has never watched a man add three players in forty hours and finish first in REB and 3PM. Buze won seven categories last week scoring like it was on vacation, and the sun sets on everybody. I am picking CHAOS. SCRIB.</p><p class="small"><b>Key battle:</b> Assists, another coin flip. Scrib has threes and steals, Buze has free throws and blocks.</p><div class="lv-slot" data-l="Scrib Gooner" data-r="Buze Cruise" data-pick="Scrib Gooner"><p class="live ahead"><b>Live:</b> Scrib Gooner leads 6&ndash;3 through Thursday night. The upset special is cooking.</p></div>
+</article>
+<article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.6&ndash;3.4</div></div><div class="pteams"><span>Washington Aliens <b class="hi">82%</b></span><span><b class="lo">18%</b> The Undertaker</span></div><div class="pbar a-win"><i style="width:82%"></i></div><p><b>My pick: Washington Aliens.</b> Fresh off a 9&ndash;0 and the best block total in the league. The Undertaker wins assists, which is a participation trophy, and loses almost everything else. ALIENS. Do not bring a casket.</p><p class="small"><b>Key battle:</b> Field goal percentage, the only category that’s even close.</p><div class="lv-slot" data-l="Washington Aliens" data-r="The Undertaker" data-pick="Washington Aliens"><p class="live ahead"><b>Live:</b> Washington Aliens lead 5&ndash;4 through Thursday night. My pick is ahead.</p></div>
+</article>
 </section>
 <section id="standings">
 <h2>Standings and power rankings</h2>
@@ -657,7 +673,7 @@ nav a.nd::after{content:"";position:absolute;top:5px;right:calc(50% - 20px);widt
 <div id="posts"></div>
 </section>
 <section id="season">
-<div class="subnav"><a href="#seres">Results</a><a href="#seleaders">Leaders</a><a href="#seawards">Awards</a><a href="#seluck">Luck</a><a href="#setx">Transactions</a><a href="#serec">Records</a></div>
+<div class="subnav"><a href="#seres">Results</a><a href="#seleaders">Leaders</a><a href="#seluck">Luck</a><a href="#setx">Transactions</a><a href="#serec">Records</a></div>
 <h2 id="seres" class="sub">Season results</h2>
 <div class="bdrow"><span class="bd">Updated Mondays</span></div>
 <p class="small">Every matchup so far, as category scores. Green is a win, red is a loss. Hover a cell for the opponent.</p>
@@ -688,14 +704,6 @@ nav a.nd::after{content:"";position:absolute;top:5px;right:calc(50% - 20px);widt
 <div class="lead-card"><div class="lc-cat">FG%</div><div class="lc-val">49.26%</div><div class="lc-team">Washington Aliens</div><div class="lc-sub">Who is Leroy James? 48.41% &middot; The Undertaker 47.95%</div><div class="lc-sub low">Last: Kamala Harris 45.19%</div></div>
 <div class="lead-card"><div class="lc-cat">FT%</div><div class="lc-val">81.32%</div><div class="lc-team">Doodoo Water</div><div class="lc-sub">Byeontae Bandits 81.29% &middot; Buze Cruise 80.94%</div><div class="lc-sub low">Last: The Undertaker 75.32%</div></div>
 <div class="lead-card"><div class="lc-cat">TO (fewest)</div><div class="lc-val">514</div><div class="lc-team">Scrib Gooner</div><div class="lc-sub">Kamala Harris 524 &middot; Washington Aliens 528</div><div class="lc-sub low">Most: Doodoo Water 680</div></div>
-</div>
-<h2 id="seawards" class="sub">Stephen Awards</h2>
-<p class="note">Every award from the Chingoo Times, week by week. The log starts with Week 8 and grows each Monday.</p>
-<div class="card seg"><div class="eyebrow">Week 8</div>
-<div class="row"><span>Comeback of the Week</span><b>Doodoo Water</b></div>
-<div class="row"><span>Photo Finish</span><b>Scrib Gooner</b></div>
-<div class="row"><span>Night of the Week</span><b>Scottie Barnes (Albert wants trades)</b></div>
-<div class="row"><span>Most Wasted Domination</span><b>The Undertaker</b></div>
 </div>
 <h2 id="seluck" class="sub">Luck leaderboard</h2>
 <p class="note">Expected wins score each team’s weekly totals against all 11 opponents. Luck is actual minus expected over eight weeks; positive means a kind schedule.</p>
@@ -733,7 +741,7 @@ nav a.nd::after{content:"";position:absolute;top:5px;right:calc(50% - 20px);widt
 </table></div></div>
 <div class="card seg" id="txs" style="margin-top:18px"><div class="eyebrow">Stephen at the transaction desk</div>
 <div class="rc"><b>Scrib Gooner</b> has 40 adds and 37 drops, the busiest roster in the league, and sits 10th. Activity is not a strategy. It is a hobby that costs $150.</div>
-<div class="rc"><b>Who is Leroy James?</b> has made 11 adds, the fewest in the league, and holds the fourth seed. Stephen has seen the luck numbers. Doing nothing and winning is the one move nobody else tried.</div>
+<div class="rc"><b>Who is Leroy James?</b> has made 11 adds, the fewest in the league, and holds the fourth seed. I have seen the luck numbers. Doing nothing and winning is the one move nobody else tried.</div>
 <div class="rc"><b>Julian Champagnie</b> has been added eight times and dropped seven. He is the most-traveled man in the league and not one manager has held on to him for a month.</div>
 <div class="rc">Week 2 was the panic week with 50 moves, and Week 8 was the quietest at 22. Stephen assumes everyone was too busy losing to Aliens fans to click add.</div>
 <div class="rc"><b>The Undertaker</b>, <b>Byeontae Bandits</b>, <b>Scrib Gooner</b> and <b>Buze Cruise</b> each lost two waiver bids. Being late to the player everyone wanted is a skill, and these four have mastered it.</div>
@@ -890,7 +898,7 @@ for(var e=0;e<lg.length;e++){if(nrm(lg[e].textContent).indexOf(n)>=0)lg[e].class
 var mdTimer=null;function markSoon(){clearTimeout(mdTimer);mdTimer=setTimeout(markMine,120)}
 function openMy(){var cur=myId(),h="";TEAMS.forEach(function(t){h+='<button type="button" data-id="'+t[0]+'"'+(t[0]===cur?' class="on"':'')+'>'+esc(t[1])+'</button>'});document.getElementById("myList").innerHTML=h;document.getElementById("myDlg").hidden=false}
 function closeMy(){document.getElementById("myDlg").hidden=true}
-var sub={tmopen:"home",tmmatch:"home",tmawards:"home",tmfinal:"home",tmback:"home",seres:"season",seleaders:"season",seawards:"season",seluck:"season",setx:"season",serec:"season",news:"league",sidepots:"league",prizes:"league",rules:"league",live:"preview"};
+var sub={tmopen:"home",tmmatch:"home",tmawards:"home",tmfinal:"home",tmback:"home",seres:"season",seleaders:"season",seluck:"season",setx:"season",serec:"season",news:"league",sidepots:"league",prizes:"league",rules:"league",live:"preview"};
 
 var LIVE_URL="https://chingoo-live.9cat.workers.dev/api/live",lvT=0;
 var CATS=[[0,"PTS"],[6,"REB"],[3,"AST"],[2,"STL"],[1,"BLK"],[17,"3PM"],[19,"FG%"],[20,"FT%"],[11,"TO"]];
@@ -976,7 +984,7 @@ var lw=(flip?m.away.wins:m.home.wins)||0,rw=(flip?m.home.wins:m.away.wins)||0;
 var pills=CATS.map(function(c){var res=(m.home.stats&&m.home.stats[c[0]]||{}).result;if(flip)res=res==="WIN"?"LOSS":res==="LOSS"?"WIN":res;return '<span class="lv-p '+(res==="WIN"?"h":res==="LOSS"?"a":"")+'">'+c[1]+'</span>'}).join("");
 var ln=el.getAttribute("data-l"),rn=el.getAttribute("data-r");
 var status,pickAhead=null;
-if(lw===rw)status='Tied, so Stephen’s pick is level.';else{var lead=lw>rw?l:r;pickAhead=(lead===pick);status='<b>'+esc(lw>rw?ln:rn)+'</b> leads. Stephen’s pick is '+(pickAhead?'ahead.':'behind.')}
+if(lw===rw)status='Tied. My pick is level and so is my blood pressure.';else{var lead=lw>rw?l:r;pickAhead=(lead===pick);status='<b>'+esc(lw>rw?ln:rn)+'</b> leads. My pick is '+(pickAhead?'AHEAD. Write it down.':'BEHIND. Do not text me.')}
 total++;if(pickAhead)ahead++;
 var a=inj(ln),b=inj(rn),ih="";
 if(a||b)ih='<div class="lv-i">'+(a?esc(ln)+': '+a:"")+(a&&b?'<br>':"")+(b?esc(rn)+': '+b:"")+'</div>';
