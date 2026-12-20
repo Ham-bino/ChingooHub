@@ -404,12 +404,26 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 @keyframes cvbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:no-preference){.cover .ufo{animation:cvfloat 5s ease-in-out infinite}.cover .ball{animation:cvbob 3.2s ease-in-out infinite}}
 </style>
+<style>
+.lv-note{color:var(--mute);font-size:13px;margin:6px 0 0}
+.lv-m{border-top:1px solid var(--rule);padding:14px 0}
+.lv-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}
+.lv-h b{font-size:15px}.lv-s{font-variant-numeric:tabular-nums;font-size:22px;font-weight:800;white-space:nowrap}
+.lv-c{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.lv-p{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--soft);color:var(--mute);letter-spacing:.02em}
+.lv-p.h{background:var(--win);color:var(--ink)}.lv-p.a{background:var(--loss);color:var(--ink)}
+.lv-r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--hair);font-size:14px}
+.lv-r span:last-child{color:var(--mute);text-align:right}
+.lv-t{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:26px 0 4px}
+.lv-add{color:#4caf72;font-weight:700}.lv-drop{color:#e0674f;font-weight:700}
+</style>
 </head>
 <body>
 <header><div class="brand"><h1 class="site"><span>Chingoo</span> League</h1><div class="brandright"><button id="themeBtn" class="tbtn" type="button" aria-label="Switch between light and dark">Light</button><div class="stamp">Updated Dec 18, 2026 &middot; through Week 8 &middot; Week 9 in progress</div></div></div></header>
 <nav id="nav" aria-label="Sections">
 <a href="#home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 12h5M8 15h3"/></svg><span>Times</span></a>
 <a href="#preview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>Preview</span></a>
+<a href="#live"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg><span>Live</span></a>
 <a href="#standings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V10M12 19V5M19 19v-6"/></svg><span>Standings</span></a>
 <a href="#season"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg><span>Season</span></a>
 <a href="#league"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg><span>League</span></a>
@@ -536,6 +550,11 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <p><b>Stephen’s pick: Scrib Gooner.</b> The model says Buze Cruise. The model has never seen a man add three players in forty hours and come out first in rebounds and threes. Buze won seven categories last week while scoring like it was on vacation, and the sunshine has to end somewhere. I’m picking chaos. Scrib.</p></article>
 <article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.6&ndash;3.4</div></div><div class="pteams"><span>Washington Aliens <b class="hi">82%</b></span><span><b class="lo">18%</b> The Undertaker</span></div><div class="pbar a-win"><i style="width:82%"></i></div><p class="small"><b>Key battle:</b> Field goal percentage, the only category that’s even close.</p><p class="live ahead"><b>Live:</b> Washington Aliens lead 5&ndash;4 through Thursday night. Stephen’s pick is ahead.</p>
 <p><b>Stephen’s pick: Washington Aliens.</b> The Aliens are coming off a 9&ndash;0 sweep and own the league’s best block total. The Undertaker will win assists, which is the sports equivalent of winning the participation trophy, and lose almost everything else. Aliens, and I wouldn’t bring a casket.</p></article>
+</section>
+<section id="live">
+<h2 style="margin:0">Live</h2>
+<p class="lv-note" id="lvStamp">Loading live ESPN data…</p>
+<div id="lvBody"></div>
 </section>
 <section id="standings">
 <h2>Standings and power rankings</h2>
@@ -750,8 +769,35 @@ dl.rules dd{margin:0;font-size:15px;line-height:1.55}
 <footer class="foot">Twelve teams. Nine categories. Zero dignity.</footer>
 <script>
 (function(){
-var ids=["home","preview","standings","season","league"];
+var ids=["home","preview","live","standings","season","league"];
 var sub={sidepots:"league",prizes:"league",rules:"league"};
+
+var LIVE_URL="https://chingoo-live.9cat.workers.dev/api/live",lvT=0;
+var CATS=[[0,"PTS"],[6,"REB"],[3,"AST"],[2,"STL"],[1,"BLK"],[17,"3PM"],[19,"FG%"],[20,"FT%"],[11,"TO"]];
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?"just now":m+" min ago"}
+function rows(a,f){return a.map(f).join("")}
+function paintLive(d){
+var h='<div class="lv-t">Scoreboard · Week '+esc(d.week)+'</div>';
+h+=rows(d.scoreboard||[],function(m){
+var hw=m.home.wins||0,aw=m.away.wins||0;
+var pills=CATS.map(function(c){var r=(m.home.stats&&m.home.stats[c[0]])||{};var res=r.result;
+ var cls=res==="WIN"?"h":res==="LOSS"?"a":"";return '<span class="lv-p '+cls+'">'+c[1]+'</span>'}).join("");
+return '<div class="lv-m"><div class="lv-h"><b>'+esc(m.home.name)+'</b><span class="lv-s">'+hw+' – '+aw+'</span><b style="text-align:right">'+esc(m.away.name)+'</b></div><div class="lv-c">'+pills+'</div></div>'});
+h+='<p class="lv-note">Green = home team (left) winning that category, red = away team (right) winning it.</p>';
+h+='<div class="lv-t">Injuries</div>'+rows(d.injuries||[],function(i){return '<div class="lv-r"><span><b>'+esc(i.player)+'</b> · '+esc(i.status)+'</span><span>'+esc(i.team)+'</span></div>'});
+var sp=d.sidepots||{};
+h+='<div class="lv-t">Diamond Hands · own picks still rostered</div>'+rows(sp.diamond||[],function(i){return '<div class="lv-r"><span>'+esc(i.team)+'</span><span><b>'+i.count+'</b> / 13</span></div>'});
+h+='<div class="lv-t">The Instigator · trades</div>'+rows(sp.instigator||[],function(i){return '<div class="lv-r"><span>'+esc(i.team)+'</span><span><b>'+i.trades+'</b></span></div>'});
+h+='<div class="lv-t">Waiver Wire Warrior · undrafted pickups on rosters</div>'+rows((sp.waiver||[]).slice(0,15),function(i){return '<div class="lv-r"><span><b>'+esc(i.player)+'</b></span><span>'+esc(i.team)+'</span></div>'});
+h+='<div class="lv-t">Pickups &amp; drops</div>'+rows(d.feed||[],function(f){var add=f.type==="ADD";return '<div class="lv-r"><span><span class="'+(add?"lv-add":"lv-drop")+'">'+(add?"ADD":"DROP")+'</span> '+esc(f.player)+'</span><span>'+esc(f.team)+'</span></div>'});
+document.getElementById("lvBody").innerHTML=h;
+document.getElementById("lvStamp").textContent="Live from ESPN · updated "+ago(d.updated)}
+function loadLive(){
+if(Date.now()-lvT<45000)return;lvT=Date.now();
+fetch(LIVE_URL).then(function(r){return r.json()}).then(function(d){
+ if(!d.ok)throw new Error(d.error||"error");paintLive(d)}).catch(function(e){
+ document.getElementById("lvStamp").textContent="Live data is taking a break ("+(e&&e.message?e.message:"unknown")+" on "+location.origin+"). Try again in a minute.";lvT=0})}
 function show(){
 var h=(location.hash||"#home").slice(1);
 var tab=sub[h]||h;
@@ -759,6 +805,7 @@ if(ids.indexOf(tab)<0){tab="home";h="home"}
 ids.forEach(function(i){document.getElementById(i).classList.toggle("on",i===tab)});
 var links=document.querySelectorAll("#nav a");
 for(var k=0;k<links.length;k++){var on=links[k].getAttribute("href")==="#"+tab;links[k].classList.toggle("on",on);if(on){links[k].setAttribute("aria-current","page")}else{links[k].removeAttribute("aria-current")}}
+if(tab==="live")loadLive();
 if(sub[h]){var el=document.getElementById(h);if(el)el.scrollIntoView()}else{window.scrollTo(0,0)}
 }
 window.addEventListener("hashchange",show);show();
