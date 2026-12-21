@@ -134,6 +134,9 @@ td.tm{font-weight:600}
 /* ---------- Chingoo Times ---------- */
 .cover{margin:22px 0 0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--card)}
 .cover svg{display:block;width:100%;height:auto}
+.cover img{display:block;width:100%;aspect-ratio:1000/440;object-fit:cover}
+.cover img[data-pic="bulletin"]{aspect-ratio:16/5}
+.cover [hidden],.cover[hidden],.cover.haspic svg{display:none}
 .cover figcaption{font:500 10.5px var(--mono);letter-spacing:.09em;color:var(--mute);padding:10px 14px;border-top:1px solid var(--hair)}
 @keyframes cvfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes cvbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -356,6 +359,7 @@ dl.rules dd{margin-bottom:12px}
 <section id="home">
 <div class="bdrow"><span class="bd">Updated Mondays</span></div>
 <figure class="cover">
+<img data-pic="times" alt="This week’s Chingoo Times cover" hidden>
 <svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art: last week’s missing poster now stamped FOUND, beside a staircase that climbs from 1-8 on Monday to 5-4 on Sunday with a basketball at the top.">
 <rect width="1000" height="440" style="fill:var(--card)"/>
 <g transform="rotate(-3 215 220)">
@@ -598,6 +602,7 @@ dl.rules dd{margin-bottom:12px}
 </div>
 </section>
 <section id="league">
+<figure class="cover" hidden><img data-pic="bulletin" alt="This week’s Bulletin cover" hidden></figure>
 <div class="subnav"><a href="#news">Bulletin</a><a href="#sidepots">Side pots</a><a href="#prizes">Prize pool</a><a href="#rules">Rules</a></div>
 <div id="news" class="sub">
 <h2>Bulletin</h2>
@@ -958,6 +963,17 @@ else if(!upset&&vd&&vd.classList.contains("v-upset"))vd.parentNode.removeChild(v
 }
 function go(){try{fetch(API).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&d.weeks>=1){render(d);try{fetch(API.replace("season","odds")).then(function(r){return r.json()}).then(function(o){renderStand(d,o)}).catch(function(){})}catch(e){}try{fetch(API.replace("season","preview")).then(function(r){return r.json()}).then(function(v){renderPreview(v)}).catch(function(){})}catch(e){}}}).catch(function(){})}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+</script>
+<script>
+/* Weekly pictures: upload times.jpg and bulletin.jpg next to index.html. png, jpeg and webp also work. No file: Times shows its drawing, Bulletin shows nothing. */
+(function(){
+var EXT=["jpg","png","jpeg","webp"];
+document.querySelectorAll("img[data-pic]").forEach(function(im){var i=0;
+im.onload=function(){im.hidden=false;var f=im.parentNode;f.hidden=false;f.classList.add("haspic")};
+im.onerror=function(){if(++i<EXT.length)go()};
+function go(){im.src=im.getAttribute("data-pic")+"."+EXT[i]}
+go()});
 })();
 </script>
 </body>
