@@ -135,7 +135,7 @@ td.tm{font-weight:600}
 .cover{margin:22px 0 0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--card)}
 .cover svg{display:block;width:100%;height:auto}
 .cover img{display:block;width:100%;aspect-ratio:1000/440;object-fit:cover}
-.cover img[data-pic="bulletin"]{aspect-ratio:16/5}
+#league .cover{max-width:520px}
 .cover [hidden],.cover[hidden],.cover.haspic svg{display:none}
 .cover figcaption{font:500 10.5px var(--mono);letter-spacing:.09em;color:var(--mute);padding:10px 14px;border-top:1px solid var(--hair)}
 @keyframes cvfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -968,7 +968,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <script>
 /* Weekly pictures: upload times.jpg and bulletin.jpg next to index.html. png, jpeg and webp also work. No file: Times shows its drawing, Bulletin shows nothing. */
 (function(){
-var EXT=["jpg","png","jpeg","webp"];
+var EXT=["jpg","png","jpeg","webp","jpg.png","jpg.jpg","png.png","jpg.jpeg","png.jpg"];
 document.querySelectorAll("img[data-pic]").forEach(function(im){var i=0;
 im.onload=function(){im.hidden=false;var f=im.parentNode;f.hidden=false;f.classList.add("haspic")};
 im.onerror=function(){if(++i<EXT.length)go()};
