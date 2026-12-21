@@ -578,10 +578,21 @@ tr.mine-row td:first-child{box-shadow:inset 3px 0 0 var(--you)!important}
 }
 /* no divider above prize pool */
 .duo.duo-prize{border-top:0!important;margin-top:24px!important;padding-top:0!important}
-</style></head>
+</style><style>#season .lead-card.mine-row{background:color-mix(in srgb,var(--you) 12%,transparent);box-shadow:inset 3px 0 0 var(--you);padding-left:9px!important;padding-right:9px!important;margin-left:-9px;margin-right:-9px}</style><style id="motion">
+/* nav pill glide */
+nav .glide{position:absolute;left:0;top:0;width:0;height:0;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,transparent);pointer-events:none;opacity:0;transform:translateX(0);transition:transform .2s ease,width .2s ease,opacity .2s ease}
+nav.has-glide .glide{opacity:1}
+nav.has-glide a.on{background:transparent}
+nav.snap .glide{transition:none}
+/* theme toggle squash */
+.tbtn.squash{animation:squash .2s ease-out}
+@keyframes squash{0%{transform:scale(1)}45%{transform:scale(1.07,.9)}100%{transform:scale(1)}}
+/* reduce motion: both effects off */
+@media (prefers-reduced-motion:reduce){nav .glide{transition:none}.tbtn.squash{animation:none}}
+</style><style id="comeback">#stNews .rc .tg.c-come{color:var(--tc-add);background:color-mix(in srgb,var(--tc-add) 18%,transparent)}</style></head>
 <body>
 <header><div class="brand"><h1 class="site"><span>Chingoo</span> League</h1><div class="brandright"><button id="myBtn" class="tbtn mybtn" type="button" aria-haspopup="dialog">My team</button><button id="themeBtn" class="tbtn" type="button" aria-label="Switch between light and dark">Light</button><div class="stamp">Updated Dec 18, 2026 &middot; through Week 8 &middot; Week 9 in progress</div></div></div></header>
-<nav id="nav" aria-label="Sections">
+<nav id="nav" aria-label="Sections"><span class="glide" aria-hidden="true"></span>
 <a href="#league"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg><span class="lg">League</span><span class="sh">League</span></a>
 <a href="#preview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="lg">Current Week</span><span class="sh">Week</span></a>
 <a href="#home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 12h5M8 15h3"/></svg><span class="lg">Chingoo Times</span><span class="sh">Times</span></a>
@@ -955,6 +966,7 @@ var hm=document.querySelectorAll("#home article.match");
 for(var d=0;d<hm.length;d++){var tg=hm[d].querySelector(".tag");if(tg&&nrm(tg.textContent).indexOf(n)>=0){hm[d].classList.add("mine");hm[d].setAttribute("data-mine","Your matchup")}}
 var lg=document.querySelectorAll("#league .row,#league .rc,#league .wc,#season .row");
 for(var e=0;e<lg.length;e++){if(nrm(lg[e].textContent).indexOf(n)>=0)lg[e].classList.add("mine-row")}
+var ld=document.querySelectorAll("#season .lead-card");for(var f=0;f<ld.length;f++){var lt=ld[f].querySelector(".lc-team");if(lt&&nrm(lt.textContent)===n)ld[f].classList.add("mine-row")}
 }finally{marking=false}}
 var mdTimer=null;function markSoon(){clearTimeout(mdTimer);mdTimer=setTimeout(markMine,120)}
 function openMy(){var cur=myId(),h="";TEAMS.forEach(function(t){h+='<button type="button" data-id="'+t[0]+'"'+(t[0]===cur?' class="on"':'')+'>'+esc(t[1])+'</button>'});document.getElementById("myList").innerHTML=h;document.getElementById("myDlg").hidden=false}
@@ -1003,7 +1015,7 @@ var SURL="https://chingoo-live.9cat.workers.dev/api/stephen",stT=0;
 function loadScores(){fetch("https://chingoo-live.9cat.workers.dev/api/nba").then(function(r){return r.json()}).then(function(d){var el=document.getElementById("rdScores");if(!el||!d||!d.ok||!d.games||!d.games.length)return;var ds=String(d.date),dt=new Date(+ds.slice(0,4),+ds.slice(4,6)-1,+ds.slice(6,8));el.innerHTML='<div class="gl">Final scores · '+dt.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+'</div>'+d.games.map(function(g){var hw=g.hs>g.as,w=hw?g.h+" "+g.hs:g.a+" "+g.as,l=hw?g.a+" "+g.as:g.h+" "+g.hs;return '<span class="gm"><span class="w">'+w+'</span> · '+l+'</span>'}).join("")}).catch(function(){})}
 var FB={edition:"",breaking:null,sections:[]};
 function renderNews(d){var el=document.getElementById("stNews");if(!el)return;
- function tc(t){t=String(t||"").toUpperCase();var m=[["MATCHUP","match"],["LEAD","lead"],["BIG NIGHT","big"],["TRIPLE","trip"],["TRADE","trade"],["ADD","add"],["DROP","drop"]];for(var i=0;i<m.length;i++)if(t.indexOf(m[i][0])===0)return " c-"+m[i][1];return ""}
+ function tc(t){t=String(t||"").toUpperCase();var m=[["MATCHUP","match"],["LEAD","lead"],["COMEBACK","come"],["PLAYER OF THE DAY","big"],["RECORD","match"],["STREAK","lead"],["BIG DROP","drop"],["TRIPLE","trip"],["TRADE","trade"],["ADD","add"],["DROP","drop"]];for(var i=0;i<m.length;i++)if(t.indexOf(m[i][0])===0)return " c-"+m[i][1];return ""}
  function it(x){return '<div class="rc">'+(x.tag?'<span class="tg'+tc(x.tag)+'">'+x.tag+'</span>':'')+'<span class="hd">'+x.h+'</span>'+(x.d?'<div class="dk">'+x.d+'</div>':'')+(x.q?'<div class="qp"><b>Stephen:</b> '+x.q+'</div>':'')+'</div>'}
  var h='<div class="rdsc" id="rdScores"></div>';
  var all=(d.breaking?[d.breaking]:[]);(d.sections||[]).forEach(function(s){if(s.key==="daily"||s.key==="week")all=all.concat(s.items||[])});
@@ -1078,13 +1090,21 @@ for(var k=0;k<links.length;k++){var on=links[k].getAttribute("href")==="#"+tab;l
 if(tab==="preview"||tab==="league")loadLive();
 if(tab==="league"){loadStephen();loadWeekly()}
 if(h==="tmback"){var bk=document.getElementById("tmback");if(bk)bk.open=true}if(sub[h]){var el=document.getElementById(h);if(el)el.scrollIntoView()}else{window.scrollTo(0,0)}
-markMine();seenTab(tab);
+markMine();seenTab(tab);moveGlide(!glideReady);glideReady=true;
 }
+var glideReady=false;
+function moveGlide(snap){var nv=document.getElementById("nav"),g=nv&&nv.querySelector(".glide"),a=nv&&nv.querySelector("a.on");if(!g||!a)return;
+if(snap)nv.classList.add("snap");
+g.style.width=a.offsetWidth+"px";g.style.height=a.offsetHeight+"px";g.style.top=a.offsetTop+"px";g.style.transform="translateX("+a.offsetLeft+"px)";
+nv.classList.add("has-glide");
+if(snap){void g.offsetWidth;nv.classList.remove("snap")}}
+window.addEventListener("resize",function(){moveGlide(true)});
+window.addEventListener("load",function(){moveGlide(true)});
 window.addEventListener("hashchange",show);show();
 setInterval(function(){var t=(location.hash||"#home").slice(1);if(document.visibilityState!=="hidden"&&t==="preview"){lvT=0;loadLive()}},60000);
 var btn=document.getElementById("themeBtn"),tc=document.getElementById("tc");
 function paint(){var t=document.documentElement.getAttribute("data-theme");btn.textContent=t==="dark"?"Light":"Dark";if(tc)tc.setAttribute("content",t==="dark"?"#0B1120":"#FBF9F4")}
-btn.addEventListener("click",function(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("chingoo-theme",t)}catch(e){}paint()});
+btn.addEventListener("animationend",function(){btn.classList.remove("squash")});btn.addEventListener("click",function(){btn.classList.remove("squash");void btn.offsetWidth;btn.classList.add("squash");var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("chingoo-theme",t)}catch(e){}paint()});
 paint();
 document.getElementById("myBtn").addEventListener("click",openMy);
 document.getElementById("myClose").addEventListener("click",closeMy);
