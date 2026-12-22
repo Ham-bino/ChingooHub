@@ -378,7 +378,12 @@ details.rcp>summary:focus-visible{outline:2px solid var(--accent);outline-offset
 .mvt th{font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 6px 8px 0;border-bottom:1px solid var(--rule);white-space:normal}
 .mvt td{padding:0 6px 0 0;border-bottom:1px solid var(--rule);line-height:1.35;vertical-align:middle;height:52px;white-space:normal;text-align:left}
 .mvt .c1{width:24px;color:var(--mute);font-family:var(--mono);font-size:12px}
-.mvt .c4{width:50px;text-align:center}.mvt .c5{width:46px;text-align:right;padding-right:0}
+.mvt .c4{width:48px;text-align:center}.mvt .c5{width:44px;text-align:right;padding-right:0}.mvt .c6{width:24px;padding:0;text-align:right}
+.mvt .c6 i{display:inline-block;width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-2px) rotate(45deg);transition:transform .2s ease;margin-right:2px}
+.mvt tr.op .c6 i{transform:translateY(2px) rotate(-135deg)}
+.mvt tr.r.op .pb{color:var(--accent)}
+@media(hover:hover){.mvt tr.r:hover .pb{color:var(--accent)}}
+@media(prefers-reduced-motion:reduce){.mvt .c6 i{transition:none}}
 .mvt td.c5{font:600 15px var(--mono)}
 .mvt tr.r{cursor:pointer}
 .mvt .pb{display:block;width:100%;min-height:52px;padding:6px 0;background:none;border:0;color:var(--ink);font:600 14px/1.35 inherit;font-family:inherit;text-align:left;cursor:pointer}
@@ -387,7 +392,7 @@ details.rcp>summary:focus-visible{outline:2px solid var(--accent);outline-offset
 .mvt tr.r.op td{border-bottom-color:transparent}
 .mvt tr.d td{height:auto;padding:0 0 16px 24px;font-size:14px;line-height:1.5}
 .mvt tr.d p{margin:0 0 6px}.mvt tr.d .mvq{font-size:14px;margin:8px 0 0}
-.mvhint{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.mvhint{font-size:13.5px;color:var(--accent);margin:14px 0 0}
 @media(min-width:760px){.mvt{font-size:15px}.mvt .c4{width:110px}.mvt .c5{width:80px}}
 
 /* ---------- Motion ---------- */
@@ -905,8 +910,8 @@ if(k==="adds"){a.push("Added "+mvDate(x.p)+". "+x.g+(x.g===1?" game: ":" games: 
 else{a.push("Cut "+(x.times===2?"twice, first on ":x.times>2?x.times+" times, first on ":"")+mvDate(x.p)+(x.pick?" after drafting him No. "+x.pick:"")+".");a.push("Since then for "+mvList(x.to)+": "+mvAv(x.av)+".");
 if(x.also.length)a.push("Also cut by "+mvList(x.also.map(function(q){return q.t+(q.times===2?" (twice)":q.times>2?" ("+q.times+" times)":"")}))+".");if(x.vs&&x.vs.m>=1)a.push("Then he helped "+x.vs.t+" beat them in Week "+x.vs.w+".")}
 var say=(k==="adds"?MV_ADD:MV_CUT)[i],g=mvGrade(k,x);
-return '<tr class="r"><td class="c1">'+(i+1)+'</td><td><button type="button" class="pb" aria-expanded="false" aria-controls="'+id+'">'+esc(x.n)+'</button></td><td'+(mine?' class="you"':'')+'>'+esc(x.t)+'</td><td class="c4">'+(k==="adds"?mvNum(x.m,"","").trim():x.g)+'</td><td class="c5">'+g+'</td></tr>'
-+'<tr class="d" id="'+id+'" hidden><td colspan="5">'+a.map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+(say&&(k!=="adds"||e)?'<p class="mvq">'+mvSay(say,x)+'</p>':'')+'</td></tr>'}
+return '<tr class="r"><td class="c1">'+(i+1)+'</td><td><button type="button" class="pb" aria-expanded="false" aria-controls="'+id+'">'+esc(x.n)+'</button></td><td'+(mine?' class="you"':'')+'>'+esc(x.t)+'</td><td class="c4">'+(k==="adds"?mvNum(x.m,"","").trim():x.g)+'</td><td class="c5">'+g+'</td><td class="c6" aria-hidden="true"><i></i></td></tr>'
++'<tr class="d" id="'+id+'" hidden><td colspan="6">'+a.map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+(say&&(k!=="adds"||e)?'<p class="mvq">'+mvSay(say,x)+'</p>':'')+'</td></tr>'}
 function stMoves(el){el.innerHTML='<p class="small">Loading the moves\u2026</p>';
 fetch("https://chingoo-live.9cat.workers.dev/api/moves").then(function(r){return r.json()}).then(function(d){
 if(!d||!d.ok)throw 0;var k="adds";
@@ -914,7 +919,7 @@ function draw(){var me="";try{me=nrm(myName())}catch(e){}
 el.innerHTML='<div class="mvseg"><button type="button" data-k="adds" aria-pressed="'+(k==="adds")+'">Impactful Adds</button><button type="button" data-k="paper" aria-pressed="'+(k==="paper")+'">Paper Hands</button></div>'
 +'<h3>'+(k==="adds"?"Top Impactful Adds":"Top Paper Hands")+'</h3><p class="small">'+(k==="adds"?"The pickups that changed the most results, through Week "+d.through+".":"The players you let go who got good for somebody else.")+'</p>'
 +(d[k].length?'<p class="mvq">'+esc(d.say&&d.say[k]||mvTop(k,d[k]))+'</p>':'')
-+'<table class="mvt"><thead><tr><th class="c1" scope="col">#</th><th scope="col">Player</th><th scope="col">'+(k==="adds"?"Added by":"Cut by")+'</th><th class="c4" scope="col">'+(k==="adds"?"Wins swung":"Games since")+'</th><th class="c5" scope="col">Grade</th></tr></thead><tbody>'+d[k].map(function(x,i){return mvRow(k,x,i,me)}).join("")+'</tbody></table><p class="mvhint">Tap a player for the full story.</p>'
++'<p class="mvhint">Tap any player to see the full story.</p><table class="mvt"><thead><tr><th class="c1" scope="col">#</th><th scope="col">Player</th><th scope="col">'+(k==="adds"?"Added by":"Cut by")+'</th><th class="c4" scope="col">'+(k==="adds"?"Wins swung":"Games since")+'</th><th class="c5" scope="col">Grade</th><th class="c6"></th></tr></thead><tbody>'+d[k].map(function(x,i){return mvRow(k,x,i,me)}).join("")+'</tbody></table>'
 +'<details class="rulesdd"><summary>How it works</summary><p class="small">'+(k==="adds"?"Take a player\u2019s stats out of each finished week and see what changes. Matchups count most, then categories, then how well he played. A half is a win that becomes a tie, or a tie that becomes a loss. Only games in that team\u2019s lineup count.":"Ranked by how well he played for other teams after he was cut, compared with every other pickup in the league. More good games means more regret. A player cut by several teams gets one row, led by the team that missed out on the most. Trades don\u2019t count.")+'</p></details>';
 var rs=el.querySelectorAll("tr.r");for(var q=0;q<rs.length;q++)rs[q].addEventListener("click",function(){var dt=this.nextElementSibling,op=dt.hidden;dt.hidden=!op;this.classList.toggle("op",op);this.querySelector(".pb").setAttribute("aria-expanded",op?"true":"false")});
 var b=el.querySelectorAll(".mvseg button");for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){var v=this.getAttribute("data-k");if(v===k)return;k=v;draw();var n=el.querySelector('.mvseg [data-k="'+k+'"]');if(n)n.focus({preventScroll:true})})}
