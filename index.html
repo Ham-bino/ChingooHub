@@ -895,23 +895,20 @@ b.addEventListener("click",function(){var ds=document.querySelectorAll("#tmweek 
 for(var j=0;j<ds.length;j++)ds[j].open=!all;b.textContent=all?"Open all":"Close all";b.setAttribute("aria-expanded",all?"false":"true")})})();
 /* Stephen AI tab: tiles open tools; the tab stays hidden until it has a tool */
 /* Transaction Scorecard: Impactful Adds and Paper Hands (data: /api/moves) */
-var MV_ADD=["[P]! Off the WAIVER WIRE! [T] found a whole STARTER in the clearance bin!","The rest of you had the same app, the same button and the same THUMBS! [T] is the one who used them!","Week [W] against [O]! Take [P] out and that result CHANGES! That's not a pickup. That's a HEIST!"];
-var MV_CUT=["[T], look at me. You had [P]. You HAD him! And you held the DOOR open!","[N] games he's played for somebody else! [N]! [T], hand me your phone. You're DONE!","Paper hands?! [T], that was WET paper!"];
 function mvTop(k,l){if(k==="adds")return "Every one of these men was sitting there for FREE! FREE! And most of you were too busy scrolling to press the BUTTON!";
 var n=l.filter(function(x){return x.pick}).length;return n>1?"Look at this list. LOOK at it! "+n+" of these men were cut by the team that DRAFTED them! You had them FIRST, and you threw them out like LEFTOVERS!":"Look at this list. LOOK at it! You had these men, and you threw them out like LEFTOVERS!"}
 function mvDate(p){return new Date(Date.UTC(2026,11,19)+(p-61)*864e5).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})}
 function mvNum(x,one,many){var i=Math.floor(x),h=x-i>=.5;return (i||!h?String(i):"")+(h?"\u00bd":"")+" "+(x>1||x===0?many:one)}
 function mvList(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]}
 function mvAv(a){return a[0]+" PTS, "+a[1]+" REB, "+a[2]+" AST a game"}
-function mvSay(t,x){var e=x.ev[0]||{};return esc(t.replace(/\[P\]/g,x.n).replace(/\[T\]/g,x.t).replace(/\[N\]/g,x.g).replace(/\[W\]/g,e.w||"").replace(/\[O\]/g,e.o||""))}
 function mvGrade(k,x){return k==="adds"?(x.s>=18?"A+":x.s>=14?"A":x.s>=11.3?"A\u2212":x.s>=10?"B+":"B"):(x.q>=6?"F\u2212":x.q>=4?"F":x.q>=3?"D\u2212":"D")}
 function mvRow(k,x,i,me){var mine=me&&nrm(x.t)===me,e=x.ev[0],a=[],id="mvd"+i;
 if(k==="adds"){a.push("Added "+mvDate(x.p)+". "+x.g+(x.g===1?" game: ":" games: ")+mvAv(x.av)+".");a.push("Swung "+mvNum(x.m,"matchup","matchups")+" and "+mvNum(x.c,"category","categories")+"."+(e&&e.m>0?" Best work: "+mvList(e.c)+" in Week "+e.w+" against "+e.o+".":""))}
 else{a.push("Cut "+(x.times===2?"twice, first on ":x.times>2?x.times+" times, first on ":"")+mvDate(x.p)+(x.pick?" after drafting him No. "+x.pick:"")+".");a.push("Since then for "+mvList(x.to)+": "+mvAv(x.av)+".");
 if(x.also.length)a.push("Also cut by "+mvList(x.also.map(function(q){return q.t+(q.times===2?" (twice)":q.times>2?" ("+q.times+" times)":"")}))+".");if(x.vs&&x.vs.m>=1)a.push("Then he helped "+x.vs.t+" beat them in Week "+x.vs.w+".")}
-var say=(k==="adds"?MV_ADD:MV_CUT)[i],g=mvGrade(k,x);
+var g=x.gr||mvGrade(k,x);if(x.note)a.push(x.note);
 return '<tr class="r"><td class="c1">'+(i+1)+'</td><td><button type="button" class="pb" aria-expanded="false" aria-controls="'+id+'">'+esc(x.n)+'</button></td><td'+(mine?' class="you"':'')+'>'+esc(x.t)+'</td><td class="c4">'+(k==="adds"?mvNum(x.m,"","").trim():x.g)+'</td><td class="c5">'+g+'</td><td class="c6" aria-hidden="true"><i></i></td></tr>'
-+'<tr class="d" id="'+id+'" hidden><td colspan="6">'+a.map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+(say&&(k!=="adds"||e)?'<p class="mvq">'+mvSay(say,x)+'</p>':'')+'</td></tr>'}
++'<tr class="d" id="'+id+'" hidden><td colspan="6">'+a.map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+(x.say?'<p class="mvq">'+esc(x.say)+'</p>':'')+'</td></tr>'}
 function stMoves(el){el.innerHTML='<p class="small">Loading the moves\u2026</p>';
 fetch("https://chingoo-live.9cat.workers.dev/api/moves").then(function(r){return r.json()}).then(function(d){
 if(!d||!d.ok)throw 0;var k="adds";
@@ -920,7 +917,7 @@ el.innerHTML='<div class="mvseg"><button type="button" data-k="adds" aria-presse
 +'<h3>'+(k==="adds"?"Top Impactful Adds":"Top Paper Hands")+'</h3><p class="small">'+(k==="adds"?"The pickups that changed the most results, through Week "+d.through+".":"The players you let go who got good for somebody else.")+'</p>'
 +(d[k].length?'<p class="mvq">'+esc(d.say&&d.say[k]||mvTop(k,d[k]))+'</p>':'')
 +'<p class="mvhint">Tap any player to see the full story.</p><table class="mvt"><thead><tr><th class="c1" scope="col">#</th><th scope="col">Player</th><th scope="col">'+(k==="adds"?"Added by":"Cut by")+'</th><th class="c4" scope="col">'+(k==="adds"?"Wins swung":"Games since")+'</th><th class="c5" scope="col">Grade</th><th class="c6"></th></tr></thead><tbody>'+d[k].map(function(x,i){return mvRow(k,x,i,me)}).join("")+'</tbody></table>'
-+'<details class="rulesdd"><summary>How it works</summary><p class="small">'+(k==="adds"?"Take a player\u2019s stats out of each finished week and see what changes. Matchups count most, then categories, then how well he played. A half is a win that becomes a tie, or a tie that becomes a loss. Only games in that team\u2019s lineup count.":"Ranked by how well he played for other teams after he was cut, compared with every other pickup in the league. More good games means more regret. A player cut by several teams gets one row, led by the team that missed out on the most. Trades don\u2019t count.")+'</p></details>';
++'<details class="rulesdd"><summary>How it works</summary><p class="small">'+(k==="adds"?"Take a player\u2019s stats out of each finished week and see what changes. Matchups count most, then categories, then how well he played. A half is a win that becomes a tie, or a tie that becomes a loss. Only games in that team\u2019s lineup count. Grades get harder as the season goes on.":"Ranked by how well he played for other teams after he was cut, compared with every other pickup in the league. More good games means more regret. A player cut by several teams gets one row, led by the team that missed out on the most. Trades don\u2019t count. Grades get harder as the season goes on.")+'</p></details>';
 var rs=el.querySelectorAll("tr.r");for(var q=0;q<rs.length;q++)rs[q].addEventListener("click",function(){var dt=this.nextElementSibling,op=dt.hidden;dt.hidden=!op;this.classList.toggle("op",op);this.querySelector(".pb").setAttribute("aria-expanded",op?"true":"false")});
 var b=el.querySelectorAll(".mvseg button");for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){var v=this.getAttribute("data-k");if(v===k)return;k=v;draw();var n=el.querySelector('.mvseg [data-k="'+k+'"]');if(n)n.focus({preventScroll:true})})}
 draw()}).catch(function(){el.innerHTML='<p class="small">The moves aren\u2019t loading right now. Try again in a minute.</p>';delete el.dataset.t})}
