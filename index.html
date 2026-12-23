@@ -252,7 +252,10 @@ table.res td.d{background:var(--draw)}
 #stNews .qp b{font-style:normal}
 /* news tags: each type only sets its color */
 #stNews .tg{display:inline-block;font:600 9.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:2px 6px;border-radius:5px;margin-right:7px;vertical-align:1px;background:var(--soft);color:var(--mute)}
+#stNews .tg:has(+.dy){margin-right:4px}
 #stNews .tg[class*=" c-"]{color:var(--tg);background:color-mix(in srgb,var(--tg) 18%,transparent)}
+#stNews .tg.dy{background:none;box-shadow:inset 0 0 0 1px var(--rule)}
+#stNews .tg.dy[class*=" c-"]{background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tg) 55%,transparent)}
 .c-match{--tg:var(--tc-match)}
 .c-lead{--tg:var(--tc-lead)}
 .c-big{--tg:var(--tc-big)}
@@ -822,8 +825,8 @@ var SURL="https://chingoo-live.9cat.workers.dev/api/stephen",stT=0;
 function loadScores(){fetch("https://chingoo-live.9cat.workers.dev/api/nba").then(function(r){return r.json()}).then(function(d){var el=document.getElementById("rdScores");if(!el||!d||!d.ok||!d.games||!d.games.length)return;var ds=String(d.date),dt=new Date(+ds.slice(0,4),+ds.slice(4,6)-1,+ds.slice(6,8));el.innerHTML='<div class="gl">Final scores · '+dt.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+'</div>'+d.games.map(function(g){var hw=g.hs>g.as,w=hw?g.h+" "+g.hs:g.a+" "+g.as,l=hw?g.a+" "+g.as:g.h+" "+g.hs;return '<span class="gm"><span class="w">'+w+'</span> · '+l+'</span>'}).join("")}).catch(function(){})}
 var FB={edition:"",breaking:null,sections:[]};
 function renderNews(d){var el=document.getElementById("stNews");if(!el)return;
- function tc(t){t=String(t||"").toUpperCase();var m=[["MATCHUP","match"],["LEAD","lead"],["COMEBACK","come"],["PLAYER OF THE","big"],["RECORD","match"],["STREAK","lead"],["BIG DROP","drop"],["TRIPLE","trip"],["TRADE","trade"],["ADD","add"],["DROP","drop"]];for(var i=0;i<m.length;i++)if(t.indexOf(m[i][0])===0)return " c-"+m[i][1];return ""}
- function it(x){return '<div class="rc">'+(x.tag?'<span class="tg'+tc(x.tag)+'">'+String(x.tag).replace("PLAYER OF THE DAY","PLAYER OF THE NIGHT")+'</span>':'')+'<span class="hd">'+x.h+'</span>'+(x.d?'<div class="dk">'+x.d+'</div>':'')+(x.q?'<div class="qp"><b>Stephen:</b> '+x.q+'</div>':'')+'</div>'}
+ function tc(t){t=String(t||"").toUpperCase();var m=[["MATCHUP","match"],["LEAD","lead"],["COMEBACK","come"],["PLAYER OF THE","big"],["RECORD","match"],["STREAK","lead"],["BIG DROP","drop"],["BIG ADD","add"],["TRIPLE","trip"],["TRADE","trade"],["ADD","add"],["DROP","drop"]];for(var i=0;i<m.length;i++)if(t.indexOf(m[i][0])===0)return " c-"+m[i][1];return ""}
+ function it(x){return '<div class="rc">'+(x.tag?String(x.tag).replace("PLAYER OF THE DAY","PLAYER OF THE NIGHT").split(" \u00b7 ").map(function(t,i){return '<span class="tg'+(i?' dy':'')+tc(x.tag)+'">'+t+'</span>'}).join(""):'')+'<span class="hd">'+x.h+'</span>'+(x.d?'<div class="dk">'+x.d+'</div>':'')+(x.q?'<div class="qp"><b>Stephen:</b> '+x.q+'</div>':'')+'</div>'}
  var h='<div class="rdsc" id="rdScores"></div>';
  var all=(d.breaking?[d.breaking]:[]);(d.sections||[]).forEach(function(s){if(s.key==="daily"||s.key==="week")all=all.concat(s.items||[])});
  (function(){var items=all.filter(function(x){return String(x.tag).indexOf("FINAL")!==0&&x.tag!=="COACH"}).slice(0,10);if(items.length)h+='<h3 style="margin-top:22px">Newsroom</h3><div class="card seg">'+items.map(it).join("")+'</div>'})();
