@@ -62,6 +62,7 @@ nav a .ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;st
 nav a:hover{color:var(--ink)}
 nav a.on{background:var(--ink);color:var(--bg)}
 nav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.devbar{max-width:780px;margin:0 auto;padding:0 24px 14px;font:500 12px/1.5 var(--mono);color:var(--mute)}.devbar a{color:var(--accent)}.devbar[hidden]{display:none}
 /* dot for "new since your last visit" */
 nav a.nd::after{content:"";position:absolute;top:5px;right:calc(50% - 20px);width:8px;height:8px;border-radius:50%;background:var(--you);box-shadow:0 0 0 2px var(--bg)}
 /* highlight that slides to the active tab */
@@ -254,7 +255,7 @@ table.res td.d{background:var(--draw)}
 #stNews .qp b{font-style:normal}
 /* news tags: each type only sets its color */
 #stNews .tg{display:inline-block;font:600 9.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:2px 6px;border-radius:5px;margin-right:7px;vertical-align:1px;background:var(--soft);color:var(--mute)}
-#stNews .tg:has(+.dy){margin-right:4px}
+#stNews .tg:has(+.tg){margin-right:4px}
 #stNews .tg[class*=" c-"]{color:var(--tg);background:color-mix(in srgb,var(--tg) 18%,transparent)}
 #stNews .tg.dy{background:none;box-shadow:inset 0 0 0 1px var(--rule)}
 #stNews .tg.dy[class*=" c-"]{background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tg) 55%,transparent)}
@@ -476,6 +477,7 @@ a.tl{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);t
 </head>
 <body>
 <header><div class="brand"><h1 class="site"><span>Chingoo</span> League</h1><div class="brandright"><button id="myBtn" class="tbtn mybtn" type="button" aria-haspopup="dialog">My team</button><button id="themeBtn" class="tbtn" type="button" aria-label="Switch between light and dark">Light</button><div class="stamp" id="siteStamp">Live from ESPN</div></div></div></header>
+<p class="devbar" id="devBar" hidden>Dev view: what the league sees. Nothing here is counted. <a href="./">Leave</a></p>
 <nav id="nav" aria-label="Sections"><span class="glide" aria-hidden="true"></span>
 <a href="#league"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg><span class="lg">League</span><span class="sh">League</span></a>
 <a href="#preview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="lg">Current Week</span><span class="sh">Week</span></a>
@@ -847,9 +849,12 @@ a.tl{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);t
 <div id="myDlg" class="mydlg" hidden><div class="myc" role="dialog" aria-modal="true" aria-label="Pick your team"><h3>Pick your team</h3><p>The hub will highlight your matchup, your standings row and your side-pot spots.</p><p>Stephen clocks you in when you visit. Only the commish sees the sheet.</p><div id="myList"></div><div class="myact"><button id="myClear" class="tbtn" type="button">Clear</button><button id="myClose" class="tbtn" type="button">Close</button></div></div></div>
 <script>
 (function(){
+/* Dev view: add ?dev to the address. Shows what the league sees, counts nothing, and keeps its own team pick apart from the real one. ROBOT = a browser run by software, Claude's included. Neither is ever counted */
+var DEV=/[?&]dev\b/.test(location.search),ROBOT=navigator.webdriver===true||/claude-|headless|phantomjs|lighthouse|baiduspider|(google|bing|yandex|gpt|claude|apple|petal|ahrefs|semrush)bot/i.test(navigator.userAgent||"");
+if(DEV){var dv=document.getElementById("devBar");dv.hidden=false;dv.querySelector("a").href=location.pathname}
 var ids=["home","preview","season","league"];
 var TEAMS=[[1,"Doodoo Water"],[2,"Who is Leroy James?"],[3,"Albert wants trades"],[4,"Washington Aliens"],[5,"Scrib Gooner"],[6,"Bing Bong"],[7,"The Undertaker"],[8,"Byeontae Bandits"],[9,"Flint Tropics"],[10,"Torta Scientist"],[11,"Kamala Harris"],[12,"Buze Cruise"]];
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
+function ls(k,v){if(DEV)k="dev:"+k;try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 function hashStr(t){var h=0;for(var i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))|0}return String(h)}
 var NDT=["home","preview","season"],base={},seen={};
 NDT.forEach(function(id){var e=document.getElementById(id),c=e&&e.cloneNode(true);if(c)[].forEach.call(c.querySelectorAll("[data-nohash]"),function(n){n.parentNode.removeChild(n)});base[id]=c?hashStr(c.textContent.replace(/\s+/g," ")):""});
@@ -908,10 +913,12 @@ function loadScores(){fetch("https://chingoo-live.9cat.workers.dev/api/nba").the
 var FB={edition:"",breaking:null,sections:[],wait:1};
 function renderNews(d){var el=document.getElementById("stNews");if(!el)return;
  /* every tag gets a color: named ones below, and a tag nobody has listed yet gets one from its own letters, always the same one */
- function tc(t){t=String(t||"").toUpperCase().split(" \u00b7 ")[0].replace(/\u2019/g,"'");var m=[["MATCHUP","match"],["LEAD","lead"],["COMEBACK","come"],["PLAYER OF THE","big"],["RECORD","match"],["STREAK","lead"],["BIG DROP","drop"],["BIG ADD","add"],["MANAGER","mgr"],["CHRISTMAS","add"],["NEW YEAR","big"],["NEW WEEK","lead"],["SCOREBOARD","match"],["TRIPLE","trip"],["TRADE","trade"],["ADD","add"],["DROP","drop"],
+ function tc(t){t=String(t||"").toUpperCase().replace(/\u2019/g,"'");var m=[["MATCHUP","match"],["LEAD","lead"],["COMEBACK","come"],["PLAYER OF THE","big"],["RECORD","match"],["STREAK","lead"],["STREAM","race"],["BIG DROP","drop"],["BIG ADD","add"],["MANAGER","mgr"],["CHRISTMAS","add"],["NEW YEAR","big"],["NEW WEEK","lead"],["SCOREBOARD","match"],["TRIPLE","trip"],["TRADE","trade"],["ADD","add"],["DROP","drop"],
  ["SIDE POT","pot"],["COMMISSIONER","pot"],["PLAYOFF","race"],["FANTASY GODS","gods"],["JOURNEYMAN","race"],["DOUBLE AGENT","trip"],["THE CURSE","gods"],["THE LANDLORD","match"],["THE PACT","add"],["FARM TEAM","pot"],["THE FACTORY","trip"],["IT'S COMPLICATED","trade"],["THE VERDICT","trade"],["PLOT TWIST","wild"],["HEATER","big"],["COLD CASE","race"],["BRICK CITY","drop"],["BENCH CRIMES","mgr"],["GIANT KILLER","wild"],["TALE OF","mgr"],["DOWN TO","match"],["ON THE RISE","add"],["FREE FALL","drop"],["WILD","wild"],["RECEIPTS","pot"],["STAT CORRECTION","drop"],["MOVING UP","add"],["TRUST ISSUES","drop"],["INJURY REPORT","mgr"],["REMEMBER THIS","gods"],["HEADS UP","lead"],["CHASING HISTORY","hist"]];for(var i=0;i<m.length;i++)if(t.indexOf(m[i][0])===0)return " c-"+m[i][1];
  if(!t)return "";var p=["race","wild","pot","gods","trip","mgr","trade","big"],n=0;for(i=0;i<t.length;i++)n=(n*31+t.charCodeAt(i))>>>0;return " c-"+p[n%p.length]}
- function it(x){return '<div class="rc">'+(x.tag?String(x.tag).replace("PLAYER OF THE DAY","PLAYER OF THE NIGHT").split(" \u00b7 ").map(function(t,i){return '<span class="tg'+(i?' dy':'')+tc(x.tag)+'">'+t+'</span>'}).join(""):'')+'<span class="hd">'+x.h+'</span>'+(x.d?'<div class="dk">'+x.d+'</div>':'')+(x.q?'<div class="qp"><b>Stephen:</b> '+x.q+'</div>':'')+'</div>'}
+ /* second tags: another kind of story gets its own color, and one that only says when (TUE, LAST WEEK, THROWBACK) is a quiet slate outline */
+ function tg(t,i,a){var w=i&&/^(SUN|MON|TUE|WED|THU|FRI|SAT|LAST WEEK|THROWBACK)$/.test(t),c=w?" c-hist":tc(t);if(i&&!w&&a.slice(0,i).some(function(b){return tc(b)===c}))c=" c-hist";return '<span class="tg'+(w?' dy':'')+c+'">'+t+'</span>'}
+ function it(x){return '<div class="rc">'+(x.tag?String(x.tag).replace("PLAYER OF THE DAY","PLAYER OF THE NIGHT").split(" \u00b7 ").map(tg).join(""):'')+'<span class="hd">'+x.h+'</span>'+(x.d?'<div class="dk">'+x.d+'</div>':'')+(x.q?'<div class="qp"><b>Stephen:</b> '+x.q+'</div>':'')+'</div>'}
  var h='<div class="rdsc" id="rdScores"></div>';
  var all=(d.breaking?[d.breaking]:[]);(d.sections||[]).forEach(function(s){if(s.key==="daily"||s.key==="week")all=all.concat(s.items||[])});
  (function(){var items=all.filter(function(x){return String(x.tag).indexOf("FINAL")!==0&&x.tag!=="COACH"}).slice(0,10);if(items.length)h+='<h3 style="margin-top:22px">Newsroom</h3><div class="card seg">'+items.map(it).join("")+'</div>'})();
@@ -1339,12 +1346,12 @@ el.innerHTML='<h3>Last 7 days</h3>'+(young?'<p class="small">Counting since '+da
 +'<h3 style="margin-top:28px">Popular tabs</h3><p class="small">Most to least opened, last 7 days. Never tied to a team.</p>'+pop([["league","League"],["preview","Current Week"],["home","Times"],["season","Season"],["stephen","Stephen AI"]])
 +'<h3 style="margin-top:28px">Popular tools</h3><p class="small">Most to least used, last 7 days.</p>'+pop(tools)+(hid.length?'<p class="small" style="margin-top:14px">Still hidden from the league: '+mvList(hid.map(function(t){return t[1]}))+'.</p>':'')
 +'<h3 style="margin-top:28px">Busiest times</h3><p class="small">'+(d.busy.length?d.busy.map(function(b){return b[0]+" around "+hr(b[1])}).join(", then ")+", Pacific time.":"No visits yet.")+'</p>'
-+'<details class="rulesdd"><summary>How it works</summary><p class="small">Days is how many of the last 7 days a team showed up. Opens is every time they opened or refreshed the hub. Your devices are never counted, and neither is your team. A phone that switches teams counts only for the last one it picked that day. Someone using a phone and a computer counts as 2 devices. Unknown manager is everyone who hasn\u2019t picked a team, added together. A tab or tool counts once per open. Which team used what is never saved.</p></details>'
++'<details class="rulesdd"><summary>How it works</summary><p class="small">Days is how many of the last 7 days a team showed up. Opens is every time they opened or refreshed the hub. Never counted: a browser where your private link has been opened or Doodoo Water is picked, the dev address (?dev), and browsers run by software, Claude\u2019s included. A new phone or browser of yours counts as Unknown manager until you do one of those. A phone that switches teams counts only for the last one it picked that day. Someone using a phone and a computer counts as 2 devices. Unknown manager is everyone who hasn\u2019t picked a team, added together. A tab or tool counts once per open. Which team used what is never saved.</p></details>'
 }).catch(function(){el.innerHTML='<p class="small">Attendance isn\u2019t loading right now. Try again in a minute.</p>';delete el.dataset.t})}
 /* Clock in: once per visit. A team is known only if somebody picked it */
 var hitSeen={},hitTeam="",hitGo=false,hitQ=[];
-function hitSend(o){if(stKey||+myId()===1)return;if(!hitGo){hitQ.push(o);return}try{fetch(ST_API+"/api/hit",{method:"POST",body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
-function hitVisit(sw){if(stKey)return;var d="",n=0;try{d=localStorage.getItem("chingoo-dev")||""}catch(e){}if(!d){n=1;try{var a=new Uint8Array(8);crypto.getRandomValues(a);for(var i=0;i<8;i++)d+=("0"+a[i].toString(16)).slice(-2);localStorage.setItem("chingoo-dev",d)}catch(e){return}}
+function hitSend(o){if(DEV||ROBOT||stKey||+myId()===1)return;if(!hitGo){hitQ.push(o);return}try{fetch(ST_API+"/api/hit",{method:"POST",body:JSON.stringify(o),keepalive:true}).catch(function(){})}catch(e){}}
+function hitVisit(sw){if(DEV||ROBOT||stKey)return;var d="",n=0;try{d=localStorage.getItem("chingoo-dev")||""}catch(e){}if(!d){n=1;try{var a=new Uint8Array(8);crypto.getRandomValues(a);for(var i=0;i<8;i++)d+=("0"+a[i].toString(16)).slice(-2);localStorage.setItem("chingoo-dev",d)}catch(e){return}}
 hitTeam=+myId()||0;var o={d:d,nw:n,t:hitTeam};if(sw)o.sw=1;hitSend(o)}
 function hitTab(t){if(hitSeen[t])return;hitSeen[t]=1;hitSend({tab:t})}
 function hitOpen(){if(hitGo||document.hidden)return;hitGo=true;hitQ.splice(0).forEach(hitSend)}
@@ -1357,15 +1364,15 @@ function hitClock(){if((+myId()||0)!==hitTeam)hitVisit(1)}
 var ST_TOOLS=[],ST_MOVES=[{id:"moves",name:"Transaction Scorecard",tease:"Who struck gold, and who let it go",icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3 13l4 4 4-4M17 20V7M13 11l4-4 4 4"/></svg>',render:stMoves}];
 /* Tools still being built. The server says who may see them, so opening one to everybody needs no new page */
 var ST_SOON=[ST_MOVES[0],{id:"draft",name:"Draft Re-Grade",tease:"Who really won draft night",icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9.5 14l2 2 3.5-4"/></svg>',render:stDraft},{id:"pickem",name:"Pick\u2019em vs. Stephen",tease:"Six games a week. Beat me",icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.8 1.8L9 5M4 16.5l1.8 1.8L9 15M13 7h7M13 17h7"/></svg>',render:stPickem},{id:"visits",name:"Attendance",tease:"Who showed up, and what gets opened",icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>',render:stVisits}],stKey="",stAsked=false;
-(function(){var m=/^#me=([\w-]{8,64})$/.exec(location.hash);try{if(m){localStorage.setItem("chingoo-me",m[1]);history.replaceState(null,"",location.pathname+"#stephen")}stKey=localStorage.getItem("chingoo-me")||""}catch(e){if(m){stKey=m[1];location.hash="#stephen"}}})();
+(function(){var m=/^#me=([\w-]{8,64})$/.exec(location.hash);if(DEV){if(m)history.replaceState(null,"","#stephen");return}try{if(m){localStorage.setItem("chingoo-me",m[1]);history.replaceState(null,"",location.pathname+location.search+"#stephen")}stKey=localStorage.getItem("chingoo-me")||""}catch(e){if(m){stKey=m[1];location.hash="#stephen"}}})();
 /* Season pills that are not out yet. The server says who may see them; the last answer is remembered so they show right away */
-var PXG={playoffs:1,players:1,teams:1},PX={};try{(localStorage.getItem("chingoo-px")||"").split(",").forEach(function(i){if(PXG[i])PX[i]=1})}catch(e){}
+var PXG={playoffs:1,players:1,teams:1},PX={};try{(ls("chingoo-px")||"").split(",").forEach(function(i){if(PXG[i])PX[i]=1})}catch(e){}
 function pxDraw(){var a=document.querySelectorAll("[data-px]");for(var i=0;i<a.length;i++)a[i].hidden=!PX[a[i].getAttribute("data-px")];tmLinks()}
 function pxSet(d){var was=Object.keys(PX).sort().join(),h=(location.hash||"").slice(1);PX={};Object.keys(PXG).forEach(function(i){var all=(d.open||[]).indexOf(i)>=0;if(d.me===true||all)PX[i]=1;var o=document.querySelector('[data-pxo="'+i+'"]');if(o)o.hidden=all});var now=Object.keys(PX).sort().join();
-try{if(now)localStorage.setItem("chingoo-px",now);else localStorage.removeItem("chingoo-px")}catch(e){}pxDraw();if(/^team-\d+$/.test(h))h="teams";if(PXG[h]&&!PX[h]){try{history.replaceState(null,"",location.pathname+"#standings")}catch(e){}show()}else if(PXG[h]&&was!==now)show()}
+ls("chingoo-px",now||null);pxDraw();if(/^team-\d+$/.test(h))h="teams";if(PXG[h]&&!PX[h]){try{history.replaceState(null,"",location.pathname+location.search+"#standings")}catch(e){}show()}else if(PXG[h]&&was!==now)show()}
 pxDraw();
 function stAsk(){if(stAsked)return;stAsked=true;fetch(ST_API+"/api/tools"+(stKey?"?k="+encodeURIComponent(stKey):"")).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)throw 0;var n=0;pxSet(d);
-ST_SOON.forEach(function(t){if(d.show.indexOf(t.id)<0||stTool(t.id))return;t.only=d.open.indexOf(t.id)<0;ST_TOOLS.push(t);sub["st-"+t.id]="stephen";n++});if(d.say){var sq=document.querySelector("#stWait .mvq");if(sq)sq.textContent=d.say}stTiles(!ST_TOOLS.length||!!d.say);if(n){var h=(location.hash||"").slice(1);if(/^st-/.test(h)||h==="stephen")show()}var c=(location.hash||"").slice(4);if(/^#st-/.test(location.hash)&&!stTool(c)){try{history.replaceState(null,"",location.pathname+"#stephen")}catch(e){}}}).catch(function(){stAsked=false;stTiles(!ST_TOOLS.length)})}
+ST_SOON.forEach(function(t){if(d.show.indexOf(t.id)<0||stTool(t.id))return;t.only=d.open.indexOf(t.id)<0;ST_TOOLS.push(t);sub["st-"+t.id]="stephen";n++});if(d.say){var sq=document.querySelector("#stWait .mvq");if(sq)sq.textContent=d.say}stTiles(!ST_TOOLS.length||!!d.say);if(n){var h=(location.hash||"").slice(1);if(/^st-/.test(h)||h==="stephen")show()}var c=(location.hash||"").slice(4);if(/^#st-/.test(location.hash)&&!stTool(c)){try{history.replaceState(null,"",location.pathname+location.search+"#stephen")}catch(e){}}}).catch(function(){stAsked=false;stTiles(!ST_TOOLS.length)})}
 ST_SOON.forEach(function(t){sub["st-"+t.id]="stephen"});
 function stTiles(wait){var w=document.getElementById("stWait");if(w)w.hidden=!wait;document.getElementById("stTiles").innerHTML=ST_TOOLS.map(function(t){return '<a class="stt" href="#st-'+t.id+'">'+(t.icon||"")+'<b>'+esc(t.name)+'</b><span>'+esc(t.tease||"")+'</span>'+(t.only?'<span class="only">Only you can see this</span>':'')+'</a>'}).join("")}
 var ST_API="https://chingoo-live.9cat.workers.dev";/* each: {id,name,tease,icon,render(el)} */
