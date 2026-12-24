@@ -1167,15 +1167,17 @@ var tmD=null,tmId=0;
 var TMCATS=["PTS","REB","AST","STL","BLK","3PM","FG%","FT%","TO"];
 /* Stephen's line on each page. [T] team, [N] a number, [C] a category, [W] weeks. The facts pick the situation; the week rotates the line */
 var TMSAY={
-win:["[T], [N] straight! I keep waiting for the COLLAPSE! Where IS it?!","[N] wins in a row, [T]! Somebody in this league please DO something!","[T] has won [N] straight! Don’t text the group chat. We KNOW!"],
+win:["[N] straight, [T]. I’ve seen streaks. I’ve seen how they END!","[N] in a row! Enjoy it quietly, [T]. QUIETLY!","[T] has won [N] straight! Act normal. You are NOT acting normal!"],
+win5:["[N] straight, [T]?! This stopped being cute TWO WEEKS AGO!","[N] in a row! [T], at this point I’m rooting for ANYBODY else!","[N] straight! Somebody beat [T] before they start giving SPEECHES!"],
+lose5:["[N] straight, [T]. I’m not yelling. I’m sitting down NEXT to you!","[N] in a row, [T]! We’re not leaving until you get ONE!","[T], [N] straight! I’ve started a CANDLE for you!"],
 lose:["[T], that’s [N] straight losses. I’m not mad. I’m WORRIED!","[N] in a row, [T]! Check your lineup! Check it AGAIN!","[T], [N] straight! One win. ONE! I’m begging you!"],
 lucky:["[T], you’ve got about [N] more wins than you earned! Somebody upstairs REALLY likes you!","[N] wins of pure LUCK, [T]! Say thank you! OUT LOUD!","[T], the schedule has been SO nice to you! [N] wins nicer!"],
 robbed:["[T], you’ve been ROBBED of about [N] wins! I saw the whole thing!","The schedule owes [T] [N] wins! I want a RECEIPT!","[T], you’re better than that record! About [N] wins better! SCREAM about it!"],
-top:["[T] is in FIRST! Everybody else, what exactly have you been doing?","First place, [T]! Enjoy the view. They’re ALL looking at you!","[T] sits on top! I’d act surprised, but I’ve SEEN the numbers!"],
-hot:["[T] has been COOKING the last three weeks! Do NOT look away!","Three weeks of heat from [T]! Who woke them UP?!","[T] is HOT! If they’re on your schedule next, say a little prayer!"],
+top:["First place, [T]! Nobody hands out rings for this part. Put the confetti DOWN!","[T] is in first! Wonderful. Now there’s only ONE direction to go!","First! [T]! Screenshot it. You may need it for COMFORT later!"],
+hot:["Three good weeks, [T]! Three! Don’t go getting a STATUE made!","[T] is hot! So is my coffee, and that doesn’t last EITHER!","Look at [T], feeling themselves for three weeks! I give it until MONDAY!"],
 cold:["[T], these last three weeks… we need to TALK!","What HAPPENED, [T]?! Three weeks ago I believed in you!","[T] has gone ICE cold! Somebody bring this manager a BLANKET!"],
 bubble:["[T], you are living RIGHT on the playoff line! I can’t WATCH!","[T], every single category matters now! EVERY ONE!","Playoff line, meet [T]! You two are going to be CLOSE!"],
-king:["Nobody in this league touches [T] in [C]! NOBODY!","[C] belongs to [T]! Go ahead. Try to take it!","[T] is number one in [C]! That’s not a category, that’s PROPERTY!"],
+king:["[C] is yours, [T]. Cute. Now explain your [W]!","Number one in [C]! And then I scrolled down to [W]. I had to SIT!","[T] owns [C]! You do NOT own [W]. Not even RENTING!"],
 hole:["[T], last in [C]! You know the waiver wire is FREE, right?","[C], [T]. [C]! It’s RIGHT there on the scoreboard!","[T], I looked for your [C]. I found NOTHING!"],
 any:["[T], I have my eye on you. Both of them!","[T], the next few weeks are going to tell me EVERYTHING!","I can’t figure [T] out! And figuring you out is my JOB!","[T], quietly hanging around! I don’t TRUST quiet!"]};
 function tmKey(x){return nrm(x)}
@@ -1197,20 +1199,20 @@ function tmLines(d,order,C){var used={},out={},wk=d.weeks,T=order;
 var form={};T.forEach(function(t){form[t]=d.results[t].slice(-3).reduce(function(a,g){var p=String(g.s).split("–").map(Number);return a+p[0]+(p[2]||0)/2},0)});
 var byForm=T.slice().sort(function(a,b){return form[b]-form[a]});
 order.forEach(function(t,i){var st=tmStreak(d.results[t]),L=d.luck&&d.luck[t],lv=L?L.act-L.exp:0,list=[];
-if(st.c==="w"&&st.n>=3)list.push(["win",{N:st.n}]);
-if(st.c==="l"&&st.n>=3)list.push(["lose",{N:st.n}]);
+if(st.c==="w"&&st.n>=3)list.push([st.n>=5?"win5":"win",{N:st.n}]);
+if(st.c==="l"&&st.n>=3)list.push([st.n>=5?"lose5":"lose",{N:st.n}]);
 if(i===0)list.push(["top",{}]);
 if(lv>=4)list.push(["lucky",{N:Math.round(lv)}]);
 if(lv<=-3.5)list.push(["robbed",{N:Math.round(-lv)}]);
 if(wk>=5&&byForm.indexOf(t)<2)list.push(["hot",{}]);
 if(wk>=5&&byForm.indexOf(t)>9)list.push(["cold",{}]);
 if(wk>=8&&wk<17&&(i===5||i===6))list.push(["bubble",{}]);
-TMCATS.forEach(function(c){var x=C[t]&&C[t][c];if(x&&x.r===1)list.push(["king",{C:c}])});
+TMCATS.forEach(function(c){var x=C[t]&&C[t][c];if(x&&x.r===1)list.push(["king",{C:c,W:TMCATS.reduce(function(a,b){return C[t][b]&&(!a||C[t][b].r>C[t][a].r)?b:a},"")}])});
 TMCATS.forEach(function(c){var x=C[t]&&C[t][c];if(x&&x.r===T.length)list.push(["hole",{C:c}])});
 list.push(["any",{}]);
 for(var k=0;k<list.length;k++){var key=list[k][0],v=list[k][1],L2=TMSAY[key],line=null;
 for(var j=0;j<L2.length;j++){var n=(wk+i+j)%L2.length;if(!used[key+n]){used[key+n]=1;line=L2[n];break}}
-if(line){out[t]=line.replace(/\[T\]/g,t.replace(/[?!.]+$/,"")).replace(/\[N\]/g,v.N).replace(/\[C\]/g,v.C);break}}
+if(line){out[t]=line.replace(/\[T\]/g,t.replace(/[?!.]+$/,"")).replace(/\[N\]/g,v.N).replace(/\[C\]/g,v.C).replace(/\[W\]/g,v.W);break}}
 if(!out[t])out[t]=TMSAY.any[0].replace(/\[T\]/g,t)});return out}
 function tmDraw(){var el=document.getElementById("tmMain"),d=tmD;if(!el||!d||!PX.teams||!document.getElementById("teams").classList.contains("on"))return;
 var names=tmTeams(),my=myId(),id=names[tmId]?tmId:my||1,want=tmKey(names[id]),order;
