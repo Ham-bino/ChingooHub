@@ -964,14 +964,14 @@ var e=esc,h=gs.map(function(g,i){var p=g.hw==null?null:Math.round(g.hw*100),s='<
 s+='<div class="pteams"><span>'+e(g.h)+(p==null?'':' <b class="'+(p>=50?"hi":"lo")+'">'+p+'%</b>')+'</span><span>'+(p==null?'':'<b class="'+(p<50?"hi":"lo")+'">'+(100-p)+'%</b> ')+e(g.a)+'</span></div>';
 if(p!=null)s+='<div class="pbar '+(p>=50?"a-win":"b-win")+'"><i style="width:'+p+'%"></i></div><p><b>My pick: '+e(g.p)+', '+e(g.sc)+'.</b> '+e(g.r)+(g.b?' <b>If I\u2019m wrong,</b> '+e(g.b):'')+'</p><p class="small"><b>Key battle:</b> '+e(g.k)+'</p>';
 return s+'<div class="lv-slot" data-l="'+e(g.h).replace(/"/g,"&quot;")+'" data-r="'+e(g.a).replace(/"/g,"&quot;")+'"'+(g.b?' data-bet="1"':'')+' data-pick="'+(p==null?"":e(g.p).replace(/"/g,"&quot;"))+'"><p class="live">Scores land here once games start.</p></div></article>'}).join("");
-document.getElementById("wkCards").innerHTML=h;cardW=w;cardP=lock>=0||gs.some(function(g){return g.hw!=null});
+document.getElementById("wkCards").innerHTML=h;cardW=w;cardP=lock>=0||gs.some(function(g){return g.hw!=null});var hp=w>17&&!cardP?"none":"",pb=document.querySelectorAll("#preview .bdrow > .bd")[1];document.getElementById("wkN").parentNode.style.display=hp;if(pb)pb.style.display=hp;
 if(window.chingooRivals)window.chingooRivals();try{markMine()}catch(x){}}
 function weekSync(){
 var lw=LV&&LV.week,ti=document.getElementById("wkTitle"),ready=PK&&PK.games&&PK.week;
 if(PK&&PK.rec){var r=PK.rec,a=document.getElementById("stSea"),b=document.getElementById("stLock");a.textContent="Season "+r.w+"\u2013"+r.l;b.hidden=!(PK.games&&PK.lock>=0);b.textContent="Locks "+r.lw+"\u2013"+r.ll}
 if(ready&&(!lw||lw<=PK.week)&&(cardW!==PK.week||!cardP)&&!(lw&&lw<PK.week&&LV.done)){drawCards(PK.week,PK.games,PK.lock);document.getElementById("wkN").textContent=["","one","two","three","four","five","six","seven","eight","nine"][PK.week-1]||String(PK.week-1);if(ti)ti.textContent="Week "+PK.week+": preview and live"}
 else if(pkDone&&lw&&lw>cardW&&!(ready&&PK.week===lw)){drawCards(lw,(LV.scoreboard||[]).filter(function(m){return m.away&&m.away.name}).map(function(m){return{h:tnm(m.home.name),a:tnm(m.away.name)}}),-1);if(ti)ti.textContent="Week "+lw+": live"}}
-function loadPicks(){fetch("https://chingoo-live.9cat.workers.dev/api/picks",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)throw 0;PK=d;pkDone=true;if(LV)paintLive(LV);else weekSync()}).catch(function(){pkDone=true;if(LV)paintLive(LV)})}
+function loadPicks(){fetch("https://chingoo-live.9cat.workers.dev/api/picks"+(stKey?"?k="+encodeURIComponent(stKey):""),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)throw 0;PK=d;pkDone=true;if(LV)paintLive(LV);else weekSync()}).catch(function(){pkDone=true;if(LV)paintLive(LV)})}
 function paintLive(d){
 LV=d;weekSync();var pre=!(d.scoreboard||[]).some(function(m){return(m.home.wins||0)+((m.away||{}).wins||0)>0});
 var ij={};(d.injuries||[]).filter(function(x){return x.slot!==13}).forEach(function(x){(ij[nm(x.team)]=ij[nm(x.team)]||[]).push(x)});
@@ -990,7 +990,7 @@ if(pick)total++;if(pickAhead&&pick)ahead++;
 var a=inj(ln),b=inj(rn),ih="";
 if(a||b)ih='<div class="lv-i">'+(a?esc(ln)+': '+a:"")+(a&&b?'<br>':"")+(b?esc(rn)+': '+b:"")+'</div>';
 el.innerHTML='<div class="lv-h"><span>'+(fin?'Final':'Live')+'</span><span class="lv-s">'+lw+'–'+rw+'</span><span></span></div><div class="lv-c">'+pills+'</div><p class="lv-line">'+status+'</p>'+ih});
-var sr=document.getElementById("stRec");if(sr)sr.textContent=!cardP?"Picks on the way":pre?"Picks are in":(over===total?"Got ":"Ahead ")+ahead+" of "+total;
+var sr=document.getElementById("stRec");if(sr)sr.textContent=!cardP?(cardW>17?"Through Week 17":"Picks on the way"):pre?"Picks are in":(over===total?"Got ":"Ahead ")+ahead+" of "+total;
 FR.lv.up=d.updated;FR.lv.g=d.games;paintFresh();
 var ss=document.getElementById("siteStamp");if(ss&&d.week)ss.textContent="Week "+d.week+(d.done?" final":" in progress")+" · updated "+new Date(d.updated).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
 function tnm(x){x=String(x||"").trim();return x.length>4&&x.indexOf(" ")>0&&x===x.toUpperCase()?x.toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase()}):x}
