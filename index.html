@@ -1213,7 +1213,7 @@ function plRow(x,m,i,me){var id="pl"+i,a=[],mine=me&&nrm(x.t)===me;
 if(x.a)a.push(mvAv(x.a)+(x.g?" in "+x.g+(x.g===1?" game":" games"):"")+".");
 a.push(x.k?"Drafted No. "+x.k+(x.d?" by "+x.d:"")+".":"Not drafted in our league.");if(x.o)a.push("ESPN has him listed out.");
 return '<tr class="r"><td class="c1 plr">'+(m?i+1:x.r||"\u2014")+'</td><td><button type="button" class="pb" aria-expanded="false" aria-controls="'+id+'">'+esc(x.n)+'<span class="plt'+(mine?" you":"")+'">'+esc(x.t)+'</span></button></td>'+(m?'<td class="plf">'+m.f+' \u2192 <b>'+x.r+'</b></td>':'')+'<td class="plv">'+plMove(x.w)+'</td><td class="c6" aria-hidden="true"><i></i></td></tr>'
-+'<tr class="d" id="'+id+'" hidden><td colspan="'+(m?5:4)+'">'+(m&&m.q?'<p class="mvq">'+esc(m.q)+'</p>':'')+plChart(x.h,plD.days)+a.map(function(q){return '<p>'+esc(q)+'</p>'}).join("")+'</td></tr>'}
++'<tr class="d" id="'+id+'" hidden><td colspan="'+(m?5:4)+'">'+(m&&m.q?'<p class="mvq">'+esc(m.q)+'</p>':'')+(m&&x.s?'<p>'+esc(x.s)+'</p>':'')+plChart(x.h,plD.days)+a.map(function(q){return '<p>'+esc(q)+'</p>'}).join("")+'</td></tr>'}
 function plWhen(){return plD.span>=6?"in the last week":"since "+plDay(plD.since)}
 function plTable(){var el=document.getElementById("plBody"),me="",by={},L,h="",m;try{me=nrm(myName())}catch(e){}plD.list.forEach(function(x){by[x.i]=x});
 if(plK==="all"){var q=nrm(plQ);L=plD.list.filter(function(x){return (!plTm||x.t===plTm)&&(!q||nrm(x.n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").indexOf(q.normalize("NFD").replace(/[\u0300-\u036f]/g,""))>=0)});m=L.length;if(!plAll&&!q&&!plTm)L=L.slice(0,25)}
