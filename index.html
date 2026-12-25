@@ -79,7 +79,12 @@ nav.has-glide a.on{background:transparent;color:var(--accent)}
 nav.snap .glide{transition:none}
 
 /* links to sections inside a tab */
-.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.subnav{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:17px 0 -3px;padding:3px}
+.subnav::-webkit-scrollbar{display:none}.subnav a{flex:none;white-space:nowrap}
+/* one swipeable row: fade whichever side has more */
+.subnav.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.subnav.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+.subnav.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
 .subnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);text-decoration:none;font:500 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;background:var(--card)}
 .subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -1031,6 +1036,11 @@ var PDEF={season:"standings",home:"tmweek"},PDEF_ID={teams:1,standings:1,players
 function setPane(tab,pn){var sec=document.getElementById(tab);if(!sec)return;
 var ps=sec.querySelectorAll(":scope > .pane");for(var i=0;i<ps.length;i++)ps[i].classList.toggle("on",ps[i].id===pn);
 var ls2=sec.querySelectorAll(":scope > .subnav a");for(var k=0;k<ls2.length;k++){var on=ls2[k].getAttribute("href")==="#"+pn;ls2[k].classList.toggle("on",on);if(on)ls2[k].setAttribute("aria-current","true");else ls2[k].removeAttribute("aria-current")}}
+/* pill rows: keep the chosen pill in sight (moves only the row, never the page) */
+function pillFade(n){var max=n.scrollWidth-n.clientWidth;n.classList.toggle("more-l",n.scrollLeft>2);n.classList.toggle("more-r",n.scrollLeft<max-2)}
+function pillFix(){var a=document.querySelectorAll(".subnav");for(var i=0;i<a.length;i++){var n=a[i];if(!n.clientWidth)continue;if(!n.dataset.f){n.dataset.f=1;n.addEventListener("scroll",function(){pillFade(this)},{passive:true})}
+var on=n.querySelector("a.on:not([hidden])");if(on){var r=on.getBoundingClientRect(),b=n.getBoundingClientRect();if(r.left<b.left+36)n.scrollLeft-=b.left+36-r.left;else if(r.right>b.right-36)n.scrollLeft+=r.right-b.right+36}pillFade(n)}}
+window.addEventListener("resize",pillFix);
 /* Times recaps: must-read opens by default, plus Open all */
 (function(){var m=document.querySelectorAll('#home article.match[data-must] details.rcp');for(var i=0;i<m.length;i++)m[i].open=true;
 var b=document.getElementById("openAll");if(!b)return;
@@ -1428,7 +1438,7 @@ var ST_SOON=[ST_MOVES[0],{id:"draft",name:"Draft Re-Grade",tease:"Who really won
 (function(){var m=/^#me=([\w-]{8,64})$/.exec(location.hash);if(DEV){if(m)history.replaceState(null,"","#stephen");return}try{if(m){localStorage.setItem("chingoo-me",m[1]);history.replaceState(null,"",location.pathname+location.search+"#stephen")}stKey=localStorage.getItem("chingoo-me")||""}catch(e){if(m){stKey=m[1];location.hash="#stephen"}}})();
 /* Season pills that are not out yet. The server says who may see them; the last answer is remembered so they show right away */
 var PXG={playoffs:1,players:1,teams:1,changes:1},PX={},PXO={};try{(ls("chingoo-pxo")||"").split(",").forEach(function(i){if(PXG[i])PXO[i]=1})}catch(e){}try{(ls("chingoo-px")||"").split(",").forEach(function(i){if(PXG[i])PX[i]=1})}catch(e){}
-function pxDraw(){var a=document.querySelectorAll("[data-px]");for(var i=0;i<a.length;i++){a[i].hidden=!PX[a[i].getAttribute("data-px")];a[i].classList.toggle("onlyme",!!PXO[a[i].getAttribute("data-px")])}tmLinks()}
+function pxDraw(){var a=document.querySelectorAll("[data-px]");for(var i=0;i<a.length;i++){a[i].hidden=!PX[a[i].getAttribute("data-px")];a[i].classList.toggle("onlyme",!!PXO[a[i].getAttribute("data-px")])}tmLinks();if(typeof pillFix==="function")pillFix()}
 function pxSet(d){var was=Object.keys(PX).sort().join(),h=(location.hash||"").slice(1);PX={};PXO={};Object.keys(PXG).forEach(function(i){var all=(d.open||[]).indexOf(i)>=0;if(d.me===true||all)PX[i]=1;if(d.me===true&&!all)PXO[i]=1;var o=document.querySelector('[data-pxo="'+i+'"]');if(o)o.hidden=all;if(i==="changes")chOnly=!all});var now=Object.keys(PX).sort().join();
 ls("chingoo-px",now||null);ls("chingoo-pxo",Object.keys(PXO).join()||null);pxDraw();chPaint();chLoad();if(/^team-\d+$/.test(h))h="teams";if(PXG[h]&&!PX[h]){try{history.replaceState(null,"",location.pathname+location.search+"#standings")}catch(e){}show()}else if(PXG[h]&&was!==now)show()}
 pxDraw();
@@ -1461,7 +1471,7 @@ if(tab==="preview"||tab==="league")loadLive();if(tab==="preview")loadPicks();
 if(tab==="league"){loadStephen();loadWeekly()}
 var pn=PANE[h]||PDEF[tab];if(pn)setPane(tab,pn);if(pn==="players")loadPlayers();if(pn==="playoffs")poOpen();if(pn==="teams")tmOpen();tmLinks();if(tab==="stephen")stShow(h);if(tab==="stephen"||tab==="season"||tab==="league")stAsk();
 if(sub[h]&&!PDEF_ID[h]&&!/^st-/.test(h)){var el=document.getElementById(h);if(el)el.scrollIntoView()}else{window.scrollTo(0,0)}
-markMine();seenTab(tab);hitTab(tab);if(HITH[h]&&(!/^st-/.test(h)||stTool(h.slice(3))))hitTab(HITH[h]);moveGlide(!glideReady);glideReady=true;
+markMine();seenTab(tab);pillFix();hitTab(tab);if(HITH[h]&&(!/^st-/.test(h)||stTool(h.slice(3))))hitTab(HITH[h]);moveGlide(!glideReady);glideReady=true;
 }
 var glideReady=false;
 function moveGlide(snap){var nv=document.getElementById("nav"),g=nv&&nv.querySelector(".glide"),a=nv&&nv.querySelector("a.on");if(!g||!a)return;
