@@ -1260,17 +1260,17 @@ var TMCATS=["PTS","REB","AST","STL","BLK","3PM","FG%","FT%","TO"];
 var TMSAY={
 win:["[N] straight, [T]. I’ve seen streaks. I’ve seen how they END!","[N] in a row! Enjoy it quietly, [T]. QUIETLY!","[T] has won [N] straight! Act normal. You are NOT acting normal!"],
 win5:["[N] straight, [T]?! This stopped being cute TWO WEEKS AGO!","[N] in a row! [T], at this point I’m rooting for ANYBODY else!","[N] straight! Somebody beat [T] before they start giving SPEECHES!"],
-lose5:["[N] straight, [T]. I’m not yelling. I’m sitting down NEXT to you!","[N] in a row, [T]! We’re not leaving until you get ONE!","[T], [N] straight! I’ve started a CANDLE for you!"],
-lose:["[T], that’s [N] straight losses. I’m not mad. I’m WORRIED!","[N] in a row, [T]! Check your lineup! Check it AGAIN!","[T], [N] straight! One win. ONE! I’m begging you!"],
-lucky:["[T], you’ve got about [N] more wins than you earned! Somebody upstairs REALLY likes you!","[N] wins of pure LUCK, [T]! Say thank you! OUT LOUD!","[T], the schedule has been SO nice to you! [N] wins nicer!"],
+lose5:["[N] straight losses, [T]. The other managers should be sending you THANK-YOU notes!","[N] in a row, [T]! We’re not leaving until you get ONE!","[T], [N] straight losses! A team on AUTOPILOT would’ve won one by now!"],
+lose:["[N] straight losses, [T]! Teams don’t prepare for you anymore! They just SHOW UP!","[N] in a row, [T]! Check your lineup! Check it AGAIN!","[T], [N] straight! I’d ask what the plan is, but that’s assuming there IS one!"],
+lucky:["[T], you’ve got about [N] more wins than you earned! Somebody upstairs REALLY likes you!","[N] wins of pure LUCK, [T]! Say thank you! OUT LOUD!","Take away the luck, [T], and about [N] of those wins go with it! Then what have you GOT?!"],
 robbed:["[T], you’ve been ROBBED of about [N] wins! I saw the whole thing!","The schedule owes [T] [N] wins! I want a RECEIPT!","[T], you’re better than that record! About [N] wins better! SCREAM about it!"],
 top:["First place, [T]! Nobody hands out rings for this part. Put the confetti DOWN!","[T] is in first! Wonderful. Now there’s only ONE direction to go!","First! [T]! Screenshot it. You may need it for COMFORT later!"],
 hot:["Three good weeks, [T]! Three! Don’t go getting a STATUE made!","[T] is hot! So is my coffee, and that doesn’t last EITHER!","Look at [T], feeling themselves for three weeks! I give it until MONDAY!"],
-cold:["[T], these last three weeks… we need to TALK!","What HAPPENED, [T]?! Three weeks ago I believed in you!","[T] has gone ICE cold! Somebody bring this manager a BLANKET!"],
-bubble:["[T], you are living RIGHT on the playoff line! I can’t WATCH!","[T], every single category matters now! EVERY ONE!","Playoff line, meet [T]! You two are going to be CLOSE!"],
+cold:["[T], I watched your last three weeks! I’d like those three weeks BACK!","What HAPPENED, [T]?! Three weeks ago I believed in you!","[T] has gone ICE cold! You could store FISH in that lineup!"],
+bubble:["[T], you are living RIGHT on the playoff line! I can’t WATCH!","[T], every single category matters now! EVERY ONE!","[T], you’re right on the playoff line! One bad week and you’re watching from the COUCH! With the sound OFF!"],
 king:["[C] is yours, [T]. Cute. Now explain your [W]!","Number one in [C]! And then I scrolled down to [W]. I had to SIT!","[T] owns [C]! You do NOT own [W]. Not even RENTING!"],
-hole:["[T], last in [C]! You know the waiver wire is FREE, right?","[C], [T]. [C]! It’s RIGHT there on the scoreboard!","[T], I looked for your [C]. I found NOTHING!"],
-any:["[T], I have my eye on you. Both of them!","[T], the next few weeks are going to tell me EVERYTHING!","I can’t figure [T] out! And figuring you out is my JOB!","[T], quietly hanging around! I don’t TRUST quiet!"]};
+hole:["[T], last in [C]! You know the waiver wire is FREE, right?","Dead last in [C], [T]! Eleven other teams figured it OUT!","[T], I looked for your [C]. I found NOTHING!"],
+any:["[T], I have my eye on you. Both of them!","[T], you’re so forgettable I almost skipped your PAGE!","I can’t figure [T] out! And figuring you out is my JOB!","[T], you’ve been so quiet I had to check if you still had a TEAM!"]};
 function tmKey(x){return nrm(x)}
 function tmTeams(){var by={};TEAMS.forEach(function(t){by[t[0]]=t[1]});((LV&&LV.scoreboard)||[]).forEach(function(m){[m.home,m.away].forEach(function(t){if(t&&t.id&&t.name)by[t.id]=tnm(t.name)})});return by}
 function tmIdOf(name){var by=tmTeams(),k=tmKey(name);for(var i in by)if(tmKey(by[i])===k)return +i;return 0}
@@ -1531,7 +1531,7 @@ h+='</table>';
 var n=com.length,line;
 if(!n)line="You two haven\u2019t shared one opponent yet. I\u2019ve got NOTHING. Enjoy the peace.";
 else if(ra.w!==rb.w){var hi=ra.w>rb.w?A:B,lo=hi===A?B:A,g=Math.abs(ra.w-rb.w),hw=Math.max(ra.w,rb.w),lw=Math.min(ra.w,rb.w);
-line="You\u2019ve both played the same "+n+" teams. "+disp[hi]+" beat "+hw+" of them. "+disp[lo]+" beat "+lw+". "+(g===1?["One win apart! This is going to get PERSONAL!","That\u2019s ONE team! I wouldn\u2019t bet my LUNCH on it!","One win! That\u2019s bragging rights and NOTHING else!"]:g===2?[disp[lo]+", I\u2019m not worried about you. I\u2019m a LITTLE worried.",disp[hi]+", do NOT get comfortable!",disp[lo]+", prove me WRONG! I\u2019d love to be wrong! Just this ONCE!"]:[disp[lo]+", bring a HELMET!",disp[lo]+", I\u2019ll be NICE about it! After it\u2019s OVER!",disp[hi]+", try to leave them SOMETHING!"])[Math.floor(m/2)%3]}
+line="You\u2019ve both played the same "+n+" teams. "+disp[hi]+" beat "+hw+" of them. "+disp[lo]+" beat "+lw+". "+(g===1?["One win apart! This is going to get PERSONAL!","That\u2019s ONE team! I wouldn\u2019t bet my LUNCH on it!","One win! That\u2019s bragging rights and NOTHING else!"]:g===2?[disp[lo]+", same teams, worse RESULTS! Explain yourself!",disp[hi]+", do NOT get comfortable!",disp[lo]+", prove me WRONG! I\u2019d love to be wrong! Just this ONCE!"]:[disp[lo]+", bring a HELMET!",disp[lo]+", I\u2019ll be NICE about it! After it\u2019s OVER!",disp[hi]+", try to leave them SOMETHING!"])[Math.floor(m/2)%3]}
 else line="You\u2019ve both beaten "+ra.w+" of the same "+n+" teams. Dead EVEN! And I don\u2019t trust EITHER of you!";
 h+='<p class="rvq"><b>Stephen:</b> '+line.replace(/\?([.,])/g,function(m,c){return c==="."?"?":","})+'</p></div>';
 var d=document.createElement("details");d.className="rival";d.innerHTML='<summary>Rivalry card</summary>'+h;
