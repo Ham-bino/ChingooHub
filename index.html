@@ -1362,11 +1362,11 @@ window.chingooTeams=function(d){if(!d||!d.results||!d.wstats||Object.keys(d.resu
 /* Attendance: only ever shown to the commissioner. Teams and tabs are saved apart, so nothing says which team opened what */
 /* Pick'em vs. Stephen (data: /api/pickem). The server keeps the clock, the lock and the picks; Stephen's reaction to a tap is worked out on this phone and sent nowhere */
 var PEL={hi:["Six games! No hiding! Let\u2019s find out who actually WATCHES this league!","I put my name on six picks every Monday! In front of EVERYBODY! Your turn!","You\u2019ve been telling me I\u2019m wrong all season! PROVE it!"],
-win:["You beat me?! Who\u2019s been reading my NOTES?! I want a REMATCH!","Okay. OKAY. Enjoy the week. I will remember this!","You got me, [T]! Don\u2019t frame it! It\u2019s ONE week!"],
+win:["You beat me?! Who\u2019s been reading my NOTES?! I want a REMATCH!","You beat me, [T]! Imagine if you ran your TEAM like this!","You got me, [T]! Don\u2019t frame it! It\u2019s ONE week!"],
 tie:["A TIE?! With YOU?! I need to sit down!","Same score! Which means one of us got LUCKY, and I know who!"],
-loss:["That\u2019s ME on top, [T]! I do this for a LIVING!","You had six chances, [T]! SIX! I\u2019m not even mad, I\u2019m CONCERNED!","I tried to help you! My picks were RIGHT THERE!"],
-none:["No picks, [T]?! You can\u2019t lose if you don\u2019t play! That\u2019s what SCARED people say!","I looked for your name, [T]! NOTHING! Next week, I expect you!"],
-same:["I took [X] too. Smart.","[X]. Great minds!","I\u2019m on [X] as well. Now I\u2019m nervous."],vs:["I took [X]. One of us is WRONG!","Bold! I\u2019ve got [X]!","I\u2019m on [X]. We\u2019ll see!"]};
+loss:["That\u2019s ME on top, [T]! I do this for a LIVING!","You had six chances, [T]! SIX! My mailman picked better, and he doesn\u2019t own a TV!","I tried to help you! My picks were RIGHT THERE!"],
+none:["No picks, [T]?! You can\u2019t lose if you don\u2019t play! That\u2019s what SCARED people say!","No picks from [T]! You couldn\u2019t even be WRONG! Being wrong is FREE!"],
+same:["I took [X] too. Stop copying me.","[X] too? Now I have to change my mind. KIDDING!","I\u2019m on [X] as well. Now I\u2019m nervous."],vs:["I took [X]. One of us is WRONG!","BOLD! Wrong, but BOLD! I\u2019ve got [X]!","I\u2019m on [X]. Start writing your APOLOGY!"]};
 function stPickem(el){
 var D=null,sel=[],saved="",msg="",cr=null;try{cr=JSON.parse(ls("chingoo-pc")||"null")}catch(e){}
 var U=ST_API+"/api/pickem"+(stKey?"?k="+encodeURIComponent(stKey):""),say=function(k,n,t,x){var L=PEL[k];return L[n%L.length].replace(/\[T\]/g,String(t||"").replace(/[?!.]+$/,"")).replace(/\[X\]/g,String(x||"").replace(/[?!.]+$/,""))},N=function(i){return D.names[i]||""};
