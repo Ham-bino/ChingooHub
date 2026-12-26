@@ -1517,16 +1517,18 @@ function own(el){var t="";for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeTy
 var A=nrm(own(sp[0])),B=nrm(own(sp[1]));if(!R[A]||!R[B])continue;
 var com=[];for(var o in R[A]){if(o!==B&&R[B][o])com.push(o)}
 com.sort();
-function rec(K){var w=0,l=0,d=0;for(var q=0;q<com.length;q++){var r=R[K][com[q]][0];if(r.c==="w")w++;else if(r.c==="l")l++;else d++}return {w:w,l:l,d:d}}
+function last(x){return x[x.length-1]}
+function rec(K){var w=0,l=0,d=0;for(var q=0;q<com.length;q++){var r=last(R[K][com[q]]);if(r.c==="w")w++;else if(r.c==="l")l++;else d++}return {w:w,l:l,d:d}}
 var ra=rec(A),rb=rec(B);
 function fm(r){return r.w+"\u2013"+r.l+(r.d?"\u2013"+r.d:"")}
 var h2h=R[A][B]||[];
 var head;
-if(h2h.length){var f=h2h[0];head="Rematch. Week "+f.w+": "+disp[A]+" "+(f.c==="w"?"won":f.c==="l"?"lost":"tied")+" "+f.s+".";}
+if(h2h.length){var f=last(h2h);head="Rematch. Week "+f.w+": "+disp[A]+" "+(f.c==="w"?"won":f.c==="l"?"lost":"tied")+" "+f.s+".";
+if(h2h.length>1){var sw=0,sl=0,sd=0;h2h.forEach(function(z){if(z.c==="w")sw++;else if(z.c==="l")sl++;else sd++});head+=" Season series: "+(sw===sl?"tied ":disp[sw>sl?A:B]+" leads ")+Math.max(sw,sl)+"\u2013"+Math.min(sw,sl)+(sd?"\u2013"+sd:"")+"."}}
 else head="First meeting of the season.";
 var h='<div class="rvb"><p class="rvh">'+head+'</p><div class="rvs"><div><span>'+disp[A]+' vs common opponents</span><b>'+fm(ra)+'</b></div><div><span>'+disp[B]+' vs common opponents</span><b>'+fm(rb)+'</b></div></div>';
 h+='<table class="rvt"><tr><th>Opponent</th><th>'+disp[A]+'</th><th>'+disp[B]+'</th></tr>';
-for(var q=0;q<com.length;q++){var x=R[A][com[q]][0],y=R[B][com[q]][0];
+for(var q=0;q<com.length;q++){var x=last(R[A][com[q]]),y=last(R[B][com[q]]);
 function cell(r){return '<td class="r'+r.c+'">'+(r.c==="w"?"W ":r.c==="l"?"L ":"T ")+r.s+'</td>'}
 h+='<tr><td>'+disp[com[q]]+'</td>'+cell(x)+cell(y)+'</tr>'}
 h+='</table>';
