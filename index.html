@@ -17,12 +17,12 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 --good:#16a34a;--bad:#dc2626;--good-t:#15803d;--bad-t:#b91c1c;--win:rgba(22,163,74,.16);--loss:rgba(220,38,38,.13);--draw:rgba(18,18,18,.06);
 --luck-up:#1f7a4a;--luck-down:#b9461f;
 --d1:#7c5cfa;--d2:#2a9df4;--d3:#e8508f;--d4:#14b8a6;
---tc-match:#7f5a00;--tc-lead:#1f5a94;--tc-big:#9f4714;--tc-trip:#6b3fb0;--tc-trade:#a8286a;--tc-add:#1a6c43;--tc-drop:#b3342b;--tc-mgr:#0b6f78;--tc-pot:#5a6500;--tc-race:#00688a;--tc-gods:#5847c6;--tc-hist:#4b5668;--tc-wild:#b03052;--tc-in:#2f7a0f;--tc-out:#7d5560}
+--tc-match:#7f5a00;--tc-lead:#1f5a94;--tc-big:#9f4714;--tc-trip:#6b3fb0;--tc-trade:#a8286a;--tc-add:#1a6c43;--tc-drop:#b3342b;--tc-mgr:#0b6f78;--tc-pot:#5a6500;--tc-race:#00688a;--tc-gods:#5847c6;--tc-hist:#4b5668;--tc-wild:#b03052;--tc-in:#2f7a0f;--tc-out:#7d5560;--tc-rally:#a300cc;--tc-potato:#570f16;--tc-fix:#4a411c}
 :root[data-theme="dark"]{--only:#c4a1ff;--bg:#0b1120;--card:#121a2e;--ink:#eef1f8;--mute:#93a0b8;--rule:#222c45;--hair:#18213a;--soft:#0f1730;--accent:#8b9dff;--glow:15%;--you:#e8b53a;
 --good:#4ade80;--bad:#f87171;--good-t:#6ee7a0;--bad-t:#fca5a5;--win:rgba(74,222,128,.16);--loss:rgba(248,113,113,.16);--draw:rgba(241,241,238,.07);
 --luck-up:#5fc08a;--luck-down:#e58f78;
 --d1:#a78bfa;--d2:#38bdf8;--d3:#f472b6;--d4:#2dd4bf;
---tc-match:#e8b53a;--tc-lead:#8fbdea;--tc-big:#f0a05a;--tc-trip:#c3a6f0;--tc-trade:#f08fc0;--tc-add:#7fd0a5;--tc-drop:#f0817a;--tc-mgr:#5fcbd6;--tc-pot:#c3d857;--tc-race:#63cdec;--tc-gods:#b3a7ff;--tc-hist:#d3dcec;--tc-wild:#ff9bb0;--tc-in:#9fe870;--tc-out:#d2aab6}
+--tc-match:#e8b53a;--tc-lead:#8fbdea;--tc-big:#f0a05a;--tc-trip:#c3a6f0;--tc-trade:#f08fc0;--tc-add:#7fd0a5;--tc-drop:#f0817a;--tc-mgr:#5fcbd6;--tc-pot:#c3d857;--tc-race:#63cdec;--tc-gods:#b3a7ff;--tc-hist:#d3dcec;--tc-wild:#ff9bb0;--tc-in:#9fe870;--tc-out:#d2aab6;--tc-rally:#f582ff;--tc-potato:#ffee33;--tc-fix:#fff0b2}
 
 /* ---------- Base ---------- */
 *{box-sizing:border-box}
@@ -283,7 +283,7 @@ table.res td.d{background:var(--draw)}
 .c-race{--tg:var(--tc-race)}
 .c-gods{--tg:var(--tc-gods)}
 .c-wild{--tg:var(--tc-wild)}
-.c-hist{--tg:var(--tc-hist)}
+.c-hist{--tg:var(--tc-hist)}.c-rally{--tg:var(--tc-rally)}.c-fix{--tg:var(--tc-fix)}.c-potato{--tg:var(--tc-potato)}
 .c-in{--tg:var(--tc-in)}
 .c-out{--tg:var(--tc-out)}
 /* rivalry table: long team names wrap instead of running off the card */
@@ -938,7 +938,7 @@ function loadScores(){fetch("https://chingoo-live.9cat.workers.dev/api/nba").the
 var FB={edition:"",breaking:null,sections:[],wait:1};
 function renderNews(d){var el=document.getElementById("stNews");if(!el)return;
  /* every tag gets a color: named ones below, and a tag nobody has listed yet gets one from its own letters, always the same one */
- function tc(t){t=String(t||"").toUpperCase().replace(/\u2019/g,"'");var m=[["MATCHUP","match"],["LEAD","lead"],["COMEBACK","come"],["PLAYER OF THE","big"],["RECORD","match"],["STREAK","lead"],["STREAM","race"],["BIG DROP","drop"],["BIG ADD","add"],["MANAGER","mgr"],["CHRISTMAS","add"],["NEW YEAR","big"],["NEW WEEK","lead"],["SCOREBOARD","match"],["TRIPLE","trip"],["TRADE","trade"],["ADD","add"],["DROP","drop"],
+ function tc(t){t=String(t||"").toUpperCase().replace(/\u2019/g,"'");var m=[["MATCHUP","match"],["LEAD","lead"],["COMEBACK","come"],["RALLY","rally"],["HOT POTATO","potato"],["CORRECTION","fix"],["PLAYER OF THE","big"],["RECORD","match"],["STREAK","lead"],["STREAM","race"],["BIG DROP","drop"],["BIG ADD","add"],["MANAGER","mgr"],["CHRISTMAS","add"],["NEW YEAR","big"],["NEW WEEK","lead"],["SCOREBOARD","match"],["TRIPLE","trip"],["TRADE","trade"],["ADD","add"],["DROP","drop"],
  ["SIDE POT","pot"],["COMMISSIONER","pot"],["PLAYOFF","race"],["CLINCHED","in"],["ELIMINATED","out"],["FANTASY GODS","gods"],["JOURNEYMAN","race"],["DOUBLE AGENT","trip"],["THE CURSE","gods"],["THE LANDLORD","match"],["THE PACT","add"],["FARM TEAM","pot"],["THE FACTORY","trip"],["IT'S COMPLICATED","trade"],["THE VERDICT","trade"],["PLOT TWIST","wild"],["HEATER","big"],["COLD CASE","race"],["BRICK CITY","drop"],["BENCH CRIMES","mgr"],["GIANT KILLER","wild"],["TALE OF","mgr"],["DOWN TO","match"],["ON THE RISE","add"],["FREE FALL","drop"],["WILD","wild"],["RECEIPTS","pot"],["STAT CORRECTION","drop"],["MOVING UP","add"],["TRUST ISSUES","drop"],["INJURY REPORT","mgr"],["REMEMBER THIS","gods"],["HEADS UP","lead"],["CHASING HISTORY","hist"]];for(var i=0;i<m.length;i++)if(t.indexOf(m[i][0])===0)return " c-"+m[i][1];
  if(!t)return "";var p=["race","wild","pot","gods","trip","mgr","trade","big"],n=0;for(i=0;i<t.length;i++)n=(n*31+t.charCodeAt(i))>>>0;return " c-"+p[n%p.length]}
  /* second tags: another kind of story gets its own color, and one that only says when (TUE, LAST WEEK, THROWBACK) is a quiet slate outline */
