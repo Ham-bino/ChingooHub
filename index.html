@@ -8,10 +8,10 @@
 <meta name="theme-color" id="tc" content="#0B1120">
 <script>(function(){var t="dark";try{t=localStorage.getItem("chingoo-theme")||"dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ---------- Theme colors ---------- */
-:root{--mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--display:Anton,Impact,"Arial Narrow",sans-serif;
+:root{--mono:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:Anton,Impact,"Arial Narrow",sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="light"]{--only:#7c3aed;--bg:#fbf9f4;--card:#ffffff;--ink:#1b1e27;--mute:#6f7584;--rule:#e8e3d8;--hair:#f0ece2;--soft:#f4f0e6;--accent:#5565f0;--glow:8%;--you:#8a6200;
 --good:#16a34a;--bad:#dc2626;--good-t:#15803d;--bad-t:#b91c1c;--win:rgba(22,163,74,.16);--loss:rgba(220,38,38,.13);--draw:rgba(18,18,18,.06);
@@ -232,11 +232,21 @@ details.rival summary{font:500 12px var(--mono);letter-spacing:.07em;padding:14p
 .st-dn{color:#e0674f}
 
 /* ---------- Season ---------- */
-table.res td,table.res th{padding:12px 8px}
-table.res td:first-child,table.res th:first-child{position:sticky;left:0;z-index:2;background:var(--bg);padding-right:12px}
+table.res{width:100%;font-size:14px}
+table.res td,table.res th{padding:12px 2px;text-align:center;white-space:nowrap}
+table.res td:first-child,table.res th:first-child{position:sticky;left:0;z-index:2;background:var(--bg);width:104px;min-width:104px;max-width:104px;box-sizing:border-box;text-align:left;white-space:normal;line-height:1.2;padding-left:6px}
+table.res td:nth-child(2),table.res th:nth-child(2){position:sticky;left:104px;z-index:2;background:var(--bg);width:66px;min-width:66px;box-sizing:border-box}
+table.res th:nth-child(n+3),table.res td:nth-child(n+3){min-width:43px}
+/* My team: the tint is mixed into the page color so scores can't show through the columns that stay put */
+table.res tr.mine-row td:nth-child(-n+2){background:color-mix(in srgb,var(--you) 13%,var(--bg))}
+table.res td.tm.mine{color:var(--you)}table.res td.tm.mine::after{content:none}
 table.res td.w{background:var(--win);font-weight:600}
+table.res td.tm{font-weight:500}table.res td.n b{font-weight:500}table.res td:nth-child(2){font-variant-numeric:normal}
 table.res td.l{background:var(--loss)}
-table.res td.d{background:var(--draw)}table.res td[title]{cursor:pointer}table.res td.pick{outline:2px solid var(--accent);outline-offset:-2px}#resTip{color:var(--ink);font-weight:600}
+table.res td.d{background:var(--draw)}table.res td[title*=vs]{letter-spacing:-.01em}table.res td[title]{cursor:pointer}table.res td.pick{outline:2px solid var(--accent);outline-offset:-2px}
+table.res tr.tip td{position:static;width:auto;min-width:0;max-width:none;padding:0;background:var(--soft);text-align:left;white-space:normal}
+table.res tr.tip div{position:sticky;left:0;box-sizing:border-box;padding:10px 10px;font-size:14px;font-weight:600;line-height:1.4}
+#resTip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .duo2{display:grid;grid-template-columns:1fr;gap:0 28px;align-items:start}
 .duo2 .row{padding:8px 0;font-size:13px;line-height:1.35}
 .duo2 .row .small{font-size:12px}
@@ -735,20 +745,20 @@ a.tl{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);t
 <div class="pane" id="sehist">
 <h2 id="seres" class="sub">Season results</h2>
 <div class="bdrow"><span class="bd">Auto-updated</span></div>
-<p class="small">Every matchup so far, as category scores. Green is a win, red is a loss. Tap a score to see who it was against.</p><p class="small" id="resTip" aria-live="polite" hidden></p>
-<div class="card flush"><div class="wrap"><table class="res"><tr><th>Team</th><th class="n">W1</th><th class="n">W2</th><th class="n">W3</th><th class="n">W4</th><th class="n">W5</th><th class="n">W6</th><th class="n">W7</th><th class="n">W8</th><th class="n">W9</th><th class="n">Total</th></tr>
-<tr><td class="tm">Doodoo Water</td><td class="n w" title="vs Kamala Harris">5&ndash;4</td><td class="n w" title="vs Buze Cruise">8&ndash;1</td><td class="n w" title="vs The Undertaker">6&ndash;3</td><td class="n w" title="vs Washington Aliens">5&ndash;4</td><td class="n w" title="vs Scrib Gooner">7&ndash;2</td><td class="n l" title="vs Bing Bong">4&ndash;5</td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n w" title="vs Byeontae Bandits">5&ndash;4</td><td class="n w" title="vs Torta Scientist">8&ndash;1</td><td class="n"><b>53-28</b></td></tr>
-<tr><td class="tm">Flint Tropics</td><td class="n w" title="vs Buze Cruise">8&ndash;1</td><td class="n w" title="vs Washington Aliens">5&ndash;4</td><td class="n w" title="vs Bing Bong">5&ndash;3&ndash;1</td><td class="n l" title="vs Byeontae Bandits">4&ndash;5</td><td class="n w" title="vs Who is Leroy James?">5&ndash;4</td><td class="n w" title="vs Kamala Harris">6&ndash;3</td><td class="n w" title="vs The Undertaker">7&ndash;2</td><td class="n l" title="vs Scrib Gooner">3&ndash;6</td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n"><b>48-32-1</b></td></tr>
-<tr><td class="tm">Washington Aliens</td><td class="n l" title="vs Torta Scientist">3&ndash;6</td><td class="n l" title="vs Flint Tropics">4&ndash;5</td><td class="n w" title="vs Buze Cruise">5&ndash;3&ndash;1</td><td class="n l" title="vs Doodoo Water">4&ndash;5</td><td class="n l" title="vs Bing Bong">4&ndash;5</td><td class="n w" title="vs Byeontae Bandits">6&ndash;3</td><td class="n w" title="vs Who is Leroy James?">6&ndash;3</td><td class="n w" title="vs Kamala Harris">9&ndash;0</td><td class="n l" title="vs The Undertaker">4&ndash;5</td><td class="n"><b>45-35-1</b></td></tr>
-<tr><td class="tm">Who is Leroy James?</td><td class="n w" title="vs The Undertaker">7&ndash;2</td><td class="n w" title="vs Scrib Gooner">7&ndash;2</td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n l" title="vs Torta Scientist">2&ndash;7</td><td class="n l" title="vs Flint Tropics">4&ndash;5</td><td class="n w" title="vs Buze Cruise">6&ndash;3</td><td class="n l" title="vs Washington Aliens">3&ndash;6</td><td class="n w" title="vs Bing Bong">6&ndash;3</td><td class="n w" title="vs Byeontae Bandits">5&ndash;4</td><td class="n"><b>45-36</b></td></tr>
-<tr><td class="tm">Bing Bong</td><td class="n l" title="vs Albert wants trades">3&ndash;6</td><td class="n w" title="vs Torta Scientist">6&ndash;3</td><td class="n l" title="vs Flint Tropics">3&ndash;5&ndash;1</td><td class="n w" title="vs Buze Cruise">6&ndash;3</td><td class="n w" title="vs Washington Aliens">5&ndash;4</td><td class="n w" title="vs Doodoo Water">5&ndash;4</td><td class="n w" title="vs Byeontae Bandits">7&ndash;2</td><td class="n l" title="vs Who is Leroy James?">3&ndash;6</td><td class="n l" title="vs Kamala Harris">4&ndash;5</td><td class="n"><b>42-38-1</b></td></tr>
-<tr><td class="tm">Torta Scientist</td><td class="n w" title="vs Washington Aliens">6&ndash;3</td><td class="n l" title="vs Bing Bong">3&ndash;6</td><td class="n l" title="vs Byeontae Bandits">4&ndash;5</td><td class="n w" title="vs Who is Leroy James?">7&ndash;2</td><td class="n l" title="vs Kamala Harris">3&ndash;6</td><td class="n w" title="vs The Undertaker">5&ndash;3&ndash;1</td><td class="n w" title="vs Scrib Gooner">7&ndash;2</td><td class="n l" title="vs Albert wants trades">4&ndash;5</td><td class="n l" title="vs Doodoo Water">1&ndash;8</td><td class="n"><b>40-40-1</b></td></tr>
-<tr><td class="tm">Albert wants trades</td><td class="n w" title="vs Bing Bong">6&ndash;3</td><td class="n l" title="vs Byeontae Bandits">3&ndash;6</td><td class="n l" title="vs Who is Leroy James?">4&ndash;5</td><td class="n w" title="vs Kamala Harris">5&ndash;4</td><td class="n l" title="vs The Undertaker">4&ndash;5</td><td class="n l" title="vs Scrib Gooner">4&ndash;5</td><td class="n l" title="vs Doodoo Water">4&ndash;5</td><td class="n w" title="vs Torta Scientist">5&ndash;4</td><td class="n l" title="vs Flint Tropics">4&ndash;5</td><td class="n"><b>39-42</b></td></tr>
-<tr><td class="tm">Scrib Gooner</td><td class="n l" title="vs Byeontae Bandits">4&ndash;5</td><td class="n l" title="vs Who is Leroy James?">2&ndash;7</td><td class="n w" title="vs Kamala Harris">8&ndash;1</td><td class="n l" title="vs The Undertaker">2&ndash;7</td><td class="n l" title="vs Doodoo Water">2&ndash;7</td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n l" title="vs Torta Scientist">2&ndash;7</td><td class="n w" title="vs Flint Tropics">6&ndash;3</td><td class="n w" title="vs Buze Cruise">5&ndash;4</td><td class="n"><b>36-45</b></td></tr>
-<tr><td class="tm">Byeontae Bandits</td><td class="n w" title="vs Scrib Gooner">5&ndash;4</td><td class="n w" title="vs Albert wants trades">6&ndash;3</td><td class="n w" title="vs Torta Scientist">5&ndash;4</td><td class="n w" title="vs Flint Tropics">5&ndash;4</td><td class="n l" title="vs Buze Cruise">2&ndash;7</td><td class="n l" title="vs Washington Aliens">3&ndash;6</td><td class="n l" title="vs Bing Bong">2&ndash;7</td><td class="n l" title="vs Doodoo Water">4&ndash;5</td><td class="n l" title="vs Who is Leroy James?">4&ndash;5</td><td class="n"><b>36-45</b></td></tr>
-<tr><td class="tm">Buze Cruise</td><td class="n l" title="vs Flint Tropics">1&ndash;8</td><td class="n l" title="vs Doodoo Water">1&ndash;8</td><td class="n l" title="vs Washington Aliens">3&ndash;5&ndash;1</td><td class="n l" title="vs Bing Bong">3&ndash;6</td><td class="n w" title="vs Byeontae Bandits">7&ndash;2</td><td class="n l" title="vs Who is Leroy James?">3&ndash;6</td><td class="n w" title="vs Kamala Harris">6&ndash;3</td><td class="n w" title="vs The Undertaker">7&ndash;2</td><td class="n l" title="vs Scrib Gooner">4&ndash;5</td><td class="n"><b>35-45-1</b></td></tr>
-<tr><td class="tm">The Undertaker</td><td class="n l" title="vs Who is Leroy James?">2&ndash;7</td><td class="n d" title="vs Kamala Harris">4&ndash;4&ndash;1</td><td class="n l" title="vs Doodoo Water">3&ndash;6</td><td class="n w" title="vs Scrib Gooner">7&ndash;2</td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n l" title="vs Torta Scientist">3&ndash;5&ndash;1</td><td class="n l" title="vs Flint Tropics">2&ndash;7</td><td class="n l" title="vs Buze Cruise">2&ndash;7</td><td class="n w" title="vs Washington Aliens">5&ndash;4</td><td class="n"><b>33-46-2</b></td></tr>
-<tr><td class="tm">Kamala Harris</td><td class="n l" title="vs Doodoo Water">4&ndash;5</td><td class="n d" title="vs The Undertaker">4&ndash;4&ndash;1</td><td class="n l" title="vs Scrib Gooner">1&ndash;8</td><td class="n l" title="vs Albert wants trades">4&ndash;5</td><td class="n w" title="vs Torta Scientist">6&ndash;3</td><td class="n l" title="vs Flint Tropics">3&ndash;6</td><td class="n l" title="vs Buze Cruise">3&ndash;6</td><td class="n l" title="vs Washington Aliens">0&ndash;9</td><td class="n w" title="vs Bing Bong">5&ndash;4</td><td class="n"><b>30-50-1</b></td></tr>
+<p class="small">Newest week first. Swipe for older weeks, tap a score to see who it was. Green is a win, red is a loss.</p><p id="resTip" aria-live="polite"></p>
+<div class="card flush"><div class="wrap"><table class="res"><tr><th>Team</th><th class="n">Total</th><th class="n">W9</th><th class="n">W8</th><th class="n">W7</th><th class="n">W6</th><th class="n">W5</th><th class="n">W4</th><th class="n">W3</th><th class="n">W2</th><th class="n">W1</th></tr>
+<tr><td class="tm">Doodoo Water</td><td class="n"><b>53-28</b></td><td class="n w" title="vs Torta Scientist">8&ndash;1</td><td class="n w" title="vs Byeontae Bandits">5&ndash;4</td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n l" title="vs Bing Bong">4&ndash;5</td><td class="n w" title="vs Scrib Gooner">7&ndash;2</td><td class="n w" title="vs Washington Aliens">5&ndash;4</td><td class="n w" title="vs The Undertaker">6&ndash;3</td><td class="n w" title="vs Buze Cruise">8&ndash;1</td><td class="n w" title="vs Kamala Harris">5&ndash;4</td></tr>
+<tr><td class="tm">Flint Tropics</td><td class="n"><b>48-32-1</b></td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n l" title="vs Scrib Gooner">3&ndash;6</td><td class="n w" title="vs The Undertaker">7&ndash;2</td><td class="n w" title="vs Kamala Harris">6&ndash;3</td><td class="n w" title="vs Who is Leroy James?">5&ndash;4</td><td class="n l" title="vs Byeontae Bandits">4&ndash;5</td><td class="n w" title="vs Bing Bong">5&ndash;3&ndash;1</td><td class="n w" title="vs Washington Aliens">5&ndash;4</td><td class="n w" title="vs Buze Cruise">8&ndash;1</td></tr>
+<tr><td class="tm">Washington Aliens</td><td class="n"><b>45-35-1</b></td><td class="n l" title="vs The Undertaker">4&ndash;5</td><td class="n w" title="vs Kamala Harris">9&ndash;0</td><td class="n w" title="vs Who is Leroy James?">6&ndash;3</td><td class="n w" title="vs Byeontae Bandits">6&ndash;3</td><td class="n l" title="vs Bing Bong">4&ndash;5</td><td class="n l" title="vs Doodoo Water">4&ndash;5</td><td class="n w" title="vs Buze Cruise">5&ndash;3&ndash;1</td><td class="n l" title="vs Flint Tropics">4&ndash;5</td><td class="n l" title="vs Torta Scientist">3&ndash;6</td></tr>
+<tr><td class="tm">Who is Leroy James?</td><td class="n"><b>45-36</b></td><td class="n w" title="vs Byeontae Bandits">5&ndash;4</td><td class="n w" title="vs Bing Bong">6&ndash;3</td><td class="n l" title="vs Washington Aliens">3&ndash;6</td><td class="n w" title="vs Buze Cruise">6&ndash;3</td><td class="n l" title="vs Flint Tropics">4&ndash;5</td><td class="n l" title="vs Torta Scientist">2&ndash;7</td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n w" title="vs Scrib Gooner">7&ndash;2</td><td class="n w" title="vs The Undertaker">7&ndash;2</td></tr>
+<tr><td class="tm">Bing Bong</td><td class="n"><b>42-38-1</b></td><td class="n l" title="vs Kamala Harris">4&ndash;5</td><td class="n l" title="vs Who is Leroy James?">3&ndash;6</td><td class="n w" title="vs Byeontae Bandits">7&ndash;2</td><td class="n w" title="vs Doodoo Water">5&ndash;4</td><td class="n w" title="vs Washington Aliens">5&ndash;4</td><td class="n w" title="vs Buze Cruise">6&ndash;3</td><td class="n l" title="vs Flint Tropics">3&ndash;5&ndash;1</td><td class="n w" title="vs Torta Scientist">6&ndash;3</td><td class="n l" title="vs Albert wants trades">3&ndash;6</td></tr>
+<tr><td class="tm">Torta Scientist</td><td class="n"><b>40-40-1</b></td><td class="n l" title="vs Doodoo Water">1&ndash;8</td><td class="n l" title="vs Albert wants trades">4&ndash;5</td><td class="n w" title="vs Scrib Gooner">7&ndash;2</td><td class="n w" title="vs The Undertaker">5&ndash;3&ndash;1</td><td class="n l" title="vs Kamala Harris">3&ndash;6</td><td class="n w" title="vs Who is Leroy James?">7&ndash;2</td><td class="n l" title="vs Byeontae Bandits">4&ndash;5</td><td class="n l" title="vs Bing Bong">3&ndash;6</td><td class="n w" title="vs Washington Aliens">6&ndash;3</td></tr>
+<tr><td class="tm">Albert wants trades</td><td class="n"><b>39-42</b></td><td class="n l" title="vs Flint Tropics">4&ndash;5</td><td class="n w" title="vs Torta Scientist">5&ndash;4</td><td class="n l" title="vs Doodoo Water">4&ndash;5</td><td class="n l" title="vs Scrib Gooner">4&ndash;5</td><td class="n l" title="vs The Undertaker">4&ndash;5</td><td class="n w" title="vs Kamala Harris">5&ndash;4</td><td class="n l" title="vs Who is Leroy James?">4&ndash;5</td><td class="n l" title="vs Byeontae Bandits">3&ndash;6</td><td class="n w" title="vs Bing Bong">6&ndash;3</td></tr>
+<tr><td class="tm">Scrib Gooner</td><td class="n"><b>36-45</b></td><td class="n w" title="vs Buze Cruise">5&ndash;4</td><td class="n w" title="vs Flint Tropics">6&ndash;3</td><td class="n l" title="vs Torta Scientist">2&ndash;7</td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n l" title="vs Doodoo Water">2&ndash;7</td><td class="n l" title="vs The Undertaker">2&ndash;7</td><td class="n w" title="vs Kamala Harris">8&ndash;1</td><td class="n l" title="vs Who is Leroy James?">2&ndash;7</td><td class="n l" title="vs Byeontae Bandits">4&ndash;5</td></tr>
+<tr><td class="tm">Byeontae Bandits</td><td class="n"><b>36-45</b></td><td class="n l" title="vs Who is Leroy James?">4&ndash;5</td><td class="n l" title="vs Doodoo Water">4&ndash;5</td><td class="n l" title="vs Bing Bong">2&ndash;7</td><td class="n l" title="vs Washington Aliens">3&ndash;6</td><td class="n l" title="vs Buze Cruise">2&ndash;7</td><td class="n w" title="vs Flint Tropics">5&ndash;4</td><td class="n w" title="vs Torta Scientist">5&ndash;4</td><td class="n w" title="vs Albert wants trades">6&ndash;3</td><td class="n w" title="vs Scrib Gooner">5&ndash;4</td></tr>
+<tr><td class="tm">Buze Cruise</td><td class="n"><b>35-45-1</b></td><td class="n l" title="vs Scrib Gooner">4&ndash;5</td><td class="n w" title="vs The Undertaker">7&ndash;2</td><td class="n w" title="vs Kamala Harris">6&ndash;3</td><td class="n l" title="vs Who is Leroy James?">3&ndash;6</td><td class="n w" title="vs Byeontae Bandits">7&ndash;2</td><td class="n l" title="vs Bing Bong">3&ndash;6</td><td class="n l" title="vs Washington Aliens">3&ndash;5&ndash;1</td><td class="n l" title="vs Doodoo Water">1&ndash;8</td><td class="n l" title="vs Flint Tropics">1&ndash;8</td></tr>
+<tr><td class="tm">The Undertaker</td><td class="n"><b>33-46-2</b></td><td class="n w" title="vs Washington Aliens">5&ndash;4</td><td class="n l" title="vs Buze Cruise">2&ndash;7</td><td class="n l" title="vs Flint Tropics">2&ndash;7</td><td class="n l" title="vs Torta Scientist">3&ndash;5&ndash;1</td><td class="n w" title="vs Albert wants trades">5&ndash;4</td><td class="n w" title="vs Scrib Gooner">7&ndash;2</td><td class="n l" title="vs Doodoo Water">3&ndash;6</td><td class="n d" title="vs Kamala Harris">4&ndash;4&ndash;1</td><td class="n l" title="vs Who is Leroy James?">2&ndash;7</td></tr>
+<tr><td class="tm">Kamala Harris</td><td class="n"><b>30-50-1</b></td><td class="n w" title="vs Bing Bong">5&ndash;4</td><td class="n l" title="vs Washington Aliens">0&ndash;9</td><td class="n l" title="vs Buze Cruise">3&ndash;6</td><td class="n l" title="vs Flint Tropics">3&ndash;6</td><td class="n w" title="vs Torta Scientist">6&ndash;3</td><td class="n l" title="vs Albert wants trades">4&ndash;5</td><td class="n l" title="vs Scrib Gooner">1&ndash;8</td><td class="n d" title="vs The Undertaker">4&ndash;4&ndash;1</td><td class="n l" title="vs Doodoo Water">4&ndash;5</td></tr>
 </table></div></div>
 <h2 id="setx" class="sub">Transaction desk</h2>
 <p class="note">Every move this season through Dec 21. Adds include waiver claims.</p>
@@ -1507,7 +1517,14 @@ nv.classList.add("has-glide");
 if(snap){void g.offsetWidth;nv.classList.remove("snap")}}
 window.addEventListener("resize",function(){moveGlide(true)});
 window.addEventListener("load",function(){moveGlide(true)});
-window.addEventListener("hashchange",show);show();askVisit();hitVisit();hitOpen();
+window.addEventListener("hashchange",show);show();
+/* the browser jumps to the #name by itself after this, past the header and page buttons. Section links (side pots, rules and so on) still jump */
+(function(){var h=(location.hash||"").slice(1),nav=window.performance&&performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
+if(!h||(sub[h]&&!PDEF_ID[h])||(nav&&nav.type!=="navigate"))return;
+var touched=false,stop=function(){touched=true},top=function(){if(!touched&&location.hash.slice(1)===h)window.scrollTo(0,0)};
+["touchstart","wheel","keydown","mousedown"].forEach(function(n){window.addEventListener(n,stop,{once:true,passive:true})});
+document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(top)});window.addEventListener("load",function(){top();requestAnimationFrame(top);setTimeout(top,120)})})();
+askVisit();hitVisit();hitOpen();
 
 var btn=document.getElementById("themeBtn"),tc=document.getElementById("tc");
 function paint(){var t=document.documentElement.getAttribute("data-theme");btn.setAttribute("aria-checked",t==="dark"?"true":"false");if(tc)tc.setAttribute("content",t==="dark"?"#0B1120":"#FBF9F4")}
@@ -1528,12 +1545,13 @@ function nrm(x){return String(x||"").replace(/\s+/g," ").trim().toLowerCase()}
 function build(){
 var ex=document.querySelectorAll("#preview details.rival");for(var z=0;z<ex.length;z++)ex[z].parentNode.removeChild(ex[z]);
 var rt=document.querySelector("#season table.res");if(!rt)return;
-var R={},disp={},trs=rt.querySelectorAll("tr");
+var R={},disp={},trs=rt.querySelectorAll("tr:not(.tip)"),hd=trs[0].cells;
 for(var i=1;i<trs.length;i++){var tds=trs[i].querySelectorAll("td");if(!tds.length)continue;
 var nm=tds[0].textContent.trim(),k=nrm(nm);disp[k]=nm;R[k]={};
 for(var j=1;j<tds.length;j++){var t=tds[j].getAttribute("title");if(!t||t.indexOf("vs ")!==0)continue;
 var o=nrm(t.slice(3)),c=tds[j].className.indexOf(" w")>=0?"w":tds[j].className.indexOf(" l")>=0?"l":tds[j].className.indexOf(" d")>=0?"d":"";
-if(!c)continue;if(!R[k][o])R[k][o]=[];R[k][o].push({w:j,c:c,s:tds[j].textContent.trim()})}}
+if(!c)continue;if(!R[k][o])R[k][o]=[];R[k][o].push({w:+hd[j].textContent.slice(1),c:c,s:tds[j].textContent.trim()})}
+for(var o2 in R[k])R[k][o2].sort(function(a,b){return a.w-b.w})}
 var ms=document.querySelectorAll("#preview article.match");
 for(var m=0;m<ms.length;m++){var a=ms[m];if(a.querySelector("details.rival"))continue;
 var pt=a.querySelector(".pteams");if(!pt)continue;var sp=pt.querySelectorAll("span");if(sp.length<2)continue;
@@ -1599,8 +1617,8 @@ for(var i=0;i<teams.length;i++){if((d.results[teams[i]]||[]).length!==d.weeks)re
 var rt=document.querySelector("#season table.res");if(!rt)return;
 var have=rt.querySelectorAll("tr")[0].querySelectorAll("th").length-2;if(d.weeks<have)return;
 teams.sort(function(a,b){var x=d.standings[a],y=d.standings[b];return (y.W-x.W)||(x.L-y.L)||(y.T-x.T)});
-var h='<tr><th>Team</th>';for(var w=1;w<=d.weeks;w++)h+='<th class="n">W'+w+'</th>';h+='<th class="n">Total</th></tr>';
-teams.forEach(function(t){h+='<tr><td class="tm">'+esc(t)+'</td>';d.results[t].forEach(function(g){h+='<td class="n '+g.c+'" title="vs '+esc(g.opp)+'">'+esc(g.s)+'</td>'});h+='<td class="n"><b>'+rec(d.standings[t])+'</b></td></tr>'});
+var h='<tr><th>Team</th><th class="n">Total</th>';for(var w=d.weeks;w>=1;w--)h+='<th class="n">W'+w+'</th>';h+='</tr>';
+teams.forEach(function(t){h+='<tr><td class="tm">'+esc(t)+'</td><td class="n"><b>'+rec(d.standings[t])+'</b></td>';d.results[t].slice().reverse().forEach(function(g){h+='<td class="n '+g.c+'" title="vs '+esc(g.opp)+'">'+esc(g.s)+'</td>'});h+='</tr>'});
 rt.innerHTML=h;
 (d.leaders||[]).forEach(function(L){if(!L.list)return;var lab=L.cat==="TO"?"TO (fewest)":L.cat;var cards=document.querySelectorAll("#season .lead-card");
 for(var c=0;c<cards.length;c++){var ce=cards[c].querySelector(".lc-cat");if(ce&&ce.textContent.trim()===lab){var pc=L.cat==="FG%"||L.cat==="FT%";var f=function(v){return pc?(v*100).toFixed(2)+"%":fmt(v)};var l=L.list;
@@ -1647,8 +1665,19 @@ else if(!upset&&vd&&vd.classList.contains("v-upset"))vd.parentNode.removeChild(v
 }
 /* The Season tab is about the regular season: playoff games are taken out here, once, for every table, card and team page. now = the last finished week, playoffs included. all = every game, only for the bracket (poBk) */
 function regOnly(d){if(!d||!d.results||!(d.weeks>17))return d;var o={},k,cut=function(x){var r={};for(var t in x)r[t]=x[t].filter(function(g){return g.w<=17});return r};for(k in d)o[k]=d[k];o.now=d.weeks;o.weeks=17;o.all=d.results;o.results=cut(d.results);o.wstats=cut(d.wstats||{});return o}
-/* tap a score on Season results: phones can't hover */
-document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("table.res td[title]"),p=document.getElementById("resTip");if(!c||!p)return;var was=c.classList.contains("pick"),a=document.querySelectorAll("table.res td.pick");for(var i=0;i<a.length;i++)a[i].classList.remove("pick");p.hidden=was;if(was)return;c.classList.add("pick");p.textContent="Week "+c.cellIndex+": "+c.parentNode.cells[0].textContent+" "+c.textContent+" "+c.title});
+/* tap a score on Season results: the answer opens right under that row. The week comes from the column heading */
+document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("table.res td[title]");if(!c)return;
+var t=c.closest("table"),row=c.parentNode,was=c.classList.contains("pick"),y=c.getBoundingClientRect().top,live=document.getElementById("resTip");
+var p=t.querySelector("td.pick");if(p)p.classList.remove("pick");var old=t.querySelector("tr.tip");if(old)old.parentNode.removeChild(old);
+if(live)live.textContent="";
+if(!was){c.classList.add("pick");var m=c.classList,verb=m.contains("w")?"beat":m.contains("l")?"lost to":"tied";
+var msg="Week "+t.rows[0].cells[c.cellIndex].textContent.slice(1)+": "+row.cells[0].textContent+" "+verb+" "+c.title.slice(3)+", "+c.textContent;
+var tr=document.createElement("tr"),td=document.createElement("td"),d=document.createElement("div");tr.className="tip";td.colSpan=row.cells.length;d.textContent=msg;d.style.width=t.parentNode.clientWidth+"px";td.appendChild(d);tr.appendChild(td);row.parentNode.insertBefore(tr,row.nextSibling);if(live)live.textContent=msg}
+/* the tapped score stays under the finger, and the answer is never left behind the bottom bar */
+window.scrollBy(0,c.getBoundingClientRect().top-y);
+var a=t.querySelector("tr.tip"),nv=document.getElementById("nav");if(a){var lim=window.innerHeight,n=nv&&nv.getBoundingClientRect();if(n&&n.top>lim/2)lim=n.top;var over=a.getBoundingClientRect().bottom-lim+8;if(over>0)window.scrollBy(0,over)}});
+/* turning the phone: the open answer takes the new width */
+window.addEventListener("resize",function(){var d=document.querySelector("table.res tr.tip div");if(d)d.style.width=d.closest("table").parentNode.clientWidth+"px"});
 function go(){try{fetch(API).then(function(r){return r.json()}).then(function(d){d=regOnly(d);if(d&&d.ok&&d.weeks>=1){render(d);try{window.chingooTeams&&window.chingooTeams(d)}catch(e){}try{fetch(API.replace("season","odds")).then(function(r){return r.json()}).then(function(o){if(o&&o.weeks>17)o.weeks=17;renderStand(d,o);window.chingooPlayoffs&&window.chingooPlayoffs(d,o)}).catch(function(){window.chingooPlayoffs&&window.chingooPlayoffs(d,null)})}catch(e){}try{fetch(API.replace("season","preview")).then(function(r){return r.json()}).then(function(v){renderPreview(v)}).catch(function(){})}catch(e){}}}).catch(function(){})}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
