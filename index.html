@@ -882,7 +882,7 @@ function ls(k,v){if(DEV)k="dev:"+k;try{if(v===undefined)return localStorage.getI
 function hashStr(t){var h=0;for(var i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))|0}return String(h)}
 var NDT=["home","preview","season"],base={},seen={};
 NDT.forEach(function(id){var e=document.getElementById(id),c=e&&e.cloneNode(true);if(c)[].forEach.call(c.querySelectorAll("[data-nohash]"),function(n){n.parentNode.removeChild(n)});base[id]=c?hashStr(c.textContent.replace(/\s+/g," ")):""});
-try{seen=JSON.parse(ls("chingoo-seen")||"null")||null}catch(e){seen=null}
+try{seen=JSON.parse(ls("chingoo-seen")||"null")||null}catch(e){seen=null}if(typeof seen!=="object")seen=null;
 if(!seen){seen={};NDT.forEach(function(id){seen[id]=base[id]});ls("chingoo-seen",JSON.stringify(seen))}
 function paintDots(){var links=document.querySelectorAll("#nav a");for(var k=0;k<links.length;k++){var id=links[k].getAttribute("href").slice(1);links[k].classList.toggle("nd",NDT.indexOf(id)>=0&&!!seen[id]&&seen[id]!==base[id])}}
 function seenTab(tab){if(NDT.indexOf(tab)>=0&&seen[tab]!==base[tab]){seen[tab]=base[tab];ls("chingoo-seen",JSON.stringify(seen))}paintDots()}
@@ -914,7 +914,7 @@ function askShow(){var el=document.getElementById("askCard");if(!el||askOn)retur
 document.getElementById("askGo").addEventListener("click",openMy);document.getElementById("askNo").addEventListener("click",function(){askEnd();el.hidden=true})}
 function askEnd(){askOn=false;if(!DEV)ls("chingoo-ask","no")}
 function askPicked(){var was=askOn,el=document.getElementById("askCard");askEnd();if(was&&el){el.setAttribute("aria-label","Team picked");el.innerHTML='<p><b>Stephen:</b> <i>There you ARE! Took you long ENOUGH! Now go look at your matchup!</i></p>'}}
-function askVisit(){if(stKey)return;if(myId()){if(!askOn)askEnd();return}if(ls("chingoo-ask")==="no")return;var was=+ls("chingoo-seen")||0,back=DEV||ls("chingoo-ask")==="yes"||(was?Date.now()-was>=18e5:!!ls("chingoo-dev"));ls("chingoo-seen",String(Date.now()));if(back){if(!DEV)ls("chingoo-ask","yes");askShow()}}
+function askVisit(){if(stKey)return;if(myId()){if(!askOn)askEnd();return}if(ls("chingoo-ask")==="no")return;var was=+ls("chingoo-last")||0,back=DEV||ls("chingoo-ask")==="yes"||(was?Date.now()-was>=18e5:!!ls("chingoo-dev"));ls("chingoo-last",String(Date.now()));if(back){if(!DEV)ls("chingoo-ask","yes");askShow()}}
 function closeMy(){document.getElementById("myDlg").hidden=true}
 /* section links and the tab each one lives in (some are older links people may still have) */
 var sub={teams:"season",standings:"season",players:"season",playoffs:"season",sestats:"season",sehist:"season",tmweek:"home",tmopen:"home",tmmatch:"home",tmawards:"home",tmfinal:"home",tmback:"home",seres:"season",seleaders:"season",setx:"season",serec:"season",news:"league",sidepots:"league",prizes:"league",rules:"league",live:"preview"};
@@ -1452,7 +1452,7 @@ document.addEventListener("visibilitychange",hitOpen);
 document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("summary"),p=s&&s.parentNode;if(p&&!p.open){if(p.classList.contains("rival"))hitTab("rival");else if(p.classList.contains("rcp"))hitTab("recap")}if(e.target.closest&&e.target.closest("#myBtn,#askGo"))hitTab("myteam")},true);
 var HITH={players:"players",playoffs:"playoffs","st-moves":"moves","st-draft":"draft","st-pickem":"pickem",sestats:"stats",seleaders:"stats",serec:"stats",sehist:"history",seres:"history",setx:"history",tmback:"back"};
 /* a tab left open and looked at again after 30 minutes is a new open */
-var hitAway=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hitAway=Date.now();if(ls("chingoo-seen"))ls("chingoo-seen",String(hitAway));return}if(hitAway&&Date.now()-hitAway>18e5){hitSeen={};askVisit();hitVisit();var c=document.querySelector("#nav a.on");if(c)hitTab(c.getAttribute("href").slice(1))}hitAway=0});
+var hitAway=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hitAway=Date.now();if(ls("chingoo-last"))ls("chingoo-last",String(hitAway));return}if(hitAway&&Date.now()-hitAway>18e5){hitSeen={};askVisit();hitVisit();var c=document.querySelector("#nav a.on");if(c)hitTab(c.getAttribute("href").slice(1))}hitAway=0});
 function hitClock(){if((+myId()||0)!==hitTeam)hitVisit(1)}
 var ST_TOOLS=[],ST_MOVES=[{id:"moves",name:"Transaction Scorecard",tease:"Who struck gold, and who let it go",icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3 13l4 4 4-4M17 20V7M13 11l4-4 4 4"/></svg>',render:stMoves}];
 /* Tools still being built. The server says who may see them, so opening one to everybody needs no new page */
