@@ -412,6 +412,7 @@ a.tl.onlyme{text-decoration-color:var(--only)}
 .peg{padding:12px 0 9px;border-bottom:1px solid var(--hair)}.peg div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.peg p{margin:6px 0 0;min-height:20px;font-size:13px;line-height:20px;color:var(--mute)}
 .peg button{min-height:52px;padding:6px 10px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);font:500 14px/1.25 Inter,system-ui,sans-serif;cursor:pointer}
 .peg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.askc{border:1px solid var(--rule);border-radius:16px;background:var(--card);padding:18px;margin:22px 0 0;max-width:520px;box-sizing:border-box}.askc[hidden]{display:none}.askc h2{margin:0 0 8px;font:600 18px/1.3 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0}.askc p{margin:0 0 10px;font-size:15px;line-height:1.5}.askc p:last-child{margin:0}.askb{display:flex;gap:8px;margin-top:14px}.askb button{min-height:46px;border-radius:999px;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;padding:0 18px}#askGo{flex:1;border:0;background:var(--accent);color:var(--bg)}#askNo{border:1px solid var(--rule);background:transparent;color:var(--ink);font-weight:500}.askb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .peb{width:100%;min-height:52px;margin:18px 0 0;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}.peb[disabled]{background:var(--rule);color:var(--ink);cursor:default}
 .pe button:focus-visible,.pe input:focus-visible,.pe select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pel{display:block;margin:18px 0 8px;font-size:14px;font-weight:500}.pef{width:100%;min-height:52px;padding:0 14px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);font:500 16px Inter,system-ui,sans-serif}.pef.cd{font:500 24px var(--mono);letter-spacing:.22em;text-align:center;text-transform:uppercase}
@@ -778,6 +779,7 @@ a.tl{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);t
 </section>
 <section id="league">
 <div class="subnav"><a href="#news">Bulletin</a><a href="#sidepots">Side pots</a><a href="#prizes">Prize pool</a><a href="#rules">Rules</a></div>
+<div id="askCard" class="askc" role="region" aria-label="Which team are you?" aria-live="polite" hidden></div>
 <figure class="cover" hidden><img data-pic="bulletin" alt="This week’s Bulletin cover" hidden></figure>
 <div id="news" class="sub">
 <h2>Bulletin</h2>
@@ -910,6 +912,13 @@ var ld=document.querySelectorAll("#season .lead-card");for(var f=0;f<ld.length;f
 }finally{marking=false}}
 var mdTimer=null;function markSoon(){clearTimeout(mdTimer);mdTimer=setTimeout(markMine,120)}
 function openMy(){var cur=myId(),h="";TEAMS.forEach(function(t){h+='<button type="button" data-id="'+t[0]+'"'+(t[0]===cur?' class="on"':'')+'>'+esc(t[1])+'</button>'});document.getElementById("myList").innerHTML=h;document.getElementById("myDlg").hidden=false}
+/* "Which team are you?" card: only for a browser with no team, from its second visit (30 minutes apart). Gone for good after a pick or Not now */
+var askOn=false;
+function askShow(){var el=document.getElementById("askCard");if(!el||askOn)return;askOn=true;el.innerHTML='<h2>Which team are you?</h2><p>Pick once. The hub highlights your matchup, your standings row and your side pots.</p><p><b>Stephen:</b> <i>You keep walking in here and I don\u2019t even know your NAME! Who ARE you?!</i></p><div class="askb"><button type="button" id="askGo">Pick my team</button><button type="button" id="askNo">Not now</button></div>';el.hidden=false;
+document.getElementById("askGo").addEventListener("click",openMy);document.getElementById("askNo").addEventListener("click",function(){askEnd();el.hidden=true})}
+function askEnd(){askOn=false;if(!DEV)ls("chingoo-ask","no")}
+function askPicked(){var was=askOn,el=document.getElementById("askCard");askEnd();if(was&&el){el.setAttribute("aria-label","Team picked");el.innerHTML='<p><b>Stephen:</b> <i>There you ARE! Took you long ENOUGH! Now go look at your matchup!</i></p>'}}
+function askVisit(){if(stKey)return;if(myId()){if(!askOn)askEnd();return}if(ls("chingoo-ask")==="no")return;var was=+ls("chingoo-seen")||0,back=DEV||ls("chingoo-ask")==="yes"||(was?Date.now()-was>=18e5:!!ls("chingoo-dev"));ls("chingoo-seen",String(Date.now()));if(back){if(!DEV)ls("chingoo-ask","yes");askShow()}}
 function closeMy(){document.getElementById("myDlg").hidden=true}
 /* section links and the tab each one lives in (some are older links people may still have) */
 var sub={teams:"season",standings:"season",players:"season",playoffs:"season",sestats:"season",sehist:"season",tmweek:"home",tmopen:"home",tmmatch:"home",tmawards:"home",tmfinal:"home",tmback:"home",seres:"season",seleaders:"season",setx:"season",serec:"season",news:"league",sidepots:"league",prizes:"league",rules:"league",live:"preview"};
@@ -1440,10 +1449,10 @@ hitTeam=+myId()||0;var o={d:d,nw:n,t:hitTeam};if(sw)o.sw=1;hitSend(o)}
 function hitTab(t){if(hitSeen[t])return;hitSeen[t]=1;hitSend({tab:t})}
 function hitOpen(){if(hitGo||document.hidden)return;hitGo=true;hitQ.splice(0).forEach(hitSend)}
 document.addEventListener("visibilitychange",hitOpen);
-document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("summary"),p=s&&s.parentNode;if(p&&!p.open){if(p.classList.contains("rival"))hitTab("rival");else if(p.classList.contains("rcp"))hitTab("recap")}if(e.target.closest&&e.target.closest("#myBtn"))hitTab("myteam")},true);
+document.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("summary"),p=s&&s.parentNode;if(p&&!p.open){if(p.classList.contains("rival"))hitTab("rival");else if(p.classList.contains("rcp"))hitTab("recap")}if(e.target.closest&&e.target.closest("#myBtn,#askGo"))hitTab("myteam")},true);
 var HITH={players:"players",playoffs:"playoffs","st-moves":"moves","st-draft":"draft","st-pickem":"pickem",sestats:"stats",seleaders:"stats",serec:"stats",sehist:"history",seres:"history",setx:"history",tmback:"back"};
 /* a tab left open and looked at again after 30 minutes is a new open */
-var hitAway=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hitAway=Date.now();return}if(hitAway&&Date.now()-hitAway>18e5){hitSeen={};hitVisit();var c=document.querySelector("#nav a.on");if(c)hitTab(c.getAttribute("href").slice(1))}hitAway=0});
+var hitAway=0;document.addEventListener("visibilitychange",function(){if(document.hidden){hitAway=Date.now();if(ls("chingoo-seen"))ls("chingoo-seen",String(hitAway));return}if(hitAway&&Date.now()-hitAway>18e5){hitSeen={};askVisit();hitVisit();var c=document.querySelector("#nav a.on");if(c)hitTab(c.getAttribute("href").slice(1))}hitAway=0});
 function hitClock(){if((+myId()||0)!==hitTeam)hitVisit(1)}
 var ST_TOOLS=[],ST_MOVES=[{id:"moves",name:"Transaction Scorecard",tease:"Who struck gold, and who let it go",icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3 13l4 4 4-4M17 20V7M13 11l4-4 4 4"/></svg>',render:stMoves}];
 /* Tools still being built. The server says who may see them, so opening one to everybody needs no new page */
@@ -1494,7 +1503,7 @@ nv.classList.add("has-glide");
 if(snap){void g.offsetWidth;nv.classList.remove("snap")}}
 window.addEventListener("resize",function(){moveGlide(true)});
 window.addEventListener("load",function(){moveGlide(true)});
-window.addEventListener("hashchange",show);show();hitVisit();hitOpen();
+window.addEventListener("hashchange",show);show();askVisit();hitVisit();hitOpen();
 
 var btn=document.getElementById("themeBtn"),tc=document.getElementById("tc");
 function paint(){var t=document.documentElement.getAttribute("data-theme");btn.setAttribute("aria-checked",t==="dark"?"true":"false");if(tc)tc.setAttribute("content",t==="dark"?"#0B1120":"#FBF9F4")}
@@ -1504,7 +1513,7 @@ document.getElementById("myBtn").addEventListener("click",openMy);
 document.getElementById("myClose").addEventListener("click",closeMy);
 document.getElementById("myDlg").addEventListener("click",function(e){if(e.target===this)closeMy()});
 document.getElementById("myClear").addEventListener("click",function(){ls("chingoo-my",null);closeMy();hitClock();markMine()});
-document.getElementById("myList").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;ls("chingoo-my",b.getAttribute("data-id"));closeMy();hitClock();markMine();});
+document.getElementById("myList").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;ls("chingoo-my",b.getAttribute("data-id"));askPicked();closeMy();hitClock();markMine();});
 if(window.MutationObserver){var mo=new MutationObserver(markSoon);["league","preview"].forEach(function(id){var el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})})}
 paintDots();markMine();
 })();
