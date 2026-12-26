@@ -179,18 +179,49 @@ h4.ah{font:400 26px/1 var(--display);text-transform:uppercase;margin:26px 0 6px}
 /* live score under each pick */
 .lv-note{color:var(--mute);font-size:13px;margin:6px 0 0}
 .lv-slot{margin:14px 0;padding:12px 0 2px;border-top:1px dashed var(--rule)}
-.lv-h{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;gap:8px;text-align:center;font-size:14px;font-weight:700}
-.lv-s{font-variant-numeric:tabular-nums;font-size:22px;font-weight:800;white-space:nowrap}
-.lv-c{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px}
-.lv-p{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--soft);color:var(--mute);letter-spacing:.02em}
-.lv-p.h{background:var(--win);color:var(--ink)}
-.lv-p.a{background:var(--loss);color:var(--ink)}
-.lv-line{text-align:center;font-size:13px;margin:8px 0 0;color:var(--mute)}
 .lv-i{margin-top:10px;font-size:12px;color:var(--mute);text-align:center;line-height:1.5}
-.lv-line b,.lv-i b,p.live b{color:var(--ink)}
+.lv-i b,p.live b{color:var(--ink)}
 p.live{font-size:14px;color:var(--mute);border-left:3px solid var(--bad);padding-left:12px}
 p.live.ahead{border-left-color:var(--good)}
 /* rivalry card */
+/* Week cards once games start: score on top, categories under each team, Stephen's pick, and the Monday preview folded away */
+#preview.lvon .bdrow,#preview.lvon #wkHow{display:none}
+.wkp{font-size:13.5px;line-height:1.5;margin:2px 0 0}.wkp b{font-weight:600}
+#wkCards.wait{visibility:hidden}
+.match.on{padding:18px 20px 8px}
+.match.on::before,.match.on.mine::before{display:none}
+.match.on .lv-slot{margin:0;padding:0;border:0}
+.match.on .top .verdict{display:none}
+.lv-k{border-top:1px solid var(--rule);padding:12px 0 0;margin:0;max-width:none;line-height:1.55}
+.lv-s{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:16px;line-height:1.5;color:var(--mute)}
+.lv-s.up{color:var(--ink)}
+.lv-n{font-weight:600;overflow-wrap:anywhere}.lv-n.mine{color:var(--you)}
+.lv-s b{font-size:20px;font-weight:700}
+.lv-f{font-size:13px;color:var(--mute);margin:0}
+table.lv-t{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:10px 0 16px}
+.lv-t th,.lv-t td{padding:0;text-align:center;font-size:12.5px;line-height:30px;letter-spacing:-.02em;text-transform:none;font-weight:500;color:var(--ink);background:none;border:0;border-left:1px solid var(--rule)}
+.lv-t tr>:first-child{border-left:0}
+.lv-t th{font-size:12px;color:var(--mute);line-height:26px;border-bottom:1px solid var(--rule)}
+.lv-t tr:nth-child(2) td{border-bottom:1px solid var(--rule)}
+.lv-t td.w{background:var(--win);color:var(--good-t);font-weight:600}
+.lv-t td.n{background:color-mix(in srgb,var(--accent) 24%,var(--card));font-weight:700}
+.lv-t td.o{color:var(--mute)}
+.lv-t td.l{background:var(--loss);color:var(--bad-t);font-weight:600}
+@media(max-width:350px){.lv-t td{font-size:11px;letter-spacing:-.04em}.lv-t th{font-size:10.5px}}
+
+.lv-ch{font-size:13px;color:var(--mute);margin:4px 0 0}details.why summary .v{margin-left:auto;font-size:13px;color:var(--d3)}details.why summary .v.lk{color:var(--good-t)}
+details.why summary{cursor:pointer;list-style:none;color:var(--accent);font-size:14.5px;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.why summary::-webkit-details-marker{display:none}
+details.why summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.why[open] summary .c,details.why:not([open]) summary .o{display:none}
+details.why .in{padding:2px 0 12px}
+details.why .lv-i{text-align:left;font-size:13px;margin:12px 0 0}
+.match.on details.rival{margin:0;padding:0}
+.match.on details.rival summary{font:400 14.5px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;padding:0;min-height:48px}
+.match.on details.rival summary::after,.match.on details.rival[open] summary::after{content:"Open";width:auto;height:auto;border:0;transform:none;margin:0;color:var(--accent);font-weight:600}
+.match.on details.rival[open] summary::after{content:"Close"}
+.match.on details.rival .rvb{padding-bottom:12px}
+#stTable td.n{font-variant-numeric:normal}
 details.rival{margin:14px 0 0;border-top:1px solid var(--rule);padding-top:2px}
 details.rival summary{font:500 12px var(--mono);letter-spacing:.07em;padding:14px 0;min-height:44px}
 .rvb{padding:2px 0 8px}
@@ -665,8 +696,9 @@ a.tl{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);t
 <h2 id="wkTitle">Week 10: preview and live</h2>
 <div class="bdrow"><span class="bd live">Live scores</span><span class="bd">Picks: Mondays</span><div class="pmini"><div class="pl">Stephen’s predictions</div><div class="pv"><span id="stSea">Season 2&ndash;4</span> &middot; <span id="stRec">Ahead 0 of 6</span></div><div class="pl" id="stLock" style="margin-top:3px" hidden></div></div></div>
 <p class="lv-note" id="lvStamp">Loading live ESPN scores…</p>
-<p class="note">Win chances come from a model that rates every team in all nine categories using <span id="wkN">nine</span> weeks of results. They’re pre-week estimates and don’t update during the week. The live score sits under each pick.</p>
-<div id="wkCards">
+<p class="wkp" id="wkPk" hidden></p>
+<p class="note" id="wkHow">Win chances come from a model that rates every team in all nine categories using <span id="wkN">nine</span> weeks of results. They’re pre-week estimates and don’t update during the week. The live score sits under each pick.</p>
+<div id="wkCards" class="wait">
 <article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.3&ndash;3.7</div></div><div class="pteams"><span>Doodoo Water <b class="hi">73%</b></span><span><b class="lo">27%</b> Who is Leroy James?</span></div><div class="pbar a-win"><i style="width:73%"></i></div><p><b>My pick: Doodoo Water.</b> I picked against this man last week and he dropped 833 PTS on my HEAD. I am loud. I am not stupid. Leroy is the luckiest team in the league, seven wins over what the numbers say, and luck does not guard Devin Booker. DOODOO, and do not screenshot this.</p><p class="small"><b>Key battle:</b> STL, a true coin flip. Doodoo leans on AST and FT%, Leroy on FG% and TO.</p><div class="lv-slot" data-l="Doodoo Water" data-r="Who is Leroy James?" data-pick="Doodoo Water"><p class="live"><b>Live:</b> <span class="ldv">Loading the live score…</span></p></div>
 </article>
 <article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 4.4&ndash;4.6</div><span class="verdict v-upset">Upset special</span></div><div class="pteams"><span>Flint Tropics <b class="lo">47%</b></span><span><b class="hi">53%</b> Torta Scientist</span></div><div class="pbar b-win"><i style="width:47%"></i></div><p><b>My pick: Flint Tropics.</b> The model likes Torta by a hair. The model did not just watch Torta lose EIGHT categories! And Flint hit 97 3PM last week with Paolo Banchero, a man who should be ruining lives, still in a suit. FLINT. Let it fly.</p><p class="small"><b>Key battle:</b> PTS, REB and BLK are all coin flips. Flint owns 3PM, Torta leans on STL and FG%.</p><div class="lv-slot" data-l="Flint Tropics" data-r="Torta Scientist" data-pick="Flint Tropics"><p class="live"><b>Live:</b> <span class="ldv">Loading the live score…</span></p></div>
@@ -680,6 +712,7 @@ a.tl{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);t
 <article class="match"><div class="top"><div class="tag">EXPECTED CATEGORY SCORE 5.1&ndash;3.9</div></div><div class="pteams"><span>Washington Aliens <b class="hi">68%</b></span><span><b class="lo">32%</b> Scrib Gooner</span></div><div class="pbar a-win"><i style="width:68%"></i></div><p><b>My pick: Washington Aliens.</b> Wemby put up 120 PTS, 53 REB and 17 BLK last week, and he is taking Monday off. I do not care! A Wemby with one night of rest is a natural disaster with fresh legs. Scrib has won two straight and I rode that wave. I am getting off here. ALIENS. Do not make me regret it twice.</p><p class="small"><b>Key battle:</b> TO, REB and 3PM, all within a whisker. The Aliens own FG%, FT% and BLK, Scrib leans on AST and STL.</p><div class="lv-slot" data-l="Washington Aliens" data-r="Scrib Gooner" data-pick="Washington Aliens"><p class="live"><b>Live:</b> <span class="ldv">Loading the live score…</span></p></div>
 </article>
 </div>
+<noscript><style>#wkCards.wait{visibility:visible}</style></noscript>
 </section>
 <section id="season">
 <div class="subnav"><a href="#standings">Standings</a><a href="#playoffs" data-px="playoffs" hidden>Playoffs</a><a href="#players" data-px="players" hidden>Players</a><a href="#teams" data-px="teams" data-nohash hidden>Teams</a><a href="#sestats">Stats</a><a href="#sehist">History</a></div>
@@ -909,6 +942,7 @@ if(!n)return;
 var tms=document.querySelectorAll("td.tm");for(var b=0;b<tms.length;b++){if(nrm(tms[b].textContent)===n){tms[b].classList.add("mine");var tr=tms[b].closest("tr");if(tr)tr.classList.add("mine-row")}}
 var pm=document.querySelectorAll("#preview article.match"),first=null,mineEl=null;
 for(var c=0;c<pm.length;c++){if(!first)first=pm[c];var pt=pm[c].querySelector(".pteams");if(pt&&nrm(pt.textContent).indexOf(n)>=0){pm[c].classList.add("mine");pm[c].setAttribute("data-mine","Your matchup");if(!mineEl)mineEl=pm[c]}}
+var ln=document.querySelectorAll("#preview .lv-n");for(var g=0;g<ln.length;g++)if(nrm(ln[g].textContent)===n)ln[g].classList.add("mine");
 if(mineEl&&first&&mineEl!==first)first.parentNode.insertBefore(mineEl,first);
 var hm=document.querySelectorAll("#home article.match");
 for(var d=0;d<hm.length;d++){var tg=hm[d].querySelector(".tag");if(tg&&nrm(tg.textContent).indexOf(n)>=0){hm[d].classList.add("mine");hm[d].setAttribute("data-mine","Your matchup");var rd=hm[d].querySelector("details.rcp");if(rd&&!rd.dataset.auto){rd.open=true;rd.dataset.auto="1"}}}
@@ -973,7 +1007,7 @@ fetch(SURL,{cache:"no-store"}).then(function(r){return r.json()}).then(function(
  FR.st.up=d.updated||0;FR.st.g=d.games;renderNews(d);paintFresh();
  var nt=document.getElementById("stMan");if(nt){if(d.note){nt.textContent=d.note;nt.style.display=""}else nt.style.display="none"}}).catch(function(){stT=0;if(FB.wait&&!document.querySelector("#stNews .hd")){var q=document.querySelector("#stNews .card .rc");if(q)q.textContent="The Newsroom is taking a break. Try again in a minute."}})}
 /* "Updated 4 min ago, refreshes in 6 min": counts down while someone is looking, then asks for new numbers once a minute at most */
-var FR={st:{el:"stFresh",every:10,up:0,go:function(){stT=0;loadStephen()}},wk:{el:"wkFresh",every:30,up:0,go:function(){wkT=0;loadWeekly()}},lv:{el:"lvStamp",every:10,up:0,pre:"Live from ESPN \u00b7 ",go:function(){lvT=0;loadLive()}}};
+var FR={st:{el:"stFresh",every:10,up:0,go:function(){stT=0;loadStephen()}},wk:{el:"wkFresh",every:30,up:0,go:function(){wkT=0;loadWeekly()}},lv:{el:"lvStamp",every:10,up:0,pre:"Live \u00b7 ",go:function(){lvT=0;loadLive()}}};
 function paintFresh(){Object.keys(FR).forEach(function(k){var f=FR[k],el=document.getElementById(f.el);if(!el||!f.up)return;
 var age=Math.max(0,Math.floor((Date.now()-f.up)/60000)),nx=f.g&&!f.g.on&&f.g.next>Date.now()?f.g.next:0,left=nx?(k==="wk"?Math.ceil((nx-Date.now())/60000):((f.g&&f.g.idle)||30)-age):((k!=="wk"&&f.g&&f.g.ev)||f.every)-age;el.hidden=false;
 el.textContent=(f.pre||"")+(f.pre?"updated ":"Updated ")+(age<1?"just now":age<60?age+" min ago":Math.floor(age/60)+" hr ago")+" \u00b7 "+(left<=0?"refreshing\u2026":nx&&k==="wk"?"refreshes when games start, "+new Date(nx).toLocaleString("en-US",new Date(nx).toDateString()===new Date().toDateString()?{hour:"numeric",minute:"2-digit"}:{weekday:"short",hour:"numeric",minute:"2-digit"}):"refreshes in "+left+" min");
@@ -1011,8 +1045,18 @@ function weekSync(){
 var lw=LV&&LV.week,ti=document.getElementById("wkTitle"),ready=PK&&PK.games&&PK.week;
 if(PK&&PK.rec){var r=PK.rec,a=document.getElementById("stSea"),b=document.getElementById("stLock");a.textContent="Season "+r.w+"\u2013"+r.l;b.hidden=!(PK.games&&PK.lock>=0);b.textContent="Locks "+r.lw+"\u2013"+r.ll}
 if(ready&&(!lw||lw<=PK.week)&&(cardW!==PK.week||!cardP)&&!(lw&&lw<PK.week&&LV.done)){drawCards(PK.week,PK.games,PK.lock);document.getElementById("wkN").textContent=["","one","two","three","four","five","six","seven","eight","nine"][PK.week-1]||String(PK.week-1);if(ti)ti.textContent="Week "+PK.week+": preview and live"}
-else if(pkDone&&lw&&lw>cardW&&!(ready&&PK.week===lw)){drawCards(lw,(LV.scoreboard||[]).filter(function(m){return m.away&&m.away.name}).map(function(m){return{h:tnm(m.home.name),a:tnm(m.away.name)}}),-1);if(ti)ti.textContent="Week "+lw+": live"}}
+else if(pkDone&&lw&&lw>cardW&&!(ready&&PK.week===lw)){drawCards(lw,(LV.scoreboard||[]).filter(function(m){return m.away&&m.away.name}).map(function(m){return{h:tnm(m.home.name),a:tnm(m.away.name)}}),-1);if(ti)ti.textContent="Week "+lw}}
 function loadPicks(){fetch("https://chingoo-live.9cat.workers.dev/api/picks"+(stKey?"?k="+encodeURIComponent(stKey):""),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)throw 0;PK=d;pkDone=true;if(LV)paintLive(LV);else weekSync()}).catch(function(){pkDone=true;if(LV)paintLive(LV)})}
+function wkShow(){document.getElementById("wkCards").classList.remove("wait")}
+setTimeout(wkShow,2500);
+/* the small line under the pick. Reads the Monday numbers from the folded preview, so both always match */
+function wkChance(art){var p=art.querySelector(".lv-ch"),n=art.querySelectorAll(".pteams b"),v=art.querySelector(".top .verdict");if(!p)return;p.textContent=n.length===2?"Monday\u2019s win chance: "+n[0].textContent+" to "+n[1].textContent:"";var t=art.querySelector("details.why .v");t.textContent=v?v.textContent:"";t.className="v"+(v&&v.classList.contains("v-lock")?" lk":"")}
+window.chingooChance=wkChance;
+/* top of the tab: one line on Stephen's picks replaces the labels and the model note once scores are in */
+function wkHead(d,pre,ahead,total,over){var sec=document.getElementById("preview"),p=document.getElementById("wkPk"),on=!pre&&!!document.querySelector("#wkCards .match.on"),sea=document.getElementById("stSea").textContent.replace("Season ",""),lk=document.getElementById("stLock");
+sec.classList.toggle("lvon",on);p.hidden=!on||(!total&&cardW>17);wkShow();if(!on)return;
+document.getElementById("wkTitle").textContent="Week "+cardW;
+p.innerHTML=total?"<b>Stephen\u2019s picks:</b> "+(over===total?"got "+ahead+" of "+total:ahead+" of "+total+" ahead")+", season "+esc(sea)+(lk.hidden?"":", locks "+esc(lk.textContent.replace("Locks ",""))):"<b>Stephen\u2019s picks</b> land once ESPN closes last week."}
 function paintLive(d){
 LV=d;weekSync();var pre=!(d.scoreboard||[]).some(function(m){return(m.home.wins||0)+((m.away||{}).wins||0)>0});
 var ij={};(d.injuries||[]).filter(function(x){return x.slot!==13}).forEach(function(x){(ij[nm(x.team)]=ij[nm(x.team)]||[]).push(x)});
@@ -1023,16 +1067,29 @@ var l=nm(el.getAttribute("data-l")),r=nm(el.getAttribute("data-r")),pick=nm(el.g
 var m=null,flip=false;(d.scoreboard||[]).forEach(function(x){if(nm(x.home.name)===l&&nm(x.away.name)===r)m=x;else if(nm(x.home.name)===r&&nm(x.away.name)===l){m=x;flip=true}});
 if(!m)return;if(pre)return;
 var lw=(flip?m.away.wins:m.home.wins)||0,rw=(flip?m.home.wins:m.away.wins)||0;
-var pills=CATS.map(function(c){var res=(m.home.stats&&m.home.stats[c[0]]||{}).result;if(flip)res=res==="WIN"?"LOSS":res==="LOSS"?"WIN":res;return '<span class="lv-p '+(res==="WIN"?"h":res==="LOSS"?"a":"")+'">'+c[1]+'</span>'}).join("");
+var got=[[],[],[]];CATS.forEach(function(c){var res=(m.home.stats&&m.home.stats[c[0]]||{}).result;if(flip)res=res==="WIN"?"LOSS":res==="LOSS"?"WIN":res;got[res==="WIN"?0:res==="LOSS"?1:2].push(c[1])});
 var ln=el.getAttribute("data-l"),rn=el.getAttribute("data-r");
 var status,pickAhead=null,fin=(d.done||(m.winner&&m.winner!=="UNDECIDED"))&&lw+rw>0;if(fin)over++;
-if(lw===rw)status=!pick?(fin?'Final.':'Tied.'):fin?'Finished tied. Nobody gets to brag, including me.':lvq('tie',ix);else{var lead=lw>rw?l:r;pickAhead=(lead===pick);status=!pick?'<b>'+esc(lw>rw?ln:rn)+'</b> '+(fin?'won.':'leads.'+(cardW>17?'':' My picks land once ESPN closes last week.')):'<b>'+esc(lw>rw?ln:rn)+'</b> '+(fin?'won '+Math.max(lw,rw)+'–'+Math.min(lw,rw)+'. My pick was '+(pickAhead?'RIGHT. '+lvq('ok',ix):'WRONG. '+lvq('no',ix)+(el.getAttribute("data-bet")?' And yes, I remember the bet.':'')):'leads. My pick is '+(pickAhead?'AHEAD. '+lvq('up',ix):'BEHIND. '+lvq('dn',ix)))}
+if(lw===rw)status=fin?'Finished tied. Nobody gets to brag, including me.':lvq('tie',ix);else{pickAhead=(lw>rw?l:r)===pick;status=fin?(pickAhead?'I was RIGHT. '+lvq('ok',ix):'I was WRONG. '+lvq('no',ix)+(el.getAttribute("data-bet")?' And yes, I remember the bet.':'')):pickAhead?'I\u2019m AHEAD. '+lvq('up',ix):'I\u2019m BEHIND. '+lvq('dn',ix)}
 if(pick)total++;if(pickAhead&&pick)ahead++;
 var a=inj(ln),b=inj(rn),ih="";
-if(a||b)ih='<div class="lv-i">'+(a?esc(ln)+': '+a:"")+(a&&b?'<br>':"")+(b?esc(rn)+': '+b:"")+'</div>';
-el.innerHTML='<div class="lv-h"><span>'+(fin?'Final':'Live')+'</span><span class="lv-s">'+lw+'–'+rw+'</span><span></span></div><div class="lv-c">'+pills+'</div><p class="lv-line">'+status+'</p>'+ih});
+if(a||b)ih=(a?'<b>'+esc(ln)+':</b> '+a.replace(/<\/?b>/g,""):"")+(a&&b?'<br>':"")+(b?'<b>'+esc(rn)+':</b> '+b.replace(/<\/?b>/g,""):"");
+var art=el.closest(".match"),why=art.querySelector("details.why");
+/* first live paint of this card: the Monday preview moves into the fold and the score goes on top */
+if(!why){why=document.createElement("details");why.className="why";why.innerHTML='<summary><span class="c">'+(pick?"Read why I picked them":"Who\u2019s hurt")+'</span><span class="o">Hide</span><span class="v"></span></summary><div class="in"></div>';var box=why.lastChild;
+[].slice.call(art.children).forEach(function(c){if(c!==el&&!c.classList.contains("rival")){if(!pick)c.style.display="none";box.appendChild(c)}});box.insertAdjacentHTML("beforeend",'<div class="lv-i"></div>');art.insertBefore(el,art.firstChild);art.insertBefore(why,el.nextSibling);art.classList.add("on")}
+why.querySelector(".lv-i").innerHTML=ih&&(pick?"<b>Injuries</b><br>":"")+ih;why.hidden=!pick&&!ih;
+var hs=(flip?m.away:m.home).stats||{},as=(flip?m.home:m.away).stats||{};
+function val(o,n){var id=CATS.filter(function(c){return c[1]===n})[0][0],v=(o[id]||{}).score;return v==null?"\u2013":id===19||id===20?(v>=1?"1.00":v.toFixed(3).slice(1)):Math.round(v)}
+/* one table. Your matchup: your row is green where you lead, red where you trail. Any other matchup: the leader of each category is highlighted, whichever row it is in */
+var mn=nrm(myName()),mine=mn&&nrm(rn)===mn?1:mn&&nrm(ln)===mn?0:-1;
+function trow(o,k){return '<tr>'+CATS.map(function(c){var n=c[1],a=got[k].indexOf(n)>=0,b=got[1-k].indexOf(n)>=0,h=mine<0?(a?' class="n"':b?' class="o"':''):k===mine?(a?' class="w"':b?' class="l"':''):'';return '<td'+h+'>'+val(o,n)+'</td>'}).join("")+'</tr>'}
+function tbl(){return '<table class="lv-t"><tr>'+CATS.map(function(c){return '<th>'+c[1]+'</th>'}).join("")+'</tr>'+trow(hs,0)+trow(as,1)+'</table>'}
+function top(n,x,y){return '<div class="lv-s'+(x>=y?" up":"")+'"><span class="lv-n">'+esc(n)+'</span><b>'+x+'</b></div>'}
+el.innerHTML=(fin?'<p class="lv-f">Final</p>':'')+top(ln,lw,rw)+top(rn,rw,lw)+tbl()+(pick?'<p class="lv-k"><b>My pick: '+esc(el.getAttribute("data-pick"))+'.</b> '+status+'</p><p class="lv-ch"></p>':"");wkChance(art)});
 var sr=document.getElementById("stRec");if(sr)sr.textContent=!cardP?(cardW>17?"Through Week 17":"Picks on the way"):pre?"Picks are in":(over===total?"Got ":"Ahead ")+ahead+" of "+total;
-FR.lv.up=d.updated;FR.lv.g=d.games;paintFresh();
+wkHead(d,pre,ahead,total,over);
+FR.lv.up=d.updated;FR.lv.g=d.games;paintFresh();try{markMine()}catch(x){}
 var ss=document.getElementById("siteStamp");if(ss&&d.week)ss.textContent="Week "+d.week+(d.done?" final":" in progress")+" · updated "+new Date(d.updated).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
 function tnm(x){x=String(x||"").trim();return x.length>4&&x.indexOf(" ")>0&&x===x.toUpperCase()?x.toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase()}):x}
 function paintPots(d){
@@ -1046,7 +1103,7 @@ function loadLive(){
 if(Date.now()-lvT<45000)return;lvT=Date.now();
 fetch(LIVE_URL,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
  if(!d.ok)throw new Error(d.error||"error");paintLive(d);paintPots(d);try{rankWaiver(d)}catch(e){}tmDraw();}).catch(function(e){
- document.getElementById("lvStamp").textContent="Live data is taking a break ("+(e&&e.message?e.message:"unknown")+" on "+location.origin+"). Try again in a minute.";document.querySelectorAll(".ldv").forEach(function(x){x.textContent="Taking a break. Try again in a minute."});document.querySelectorAll(".ldg").forEach(function(x){x.textContent="The live standings are taking a break. Try again in a minute."});lvT=0})}
+ wkShow();document.getElementById("lvStamp").textContent="Live data is taking a break ("+(e&&e.message?e.message:"unknown")+" on "+location.origin+"). Try again in a minute.";document.querySelectorAll(".ldv").forEach(function(x){x.textContent="Taking a break. Try again in a minute."});document.querySelectorAll(".ldg").forEach(function(x){x.textContent="The live standings are taking a break. Try again in a minute."});lvT=0})}
 
 /* pills that switch panes: which pane each link opens, and the default pane per tab */
 var PANE={teams:"teams",standings:"standings",players:"players",playoffs:"playoffs",sestats:"sestats",seleaders:"sestats",serec:"sestats",sehist:"sehist",seres:"sehist",setx:"sehist",tmweek:"tmweek",tmback:"tmback"};
@@ -1533,8 +1590,8 @@ paint();
 document.getElementById("myBtn").addEventListener("click",openMy);
 document.getElementById("myClose").addEventListener("click",closeMy);
 document.getElementById("myDlg").addEventListener("click",function(e){if(e.target===this)closeMy()});
-document.getElementById("myClear").addEventListener("click",function(){ls("chingoo-my",null);closeMy();hitClock();markMine()});
-document.getElementById("myList").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;ls("chingoo-my",b.getAttribute("data-id"));askPicked();closeMy();hitClock();markMine();});
+document.getElementById("myClear").addEventListener("click",function(){ls("chingoo-my",null);closeMy();hitClock();markMine();if(LV)paintLive(LV)});
+document.getElementById("myList").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;ls("chingoo-my",b.getAttribute("data-id"));askPicked();closeMy();hitClock();markMine();if(LV)paintLive(LV);});
 if(window.MutationObserver){var mo=new MutationObserver(markSoon);["league","preview"].forEach(function(id){var el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})})}
 paintDots();markMine();
 })();
@@ -1661,6 +1718,7 @@ var top=a.querySelector(".top"),vd=top&&top.querySelector(".verdict");
 var fav=lp>=50?m.L:m.R,upset=m.pk&&m.pk!==fav&&lp!==50;
 if(upset&&!vd&&top){var sp=document.createElement("span");sp.className="verdict v-upset";sp.textContent="Upset special";top.appendChild(sp)}
 else if(!upset&&vd&&vd.classList.contains("v-upset"))vd.parentNode.removeChild(vd);
+if(window.chingooChance)window.chingooChance(a);
 });
 }
 /* The Season tab is about the regular season: playoff games are taken out here, once, for every table, card and team page. now = the last finished week, playoffs included. all = every game, only for the bracket (poBk) */
