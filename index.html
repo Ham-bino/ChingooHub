@@ -1626,9 +1626,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 <script>
-/* Weekly pictures: upload times.jpg and bulletin.jpg next to index.html. png, jpeg and webp also work. No file: Times shows its drawing, Bulletin shows nothing. */
+/* Weekly pictures: times and bulletin, next to index.html. A .png wins over a .jpg, so a new png Alvin uploads always replaces the smaller jpg Claude made. No file: Times shows its drawing, Bulletin shows nothing. */
 (function(){
-var EXT=["jpg","png","jpeg","webp","jpg.png","jpg.jpg","png.png","jpg.jpeg","png.jpg"];
+var EXT=["png","jpg","jpeg","webp","jpg.png","jpg.jpg","png.png","jpg.jpeg","png.jpg"];
 document.querySelectorAll("img[data-pic]").forEach(function(im){var i=0;
 im.onload=function(){im.hidden=false;var f=im.parentNode;f.hidden=false;f.classList.add("haspic")};
 im.onerror=function(){if(++i<EXT.length)go()};
