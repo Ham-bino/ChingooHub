@@ -818,11 +818,7 @@ a.tl{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);t
 <dt>Doesn’t count</dt><dd>Players someone else drafted that you picked up from waivers.</dd>
 </dl></details>
 <div class="sublabel">Standings <span class="bd live">Live</span> <span class="small" id="dhStamp"></span></div>
-<div id="dhLive"><div class="row"><span>Albert wants trades</span><b>11</b></div>
-<div class="row"><span>Who is Leroy James?, The Undertaker, Byeontae Bandits, Flint Tropics</span><b>10</b></div>
-<div class="row"><span>Doodoo Water, Washington Aliens, Bing Bong, Kamala Harris, Buze Cruise</span><b>9</b></div>
-<div class="row"><span>Torta Scientist</span><b>8</b></div>
-<div class="row"><span>Scrib Gooner</span><b>6</b></div></div>
+<div id="dhLive"><p class="small ldg">Loading the live standings…</p></div>
 </div>
 <div class="card pot"><div class="ch"><h3>The Instigator</h3><span class="amt">$50</span></div>
 <details class="rulesdd"><summary>How it works</summary><dl class="rules">
@@ -831,8 +827,7 @@ a.tl{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);t
 <dt>Doesn’t count</dt><dd>Free-agent swaps, or anything that doesn’t complete.</dd>
 </dl></details>
 <div class="sublabel">Standings <span class="bd live">Live</span></div>
-<div id="inLive"><div class="row"><span>Scrib Gooner, Torta Scientist (Week 3)</span><b>1</b></div>
-<p class="small" style="margin-top:10px">No trades since Week 3.</p></div>
+<div id="inLive"><p class="small ldg">Loading the live standings…</p></div>
 </div>
 <div class="card pot"><div class="ch"><h3>Lower Bracket Champion</h3><span class="amt">$50</span></div>
 <details class="rulesdd"><summary>How it works</summary><dl class="rules">
@@ -1040,7 +1035,7 @@ function loadLive(){
 if(Date.now()-lvT<45000)return;lvT=Date.now();
 fetch(LIVE_URL,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
  if(!d.ok)throw new Error(d.error||"error");paintLive(d);paintPots(d);try{rankWaiver(d)}catch(e){}tmDraw();}).catch(function(e){
- document.getElementById("lvStamp").textContent="Live data is taking a break ("+(e&&e.message?e.message:"unknown")+" on "+location.origin+"). Try again in a minute.";lvT=0})}
+ document.getElementById("lvStamp").textContent="Live data is taking a break ("+(e&&e.message?e.message:"unknown")+" on "+location.origin+"). Try again in a minute.";document.querySelectorAll(".ldg").forEach(function(x){x.textContent="The live standings are taking a break. Try again in a minute."});lvT=0})}
 
 /* pills that switch panes: which pane each link opens, and the default pane per tab */
 var PANE={teams:"teams",standings:"standings",players:"players",playoffs:"playoffs",sestats:"sestats",seleaders:"sestats",serec:"sestats",sehist:"sehist",seres:"sehist",setx:"sehist",tmweek:"tmweek",tmback:"tmback"};
