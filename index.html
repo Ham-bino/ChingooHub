@@ -2007,6 +2007,8 @@ footer.foot{margin-left:calc(256px + var(--xw))!important;margin-right:calc(24px
 /* ===== Dec 31: the private line on Home and its pop-up ===== */
 :root:root #hq#hq#hq>.gp.dor.ow9{width:100%;box-sizing:border-box;min-height:44px;margin:23px 0 0!important;padding:10px 16px!important;border:1px dashed var(--only)!important;box-shadow:none!important;background:var(--solid)!important;color:var(--only);font:inherit;text-align:left;cursor:pointer}#hq#hq#hq .ow9 b{color:var(--only)}#hq#hq#hq .ow9 small{margin:2px 0 0;color:var(--ink);font-size:14.5px}:root:root #hq#hq#hq>.ow9+.gp.dor{margin-top:0!important}
 .ob9 ol{margin:16px 0 0;padding-left:22px;font:400 16px/1.5 var(--f)}.ob9 li{padding:5px 0}.ob9 li b{font-weight:500}.ob9 a.ntb{display:inline-flex;align-items:center;text-decoration:none}
+/* ===== Dec 31: on computers the Home and My Team cards have no live blur, which drew a faint line across them in Chrome (66) ===== */
+@media(min-width:760px){html #hq#hq#hq .gp.pn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html[data-theme=light] #hq#hq#hq .gp.pn{background:rgba(250,241,248,.95)!important}html:not([data-theme=light]) #hq#hq#hq .gp.pn{background:rgba(24,18,49,.93)!important}}
 </style>
 </head>
 <body>
